@@ -28,6 +28,13 @@ def load_filters():
         "rule_7_extra_filters": {
             "exclude_keywords": [],
             "include_only_keywords": []
+        },
+        "rule_8_series_aliases": {},
+        "rule_9_favorites_enabled": True,
+        "rule_10_match_markets": {
+            "enabled": True,
+            "shared_sections": [],
+            "team_specific_sections": {"team_1": [], "team_2": []}
         }
     }
     try:
@@ -37,6 +44,24 @@ def load_filters():
     except Exception:
         pass
     return default_filters
+
+
+def map_series_alias(series_name, aliases):
+    if not series_name:
+        return "Cricket"
+    s_lower = series_name.strip().lower()
+    for raw_key, friendly_val in aliases.items():
+        if raw_key.lower() in s_lower:
+            return friendly_val
+    return series_name.strip()
+
+
+def extract_teams(title):
+    clean = re.sub(r"\(.*?\)", "", title).strip()
+    parts = re.split(r"\s+(?:vs|v)\s+", clean, maxsplit=1, flags=re.IGNORECASE)
+    if len(parts) == 2:
+        return parts[0].strip(), parts[1].strip()
+    return "Team 1", "Team 2"
 
 
 def normalize_match_key(title):
@@ -61,15 +86,11 @@ def passes_keyword_filters(text, extra_filters):
     lower_text = text.lower()
     excludes = [k.lower().strip() for k in extra_filters.get("exclude_keywords", []) if k.strip()]
     includes = [k.lower().strip() for k in extra_filters.get("include_only_keywords", []) if k.strip()]
-
     for kw in excludes:
         if kw in lower_text:
             return False
-
-    if includes:
-        if not any(kw in lower_text for kw in includes):
-            return False
-
+    if includes and not any(kw in lower_text for kw in includes):
+        return False
     return True
 
 
@@ -79,20 +100,28 @@ def add_match_if_valid(matches, seen_keys, item, now_ms, max_ms, cfg):
         return
 
     title = item.get("title", "").strip()
-    series = item.get("series", "").strip()
     if not title:
         return
 
-    if not passes_keyword_filters(f"{title} {series}", cfg.get("rule_7_extra_filters", {})):
+    raw_series = item.get("series", "").strip()
+    friendly_series = map_series_alias(raw_series, cfg.get("rule_8_series_aliases", {}))
+    item["series"] = friendly_series
+
+    if not passes_keyword_filters(f"{title} {raw_series} {friendly_series}", cfg.get("rule_7_extra_filters", {})):
         return
 
-    if cfg.get("rule_4_remove_duplicates", True):
-        day_bucket = int(start_ts // (12 * 3600 * 1000))
-        dedup_key = f"{normalize_match_key(title)}_{day_bucket}"
-        if dedup_key in seen_keys:
-            return
-        seen_keys.add(dedup_key)
+    day_bucket = int(start_ts // (12 * 3600 * 1000))
+    norm_key = f"{normalize_match_key(title)}_{day_bucket}"
 
+    if cfg.get("rule_4_remove_duplicates", True):
+        if norm_key in seen_keys:
+            return
+        seen_keys.add(norm_key)
+
+    t1, t2 = extract_teams(title)
+    item["id"] = norm_key
+    item["team1"] = t1
+    item["team2"] = t2
     matches.append(item)
 
 
@@ -100,11 +129,9 @@ def fetch_espn_7_days(matches, seen_keys, now_ms, max_ms, cfg):
     days = int(cfg.get("rule_1_upcoming_days", 7))
     base_utc = datetime.now(timezone.utc)
 
-    # 1. Verified ESPN personalized header API for all cricket series & upcoming events
     header_url = "https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&tz=Asia/Dhaka"
     try:
         res = requests.get(header_url, headers=HEADERS, timeout=15)
-        print(f"ESPN Header API status: {res.status_code}")
         if res.status_code == 200:
             data = res.json()
             for sport_item in data.get("sports", []):
@@ -115,7 +142,6 @@ def fetch_espn_7_days(matches, seen_keys, now_ms, max_ms, cfg):
     except Exception as e:
         print("ESPN Header API error:", e)
 
-    # 2. ESPN site scoreboard endpoint per date
     for offset in range(days + 1):
         target_date = (base_utc + timedelta(days=offset)).strftime("%Y%m%d")
         url = f"https://site.web.api.espn.com/apis/site/v2/sports/cricket/scorepanel?dates={target_date}"
@@ -136,7 +162,6 @@ def fetch_espn_7_days(matches, seen_keys, now_ms, max_ms, cfg):
 def process_espn_event(ev, default_series, matches, seen_keys, now_ms, max_ms, cfg):
     if not isinstance(ev, dict):
         return
-
     status_val = ev.get("status", "")
     state = ""
     completed = False
@@ -171,18 +196,9 @@ def process_espn_event(ev, default_series, matches, seen_keys, now_ms, max_ms, c
         link = str(ev.get("link"))
 
     add_match_if_valid(
-        matches,
-        seen_keys,
-        {
-            "source": "ESPNcricinfo",
-            "series": series,
-            "title": title,
-            "startTs": start_ts,
-            "link": link
-        },
-        now_ms,
-        max_ms,
-        cfg
+        matches, seen_keys,
+        {"source": "ESPNcricinfo", "series": series, "title": title, "startTs": start_ts, "link": link},
+        now_ms, max_ms, cfg
     )
 
 
@@ -190,14 +206,12 @@ def walk_cricbuzz_json(obj, matches, seen_keys, now_ms, max_ms, cfg, current_ser
     if isinstance(obj, dict):
         if "seriesName" in obj and isinstance(obj["seriesName"], str):
             current_series = obj["seriesName"]
-
         if "matchInfo" in obj and isinstance(obj["matchInfo"], dict):
             mi = obj["matchInfo"]
             t1 = mi.get("team1", {}) if isinstance(mi.get("team1"), dict) else {}
             t2 = mi.get("team2", {}) if isinstance(mi.get("team2"), dict) else {}
             n1 = t1.get("teamName") or t1.get("teamSName") or ""
             n2 = t2.get("teamName") or t2.get("teamSName") or ""
-
             if n1 and n2:
                 state = str(mi.get("state", "")).lower()
                 if state not in ("in progress", "complete", "stumps", "innings break", "rain", "abandon"):
@@ -209,38 +223,24 @@ def walk_cricbuzz_json(obj, matches, seen_keys, now_ms, max_ms, cfg, current_ser
                             start_ts = val if val > 10**11 else val * 1000
                         except Exception:
                             pass
-
                     match_id = mi.get("matchId", "")
                     s_name = mi.get("seriesName") or current_series
                     m_desc = mi.get("matchDesc", "")
                     title = f"{n1} vs {n2}" + (f" ({m_desc})" if m_desc else "")
                     link = f"https://www.cricbuzz.com/live-cricket-scores/{match_id}" if match_id else "https://www.cricbuzz.com/cricket-schedule/upcoming-series/all"
-
                     add_match_if_valid(
-                        matches,
-                        seen_keys,
-                        {
-                            "source": "Cricbuzz",
-                            "series": s_name,
-                            "title": title,
-                            "startTs": start_ts,
-                            "link": link
-                        },
-                        now_ms,
-                        max_ms,
-                        cfg
+                        matches, seen_keys,
+                        {"source": "Cricbuzz", "series": s_name, "title": title, "startTs": start_ts, "link": link},
+                        now_ms, max_ms, cfg
                     )
-
         for v in obj.values():
             walk_cricbuzz_json(v, matches, seen_keys, now_ms, max_ms, cfg, current_series)
-
     elif isinstance(obj, list):
         for item in obj:
             walk_cricbuzz_json(item, matches, seen_keys, now_ms, max_ms, cfg, current_series)
 
 
 def parse_cricbuzz_html_fallback(soup, matches, seen_keys, now_ms, max_ms, cfg):
-    # Parse visible match links & embedded epoch timestamps if __NEXT_DATA__ is absent
     for a in soup.find_all("a", href=True):
         href = a["href"]
         if "/live-cricket-scores/" not in href:
@@ -248,34 +248,22 @@ def parse_cricbuzz_html_fallback(soup, matches, seen_keys, now_ms, max_ms, cfg):
         title = a.get_text(" ", strip=True)
         if not title or " vs " not in title.lower():
             continue
-
         parent = a.find_parent(["div", "li"])
         start_ts = None
         if parent:
             parent_html = str(parent)
-            # Look for 13-digit epoch millisecond timestamps in attributes or scripts
             ts_matches = re.findall(r"\b(17\d{11}|18\d{11})\b", parent_html)
             for ts_str in ts_matches:
                 val = int(ts_str)
                 if now_ms < val <= max_ms:
                     start_ts = val
                     break
-
         if start_ts:
             link = "https://www.cricbuzz.com" + href if href.startswith("/") else href
             add_match_if_valid(
-                matches,
-                seen_keys,
-                {
-                    "source": "Cricbuzz",
-                    "series": "Cricbuzz Schedule",
-                    "title": title,
-                    "startTs": start_ts,
-                    "link": link
-                },
-                now_ms,
-                max_ms,
-                cfg
+                matches, seen_keys,
+                {"source": "Cricbuzz", "series": "Cricbuzz Schedule", "title": title, "startTs": start_ts, "link": link},
+                now_ms, max_ms, cfg
             )
 
 
@@ -283,7 +271,6 @@ def fetch_cricbuzz_pages(urls, matches, seen_keys, now_ms, max_ms, cfg):
     for url in urls:
         try:
             res = requests.get(url, headers=HEADERS, timeout=20)
-            print(f"Cricbuzz ({url}) status: {res.status_code}")
             if res.status_code != 200:
                 continue
             soup = BeautifulSoup(res.text, "html.parser")
@@ -304,8 +291,11 @@ def build_html(matches, cfg):
     local_tz = timezone(timedelta(hours=tz_offset))
     now_str = datetime.now(local_tz).strftime("%d %b, %I:%M %p")
     days = cfg.get("rule_1_upcoming_days", 7)
+    fav_enabled = "true" if cfg.get("rule_9_favorites_enabled", True) else "false"
+    markets_cfg = cfg.get("rule_10_match_markets", {"enabled": True, "shared_sections": [], "team_specific_sections": {"team_1": [], "team_2": []}})
 
     matches_json = json.dumps(matches, ensure_ascii=False)
+    markets_json = json.dumps(markets_cfg, ensure_ascii=False)
 
     html = f"""<!DOCTYPE html>
 <html lang="bn">
@@ -329,17 +319,26 @@ def build_html(matches, cfg):
             align-items: center;
             border-bottom: 1px solid #e5e7eb;
             padding-bottom: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
+            gap: 8px;
         }}
-        h1 {{
-            font-size: 17px;
-            margin: 0;
-            color: #111827;
-        }}
-        .sync-info {{
+        h1 {{ font-size: 16px; margin: 0; color: #111827; }}
+        .header-right {{ display: flex; align-items: center; gap: 8px; }}
+        .sync-info {{ font-size: 11px; color: #16a34a; font-weight: 600; white-space: nowrap; }}
+        .fav-filter-btn {{
             font-size: 11px;
-            color: #16a34a;
-            font-weight: 600;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background: #ffffff;
+            color: #374151;
+            cursor: pointer;
+        }}
+        .fav-filter-btn.active {{
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #b45309;
         }}
         .card {{
             background-color: #ffffff;
@@ -355,11 +354,8 @@ def build_html(matches, cfg):
             gap: 8px;
             margin-bottom: 4px;
         }}
-        .series {{
-            font-size: 11px;
-            font-weight: 600;
-            color: #0369a1;
-        }}
+        .series {{ font-size: 11px; font-weight: 600; color: #0369a1; }}
+        .top-actions {{ display: flex; align-items: center; gap: 6px; }}
         .source {{
             font-size: 10px;
             color: #6b7280;
@@ -368,6 +364,16 @@ def build_html(matches, cfg):
             border-radius: 4px;
             white-space: nowrap;
         }}
+        .star-btn {{
+            background: none;
+            border: none;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 2px;
+            color: #9ca3af;
+        }}
+        .star-btn.starred {{ color: #f59e0b; }}
         .title {{
             font-size: 15px;
             font-weight: 700;
@@ -378,35 +384,156 @@ def build_html(matches, cfg):
             font-size: 12px;
             color: #b45309;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
+        }}
+        .card-footer {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
         }}
         .link {{
-            display: inline-block;
             font-size: 12px;
             color: #2563eb;
             text-decoration: none;
             font-weight: 600;
         }}
-        .empty {{
-            text-align: center;
-            color: #6b7280;
-            font-size: 14px;
-            margin-top: 40px;
+        .market-toggle-btn {{
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            color: #111827;
+            cursor: pointer;
         }}
+        .market-panel {{
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid #111827;
+        }}
+        .market-panel.open {{ display: block; }}
+        .team-tabs {{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 10px;
+        }}
+        .team-tab {{
+            padding: 7px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: #f3f4f6;
+            color: #374151;
+            cursor: pointer;
+            text-align: center;
+        }}
+        .team-tab.active {{
+            background: #111827;
+            color: #ffffff;
+            border-color: #111827;
+        }}
+        .mkt-sec {{
+            border-bottom: 2px solid #1f2937;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }}
+        .mkt-sec:last-child {{ border-bottom: none; margin-bottom: 0; padding-bottom: 0; }}
+        .mkt-title {{
+            font-size: 13px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 7px;
+        }}
+        .mkt-grid-2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }}
+        .mkt-grid-3 {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }}
+        .mkt-pill {{
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 7px 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #111827;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+        }}
+        .mkt-pill.selected {{
+            background: #111827;
+            color: #ffffff;
+            border-color: #111827;
+        }}
+        .empty {{ text-align: center; color: #6b7280; font-size: 14px; margin-top: 40px; }}
     </style>
 </head>
 <body>
     <div class="header">
         <h1>আগামী {days} দিনের ম্যাচ (<span id="count">0</span>)</h1>
-        <span class="sync-info">● আপডেট: {now_str} {tz_label}</span>
+        <div class="header-right">
+            {"<button id='favFilterBtn' class='fav-filter-btn' onclick='toggleFavFilter()'>★ ফেভারিট</button>" if cfg.get("rule_9_favorites_enabled", True) else ""}
+            <span class="sync-info">● {now_str} {tz_label}</span>
+        </div>
     </div>
     <div id="list"></div>
 
     <script>
         const ALL_MATCHES = {matches_json};
+        const MARKETS_CFG = {markets_json};
         const TZ_OFFSET_MS = {tz_offset} * 3600 * 1000;
         const TZ_LABEL = "{tz_label}";
         const AUTO_REMOVE = {"true" if cfg.get("rule_3_auto_remove_started", True) else "false"};
+        const FAV_ENABLED = {fav_enabled};
+
+        let favorites = new Set(JSON.parse(localStorage.getItem("cric_favs") || "[]"));
+        let onlyFavs = false;
+        let openPanels = new Set();
+        let activeTeamTab = {{}};
+        let selectedPills = JSON.parse(localStorage.getItem("cric_picks") || "{{}}");
+
+        function saveFavs() {{
+            localStorage.setItem("cric_favs", JSON.stringify([...favorites]));
+        }}
+
+        function savePicks() {{
+            localStorage.setItem("cric_picks", JSON.stringify(selectedPills));
+        }}
+
+        function toggleFav(id) {{
+            if (favorites.has(id)) favorites.delete(id);
+            else favorites.add(id);
+            saveFavs();
+            render();
+        }}
+
+        function toggleFavFilter() {{
+            onlyFavs = !onlyFavs;
+            const btn = document.getElementById("favFilterBtn");
+            if (btn) btn.classList.toggle("active", onlyFavs);
+            render();
+        }}
+
+        function togglePanel(id) {{
+            if (openPanels.has(id)) openPanels.delete(id);
+            else openPanels.add(id);
+            render();
+        }}
+
+        function setTeamTab(id, teamKey) {{
+            activeTeamTab[id] = teamKey;
+            render();
+        }}
+
+        function togglePill(pickKey) {{
+            if (selectedPills[pickKey]) delete selectedPills[pickKey];
+            else selectedPills[pickKey] = true;
+            savePicks();
+            render();
+        }}
 
         function formatBST(ts) {{
             const d = new Date(ts + TZ_OFFSET_MS);
@@ -429,12 +556,27 @@ def build_html(matches, cfg):
             }}
             const hrs = Math.floor(totalMin / 60);
             const remMin = totalMin % 60;
-            if (hrs < 24) {{
-                return `শুরু হতে বাকি: ${{hrs}} ঘণ্টা ${{remMin}} মিনিট`;
-            }}
+            if (hrs < 24) return `শুরু হতে বাকি: ${{hrs}} ঘণ্টা ${{remMin}} মিনিট`;
             const days = Math.floor(hrs / 24);
             const remHrs = hrs % 24;
             return `শুরু হতে বাকি: ${{days}} দিন ${{remHrs}} ঘণ্টা`;
+        }}
+
+        function renderSections(matchId, teamKey, sections) {{
+            return sections.map((sec) => {{
+                const gridClass = sec.cols === 3 ? "mkt-grid-3" : "mkt-grid-2";
+                const pillsHtml = sec.options.map((opt) => {{
+                    const pickKey = `${{matchId}}|${{teamKey}}|${{sec.name}}|${{opt}}`;
+                    const isSel = selectedPills[pickKey] ? "selected" : "";
+                    return `<div class="mkt-pill ${{isSel}}" onclick="togglePill('${{pickKey.replace(/'/g, "\\'")}}')">${{opt}}</div>`;
+                }}).join("");
+                return `
+                    <div class="mkt-sec">
+                        <div class="mkt-title">${{sec.name}}</div>
+                        <div class="${{gridClass}}">${{pillsHtml}}</div>
+                    </div>
+                `;
+            }}).join("");
         }}
 
         function render() {{
@@ -445,13 +587,14 @@ def build_html(matches, cfg):
             const active = ALL_MATCHES.filter(m => {{
                 if (!m.startTs) return false;
                 if (AUTO_REMOVE && m.startTs <= now) return false;
+                if (onlyFavs && !favorites.has(m.id)) return false;
                 return true;
             }});
 
             countEl.innerText = active.length;
 
             if (active.length === 0) {{
-                listEl.innerHTML = '<div class="empty">এই মুহূর্তে কোনো আপকামিং ম্যাচ নেই।</div>';
+                listEl.innerHTML = '<div class="empty">এই মুহূর্তে কোনো ম্যাচ নেই।</div>';
                 return;
             }}
 
@@ -459,22 +602,54 @@ def build_html(matches, cfg):
                 const diff = m.startTs - now;
                 const timeStr = formatBST(m.startTs);
                 const countdownStr = diff > 0 ? formatCountdown(diff) : "শুরু হচ্ছে...";
+                const isStarred = favorites.has(m.id);
+                const starHtml = FAV_ENABLED ? `<button class="star-btn ${{isStarred ? "starred" : ""}}" onclick="toggleFav('${{m.id}}')">${{isStarred ? "★" : "☆"}}</button>` : "";
+
+                const isOpen = openPanels.has(m.id);
+                const curTab = activeTeamTab[m.id] || "team_1";
+                const teamSections = (MARKETS_CFG.team_specific_sections && MARKETS_CFG.team_specific_sections[curTab]) || [];
+                const sharedSections = MARKETS_CFG.shared_sections || [];
+
+                const marketBtnHtml = MARKETS_CFG.enabled
+                    ? `<button class="market-toggle-btn" onclick="togglePanel('${{m.id}}')">${{isOpen ? "অপশন বন্ধ করুন ▲" : "ম্যাচ অপশন ▼"}}</button>`
+                    : "";
+
+                const marketPanelHtml = (MARKETS_CFG.enabled && isOpen) ? `
+                    <div class="market-panel open">
+                        <div class="team-tabs">
+                            <button class="team-tab ${{curTab === "team_1" ? "active" : ""}}" onclick="setTeamTab('${{m.id}}', 'team_1')">Team 1: ${{m.team1}}</button>
+                            <button class="team-tab ${{curTab === "team_2" ? "active" : ""}}" onclick="setTeamTab('${{m.id}}', 'team_2')">Team 2: ${{m.team2}}</button>
+                        </div>
+                        ${{renderSections(m.id, curTab, sharedSections)}}
+                        ${{renderSections(m.id, curTab, teamSections)}}
+                    </div>
+                ` : "";
+
                 return `
                     <div class="card">
                         <div class="top-row">
                             <span class="series">${{m.series}}</span>
-                            <span class="source">${{m.source}}</span>
+                            <div class="top-actions">
+                                <span class="source">${{m.source}}</span>
+                                ${{starHtml}}
+                            </div>
                         </div>
                         <div class="title">${{m.title}}</div>
                         <div class="time">${{timeStr}} • ${{countdownStr}}</div>
-                        <a class="link" href="${{m.link}}" target="_blank">বিস্তারিত দেখুন →</a>
+                        <div class="card-footer">
+                            <a class="link" href="${{m.link}}" target="_blank">বিস্তারিত দেখুন →</a>
+                            ${{marketBtnHtml}}
+                        </div>
+                        ${{marketPanelHtml}}
                     </div>
                 `;
             }}).join("");
         }}
 
         render();
-        setInterval(render, 1000);
+        setInterval(() => {{
+            if (openPanels.size === 0) render();
+        }}, 1000);
     </script>
 </body>
 </html>

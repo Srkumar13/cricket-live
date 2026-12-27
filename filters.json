@@ -13,5 +13,281 @@
   "rule_7_extra_filters": {
     "exclude_keywords": [],
     "include_only_keywords": []
+  },
+  "rule_8_series_aliases": {
+    "New Zealand Domestic Twenty20": "Super Smash",
+    "New Zealand Cricket Women's Twenty20": "Women's Super Smash",
+    "President's Cup Grade-I (1-Day)": "President's Cup",
+    "Jay Trophy (Men's Elite Cup)": "Jay Trophy",
+    "BCB D3 Trophy T20 2026/27": "BCB D3 T20",
+    "Indian Street Premier League": "ISPL",
+    "Big Bash League": "BBL",
+    "Vijay Hazare Trophy": "Vijay Hazare Trophy",
+    "CSA 4-Day Series Division 1": "CSA 4-Day Series"
+  },
+  "rule_9_favorites_enabled": true,
+  "rule_10_match_markets": {
+    "enabled": true,
+    "shared_sections": [
+      {
+        "name": "1X2",
+        "cols": 3,
+        "options": [
+          "W1",
+          "X",
+          "W2"
+        ]
+      },
+      {
+        "name": "Team To Win The Toss",
+        "cols": 2,
+        "options": [
+          "Team 1",
+          "Team 2"
+        ]
+      },
+      {
+        "name": "The Toss/ The Match",
+        "cols": 2,
+        "options": [
+          "Team 1/Team 1",
+          "Team 2/Team 1",
+          "Team 1/Team 2",
+          "Team 2/Team 2"
+        ]
+      },
+      {
+        "name": "Team Wins",
+        "cols": 2,
+        "options": [
+          "W1",
+          "W2"
+        ]
+      },
+      {
+        "name": "Total",
+        "cols": 2,
+        "options": [
+          "Over",
+          "Under"
+        ]
+      },
+      {
+        "name": "Will A 6 Be Hit In Over",
+        "cols": 2,
+        "options": [
+          "Over (1) - Yes",
+          "Over (1) - No"
+        ]
+      },
+      {
+        "name": "Will There Be A Boundary In Over",
+        "cols": 2,
+        "options": [
+          "Over (1) - Yes",
+          "Over (1) - No"
+        ]
+      },
+      {
+        "name": "Last Digit In Match Score After 20 Overs Of First Innings, Interval",
+        "cols": 2,
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "name": "Both Teams Will Score N Runs Each",
+        "cols": 2,
+        "options": [
+          "Or More Runs Each - Yes",
+          "No"
+        ]
+      },
+      {
+        "name": "Total Runs Even/Odd",
+        "cols": 2,
+        "options": [
+          "Even",
+          "Odd"
+        ]
+      }
+    ],
+    "team_specific_sections": {
+      "team_1": [
+        {
+          "name": "Total Runs 1",
+          "cols": 2,
+          "options": [
+            "First 2 Overs Over",
+            "First 2 Overs Under",
+            "First 3 Overs Over",
+            "First 3 Overs Under",
+            "First 6 Overs Over",
+            "First 6 Overs Under",
+            "First 8 Overs Over",
+            "First 8 Overs Under",
+            "First 10 Overs Over",
+            "First 10 Overs Under"
+          ]
+        },
+        {
+          "name": "Team 1 Total Runs (3Way)",
+          "cols": 3,
+          "options": [
+            "First 6 Overs Or Fewer",
+            "First 6 Overs Range",
+            "First 6 Overs Or More",
+            "First 8 Overs Or Fewer",
+            "First 8 Overs Range",
+            "First 8 Overs Or More",
+            "First 10 Overs Or Fewer",
+            "First 10 Overs Range",
+            "First 10 Overs Or More",
+            "First 15 Overs Range"
+          ]
+        },
+        {
+          "name": "Over. Total Runs Team 1",
+          "cols": 2,
+          "options": [
+            "1 Over, Over",
+            "1 Over, Under",
+            "2 Over, Over",
+            "2 Over, Under",
+            "3 Over, Over",
+            "3 Over, Under",
+            "4 Over, Over",
+            "4 Over, Under"
+          ]
+        },
+        {
+          "name": "Team 1, Will A Wicket Fall In Over",
+          "cols": 2,
+          "options": [
+            "Over (1) - Yes",
+            "Over (1) - No",
+            "Over (2) - Yes",
+            "Over (2) - No",
+            "Over (3) - Yes",
+            "Over (3) - No",
+            "Over (4) - Yes",
+            "Over (4) - No"
+          ]
+        },
+        {
+          "name": "Total 1",
+          "cols": 2,
+          "options": [
+            "Over",
+            "Under"
+          ]
+        },
+        {
+          "name": "Team 1 To Have A Boundary In Over",
+          "cols": 2,
+          "options": [
+            "Over (1) - Yes",
+            "Over (1) - No"
+          ]
+        },
+        {
+          "name": "Team 1, Totals in Overs, Comparison",
+          "cols": 3,
+          "options": [
+            "Over 1 Higher Than Over 2",
+            "Equal",
+            "Lower"
+          ]
+        }
+      ],
+      "team_2": [
+        {
+          "name": "Total Runs 2",
+          "cols": 2,
+          "options": [
+            "First 2 Overs Over",
+            "First 2 Overs Under",
+            "First 3 Overs Over",
+            "First 3 Overs Under",
+            "First 6 Overs Over",
+            "First 6 Overs Under",
+            "First 8 Overs Over",
+            "First 8 Overs Under",
+            "First 10 Overs Over",
+            "First 10 Overs Under"
+          ]
+        },
+        {
+          "name": "Team 2 Total Runs (3Way)",
+          "cols": 3,
+          "options": [
+            "First 6 Overs Or Fewer",
+            "First 6 Overs Range",
+            "First 6 Overs Or More",
+            "First 8 Overs Or Fewer",
+            "First 8 Overs Range",
+            "First 8 Overs Or More",
+            "First 10 Overs Or Fewer",
+            "First 10 Overs Range",
+            "First 10 Overs Or More",
+            "First 15 Overs Range"
+          ]
+        },
+        {
+          "name": "Over. Total Runs Team 2",
+          "cols": 2,
+          "options": [
+            "1 Over, Over",
+            "1 Over, Under",
+            "2 Over, Over",
+            "2 Over, Under",
+            "3 Over, Over",
+            "3 Over, Under",
+            "4 Over, Over",
+            "4 Over, Under"
+          ]
+        },
+        {
+          "name": "Team 2, Will A Wicket Fall In Over",
+          "cols": 2,
+          "options": [
+            "Over (1) - Yes",
+            "Over (1) - No",
+            "Over (2) - Yes",
+            "Over (2) - No",
+            "Over (3) - Yes",
+            "Over (3) - No",
+            "Over (4) - Yes",
+            "Over (4) - No"
+          ]
+        },
+        {
+          "name": "Total 2",
+          "cols": 2,
+          "options": [
+            "Over",
+            "Under"
+          ]
+        },
+        {
+          "name": "Team 2 To Have A Boundary In Over",
+          "cols": 2,
+          "options": [
+            "Over (1) - Yes",
+            "Over (1) - No"
+          ]
+        },
+        {
+          "name": "Team 2, Totals in Overs, Comparison",
+          "cols": 3,
+          "options": [
+            "Over 1 Higher Than Over 2",
+            "Equal",
+            "Lower"
+          ]
+        }
+      ]
+    }
   }
 }
