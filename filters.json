@@ -1,0 +1,17 @@
+{
+  "rule_1_upcoming_days": 7,
+  "rule_2_sources": {
+    "espn_daily_scoreboard": true,
+    "cricbuzz_schedule_pages": true,
+    "cricbuzz_upcoming_list": true
+  },
+  "rule_3_auto_remove_started": true,
+  "rule_4_remove_duplicates": true,
+  "rule_5_sort_by_start_time": true,
+  "rule_6_timezone_offset_hours": 6,
+  "rule_6_timezone_label": "BST",
+  "rule_7_extra_filters": {
+    "exclude_keywords": [],
+    "include_only_keywords": []
+  }
+}
