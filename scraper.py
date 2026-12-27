@@ -40,7 +40,8 @@ def load_filters():
 
 
 def normalize_match_key(title):
-    cleaned = re.sub(r"[^a-z0-9\s]", " ", title.lower())
+    cleaned = re.sub(r"\(.*?\)", "", title.lower())
+    cleaned = re.sub(r"[^a-z0-9\s]", " ", cleaned)
     cleaned = re.sub(r"\b(vs|v|and)\b", "vs", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
@@ -86,7 +87,6 @@ def add_match_if_valid(matches, seen_keys, item, now_ms, max_ms, cfg):
         return
 
     if cfg.get("rule_4_remove_duplicates", True):
-        # Same day + normalized teams key
         day_bucket = int(start_ts // (12 * 3600 * 1000))
         dedup_key = f"{normalize_match_key(title)}_{day_bucket}"
         if dedup_key in seen_keys:
@@ -100,33 +100,55 @@ def fetch_espn_7_days(matches, seen_keys, now_ms, max_ms, cfg):
     days = int(cfg.get("rule_1_upcoming_days", 7))
     base_utc = datetime.now(timezone.utc)
 
+    # 1. Verified ESPN personalized header API for all cricket series & upcoming events
+    header_url = "https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&tz=Asia/Dhaka"
+    try:
+        res = requests.get(header_url, headers=HEADERS, timeout=15)
+        print(f"ESPN Header API status: {res.status_code}")
+        if res.status_code == 200:
+            data = res.json()
+            for sport_item in data.get("sports", []):
+                for league_block in sport_item.get("leagues", []):
+                    league_name = league_block.get("name", "ESPN Cricket")
+                    for ev in league_block.get("events", []):
+                        process_espn_event(ev, league_name, matches, seen_keys, now_ms, max_ms, cfg)
+    except Exception as e:
+        print("ESPN Header API error:", e)
+
+    # 2. ESPN site scoreboard endpoint per date
     for offset in range(days + 1):
         target_date = (base_utc + timedelta(days=offset)).strftime("%Y%m%d")
-        url = f"https://site.api.espn.com/apis/site/v2/sports/cricket/scoreboard?dates={target_date}"
+        url = f"https://site.web.api.espn.com/apis/site/v2/sports/cricket/scorepanel?dates={target_date}"
         try:
             res = requests.get(url, headers=HEADERS, timeout=15)
             if res.status_code != 200:
                 continue
             data = res.json()
-            for league_block in data.get("leagues", []):
-                league_name = league_block.get("name", "International / Domestic")
-                for ev in league_block.get("events", []):
+            for score_block in data.get("scores", []):
+                leagues = score_block.get("leagues", [])
+                league_name = leagues[0].get("name", "ESPN Cricket") if leagues and isinstance(leagues[0], dict) else "ESPN Cricket"
+                for ev in score_block.get("events", []):
                     process_espn_event(ev, league_name, matches, seen_keys, now_ms, max_ms, cfg)
-            for ev in data.get("events", []):
-                process_espn_event(ev, "ESPN Cricket", matches, seen_keys, now_ms, max_ms, cfg)
         except Exception as e:
-            print(f"ESPN date {target_date} error:", e)
+            print(f"ESPN scorepanel {target_date} error:", e)
 
 
 def process_espn_event(ev, default_series, matches, seen_keys, now_ms, max_ms, cfg):
     if not isinstance(ev, dict):
         return
-    status_obj = ev.get("status", {})
-    type_obj = status_obj.get("type", {}) if isinstance(status_obj, dict) else {}
-    state = str(type_obj.get("state", "")).lower() if isinstance(type_obj, dict) else ""
-    completed = bool(type_obj.get("completed", False)) if isinstance(type_obj, dict) else False
 
-    if completed or state in ("in", "post"):
+    status_val = ev.get("status", "")
+    state = ""
+    completed = False
+    if isinstance(status_val, dict):
+        type_obj = status_val.get("type", {})
+        if isinstance(type_obj, dict):
+            state = str(type_obj.get("state", "")).lower()
+            completed = bool(type_obj.get("completed", False))
+    elif isinstance(status_val, str):
+        state = status_val.lower()
+
+    if completed or state in ("in", "post", "live", "final"):
         return
 
     date_str = ev.get("date", "")
@@ -145,6 +167,8 @@ def process_espn_event(ev, default_series, matches, seen_keys, now_ms, max_ms, c
     link = "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures"
     if isinstance(links, list) and links and isinstance(links[0], dict):
         link = links[0].get("href") or link
+    elif ev.get("link"):
+        link = str(ev.get("link"))
 
     add_match_if_valid(
         matches,
@@ -215,17 +239,61 @@ def walk_cricbuzz_json(obj, matches, seen_keys, now_ms, max_ms, cfg, current_ser
             walk_cricbuzz_json(item, matches, seen_keys, now_ms, max_ms, cfg, current_series)
 
 
+def parse_cricbuzz_html_fallback(soup, matches, seen_keys, now_ms, max_ms, cfg):
+    # Parse visible match links & embedded epoch timestamps if __NEXT_DATA__ is absent
+    for a in soup.find_all("a", href=True):
+        href = a["href"]
+        if "/live-cricket-scores/" not in href:
+            continue
+        title = a.get_text(" ", strip=True)
+        if not title or " vs " not in title.lower():
+            continue
+
+        parent = a.find_parent(["div", "li"])
+        start_ts = None
+        if parent:
+            parent_html = str(parent)
+            # Look for 13-digit epoch millisecond timestamps in attributes or scripts
+            ts_matches = re.findall(r"\b(17\d{11}|18\d{11})\b", parent_html)
+            for ts_str in ts_matches:
+                val = int(ts_str)
+                if now_ms < val <= max_ms:
+                    start_ts = val
+                    break
+
+        if start_ts:
+            link = "https://www.cricbuzz.com" + href if href.startswith("/") else href
+            add_match_if_valid(
+                matches,
+                seen_keys,
+                {
+                    "source": "Cricbuzz",
+                    "series": "Cricbuzz Schedule",
+                    "title": title,
+                    "startTs": start_ts,
+                    "link": link
+                },
+                now_ms,
+                max_ms,
+                cfg
+            )
+
+
 def fetch_cricbuzz_pages(urls, matches, seen_keys, now_ms, max_ms, cfg):
     for url in urls:
         try:
             res = requests.get(url, headers=HEADERS, timeout=20)
+            print(f"Cricbuzz ({url}) status: {res.status_code}")
             if res.status_code != 200:
                 continue
             soup = BeautifulSoup(res.text, "html.parser")
             script = soup.find("script", id="__NEXT_DATA__")
+            before_count = len(matches)
             if script and script.string:
                 data = json.loads(script.string)
                 walk_cricbuzz_json(data, matches, seen_keys, now_ms, max_ms, cfg)
+            if len(matches) == before_count:
+                parse_cricbuzz_html_fallback(soup, matches, seen_keys, now_ms, max_ms, cfg)
         except Exception as e:
             print(f"Cricbuzz error ({url}):", e)
 
@@ -431,6 +499,7 @@ def main():
     cb_urls = []
     if sources.get("cricbuzz_schedule_pages", True):
         cb_urls.extend([
+            "https://www.cricbuzz.com/cricket-schedule/upcoming-series/all",
             "https://www.cricbuzz.com/cricket-schedule/upcoming-series/international",
             "https://www.cricbuzz.com/cricket-schedule/upcoming-series/domestic",
             "https://www.cricbuzz.com/cricket-schedule/upcoming-series/league",
