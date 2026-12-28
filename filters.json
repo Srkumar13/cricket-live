@@ -292,48 +292,46 @@
   },
   "mission_2_auto_slip": {
     "enabled": true,
-    "auto_generate": true,
-    "strict_window_no_advance": true,
-    "card_count_options": [
+    "strict_separate_ranges": true,
+    "no_advance_matches": true,
+    "persist_on_refresh": true,
+    "accumulator_sequence": [
       5,
-      6,
-      7
+      4,
+      3,
+      2,
+      5,
+      4,
+      3
     ],
-    "time_windows": [
+    "time_buckets": [
       {
         "id": "4h",
-        "label": "4h",
-        "hours": 4,
-        "min_matches": 3,
-        "trigger_exact": true
+        "label": "4 Hours",
+        "min_hours": 0,
+        "max_hours": 4,
+        "min_matches": 3
       },
       {
         "id": "6h",
-        "label": "6h",
-        "hours": 6,
-        "min_matches": 5,
-        "trigger_exact": true
+        "label": "6 Hours",
+        "min_hours": 4,
+        "max_hours": 6,
+        "min_matches": 5
       },
       {
         "id": "12h",
-        "label": "12h",
-        "hours": 12,
-        "min_matches": 5,
-        "trigger_exact": true
+        "label": "12 Hours",
+        "min_hours": 6,
+        "max_hours": 12,
+        "min_matches": 5
       },
       {
         "id": "24h",
-        "label": "24h",
-        "hours": 24,
-        "min_matches": 5,
-        "trigger_exact": true
-      },
-      {
-        "id": "7d",
-        "label": "7d",
-        "hours": 168,
-        "min_matches": 5,
-        "trigger_exact": false
+        "label": "24 Hours",
+        "min_hours": 12,
+        "max_hours": 24,
+        "min_matches": 5
       }
     ]
   }
