@@ -17,31 +17,23 @@
   "rule_8_series_aliases": {
     "Big Bash League": "Big Bash League",
     "Vijay Hazare Trophy": "Vijay Hazare Trophy",
-    "Super Smash": "Super Smash",
-    "Major League 4-day Tournament": "Major League 4-day",
+    "BCB D3 Trophy": "BCB D3 Trophy",
     "CSA 4-Day Series": "CSA 4-Day Series",
-    "CSA Four-Day Series": "CSA 4-Day Series",
+    "Indian Street Premier League": "ISPL",
     "Jay Trophy": "Jay Trophy",
     "President's Cup": "President's Cup",
-    "BCB D3 Trophy": "BCB D3 Trophy",
-    "Indian Street Premier League": "ISPL",
-    "Indian Softball Cricket League": "ISCL"
+    "Major League 4-day": "Major League 4-Day"
   },
   "rule_9_favorites_enabled": true,
-  "ui_settings": {
-    "language": "en",
-    "show_format_badge": true,
-    "show_source_badge": false,
-    "show_match_options_button": false,
-    "live_header_clock": true
-  },
   "rule_10_match_markets": {
+    "show_match_options_button": true,
     "shared_sections": [
       {
         "name": "Match Winner",
-        "cols": 2,
+        "cols": 3,
         "options": [
           "Team 1",
+          "Draw/Tie",
           "Team 2"
         ]
       },
@@ -54,27 +46,19 @@
         ]
       },
       {
-        "name": "1st Over Total Runs",
+        "name": "1st Innings Total Runs",
         "cols": 2,
         "options": [
-          "Over 5.5",
-          "Under 5.5"
-        ]
-      },
-      {
-        "name": "1st 6 Overs Total",
-        "cols": 2,
-        "options": [
-          "Over 45.5",
-          "Under 45.5"
+          "Over 165.5",
+          "Under 165.5"
         ]
       },
       {
         "name": "Total Match Sixes",
         "cols": 2,
         "options": [
-          "Over 10.5",
-          "Under 10.5"
+          "Over 12.5",
+          "Under 12.5"
         ]
       },
       {
@@ -97,50 +81,8 @@
         "name": "Fall of 1st Wicket",
         "cols": 2,
         "options": [
-          "Over 20.5",
-          "Under 20.5"
-        ]
-      },
-      {
-        "name": "Any Player to Score 50",
-        "cols": 2,
-        "options": [
-          "Yes",
-          "No"
-        ]
-      },
-      {
-        "name": "Any Player to Score 100",
-        "cols": 2,
-        "options": [
-          "Yes",
-          "No"
-        ]
-      },
-      {
-        "name": "Will There Be a Run Out",
-        "cols": 2,
-        "options": [
-          "Yes",
-          "No"
-        ]
-      },
-      {
-        "name": "Most Sixes",
-        "cols": 3,
-        "options": [
-          "Team 1",
-          "Draw",
-          "Team 2"
-        ]
-      },
-      {
-        "name": "Most Fours",
-        "cols": 3,
-        "options": [
-          "Team 1",
-          "Draw",
-          "Team 2"
+          "Over 22.5",
+          "Under 22.5"
         ]
       },
       {
@@ -150,131 +92,134 @@
           "Yes",
           "No"
         ]
-      },
-      {
-        "name": "Method of 1st Dismissal",
-        "cols": 3,
-        "options": [
-          "Caught",
-          "Bowled",
-          "Other"
-        ]
       }
     ],
     "team_specific_sections": {
       "team_1": [
         {
-          "name": "Team 1 Total Runs",
+          "name": "Top Batter",
           "cols": 2,
           "options": [
-            "Over 165.5",
-            "Under 165.5"
+            "Opener 1",
+            "Opener 2",
+            "No. 3",
+            "No. 4"
           ]
         },
         {
-          "name": "Team 1 1st Over Runs",
-          "cols": 2,
+          "name": "Top Bowler",
+          "cols": 3,
           "options": [
-            "Over 5.5",
-            "Under 5.5"
+            "Bowler 1",
+            "Bowler 2",
+            "Bowler 3"
           ]
         },
         {
-          "name": "Team 1 Powerplay Runs",
+          "name": "Team Total Runs",
           "cols": 2,
           "options": [
-            "Over 46.5",
-            "Under 46.5"
+            "Over 160.5",
+            "Under 160.5"
           ]
         },
         {
-          "name": "Team 1 Total Sixes",
+          "name": "First 6 Overs (Powerplay) Runs",
           "cols": 2,
           "options": [
-            "Over 5.5",
-            "Under 5.5"
+            "Over 48.5",
+            "Under 48.5"
           ]
         },
         {
-          "name": "Team 1 Total Fours",
-          "cols": 2,
+          "name": "Player of the Match",
+          "cols": 3,
           "options": [
-            "Over 13.5",
-            "Under 13.5"
+            "Captain",
+            "Star Batter",
+            "Lead Bowler"
           ]
         },
         {
-          "name": "Team 1 Top Batter Runs",
+          "name": "Most Sixes by Team",
           "cols": 2,
           "options": [
-            "Over 32.5",
-            "Under 32.5"
+            "Yes",
+            "No"
           ]
         },
         {
-          "name": "Team 1 Wickets Lost",
+          "name": "Method of 1st Dismissal",
           "cols": 2,
           "options": [
-            "Over 6.5",
-            "Under 6.5"
+            "Caught",
+            "Bowled",
+            "LBW",
+            "Run Out"
           ]
         }
       ],
       "team_2": [
         {
-          "name": "Team 2 Total Runs",
+          "name": "Top Batter",
           "cols": 2,
           "options": [
-            "Over 165.5",
-            "Under 165.5"
+            "Opener 1",
+            "Opener 2",
+            "No. 3",
+            "No. 4"
           ]
         },
         {
-          "name": "Team 2 1st Over Runs",
-          "cols": 2,
+          "name": "Top Bowler",
+          "cols": 3,
           "options": [
-            "Over 5.5",
-            "Under 5.5"
+            "Bowler 1",
+            "Bowler 2",
+            "Bowler 3"
           ]
         },
         {
-          "name": "Team 2 Powerplay Runs",
+          "name": "Team Total Runs",
           "cols": 2,
           "options": [
-            "Over 46.5",
-            "Under 46.5"
+            "Over 160.5",
+            "Under 160.5"
           ]
         },
         {
-          "name": "Team 2 Total Sixes",
+          "name": "First 6 Overs (Powerplay) Runs",
           "cols": 2,
           "options": [
-            "Over 5.5",
-            "Under 5.5"
+            "Over 48.5",
+            "Under 48.5"
           ]
         },
         {
-          "name": "Team 2 Total Fours",
-          "cols": 2,
+          "name": "Player of the Match",
+          "cols": 3,
           "options": [
-            "Over 13.5",
-            "Under 13.5"
+            "Captain",
+            "Star Batter",
+            "Lead Bowler"
           ]
         },
         {
-          "name": "Team 2 Top Batter Runs",
+          "name": "Most Sixes by Team",
           "cols": 2,
           "options": [
-            "Over 32.5",
-            "Under 32.5"
+            "Yes",
+            "No"
           ]
         },
         {
-          "name": "Team 2 Wickets Lost",
+          "name": "Method of 1st Dismissal",
           "cols": 2,
           "options": [
-            "Over 6.5",
-            "Under 6.5"
+            "Caught",
+            "Bowled",
+            "LBW",
+            "Run Out"
           ]
         }
       ]
@@ -282,25 +227,8 @@
   },
   "mission_2_auto_slips": {
     "enabled": true,
-    "auto_generate": true,
     "exact_trigger_mode": true,
-    "trigger_tolerance_seconds": 90,
-    "no_advance_matches": true,
-    "unique_matches_per_card": true,
-    "card_counts": [
-      5,
-      6,
-      7
-    ],
-    "fold_sequence_desc": [
-      5,
-      4,
-      3,
-      2,
-      5,
-      4,
-      3
-    ],
+    "trigger_tolerance_seconds": 65,
     "time_buckets": [
       {
         "id": "4h",
@@ -326,6 +254,20 @@
         "max_hours": 24,
         "min_matches": 5
       }
+    ],
+    "card_counts": [
+      5,
+      6,
+      7
+    ],
+    "fold_sequence_desc": [
+      5,
+      4,
+      3,
+      2,
+      5,
+      4,
+      3
     ]
   }
 }

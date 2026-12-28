@@ -19,14 +19,12 @@ def map_series(name, aliases):
         if k.lower() in low: return v
     return name.strip()
 
-def detect_format(raw_fmt, title, series):
-    txt = f"{raw_fmt} {title} {series}".lower()
-    if "t10" in txt or "10-over" in txt or "street premier" in txt: return "T10"
-    if "the hundred" in txt or "100-ball" in txt: return "Hundred"
-    if "first-class" in txt or "first class" in txt or "4-day" in txt or "four-day" in txt or "3-day" in txt or "ranji" in txt or "sheffield" in txt or "plunket" in txt or "jay trophy" in txt: return "First-Class"
-    if "test" in txt: return "Test"
-    if "list a" in txt or "vijay hazare" in txt or "one-day" in txt or "1-day" in txt or "50-over" in txt or "odi" in txt or "president's cup" in txt: return "ODI"
-    if "t20" in txt or "twenty20" in txt or "big bash" in txt or "super smash" in txt or "sa20" in txt or "ilt20" in txt or "bpl" in txt or "ipl" in txt or "psl" in txt or "cpl" in txt or "softball" in txt: return "T20"
+def detect_format(title, series, desc=""):
+    txt = f"{title} {series} {desc}".lower()
+    if any(k in txt for k in ["t10", "10-over", "street premier", "ispl"]): return "T10"
+    if any(k in txt for k in ["t20", "twenty20", "big bash", "bbl", "ipl", "bpl", "psl", "sa20", "ilt20", "super smash"]): return "T20"
+    if any(k in txt for k in ["test", "4-day", "3-day", "first-class", "ranji", "sheffield", "plunket", "csa 4-day", "jay trophy"]): return "Test"
+    if any(k in txt for k in ["odi", "one-day", "one day", "list a", "vijay hazare", "president's cup", "50-over"]): return "ODI"
     return "Cricket"
 
 def extract_teams(title):
@@ -58,9 +56,8 @@ def add_match(matches, seen, item, now_ms, max_ms, cfg):
         if key in seen: return
         seen.add(key)
     t1, t2 = extract_teams(title)
-    fmt = detect_format(item.get("rawFmt", ""), title, raw_s)
+    fmt = item.get("format") or detect_format(title, raw_s)
     item.update({"id": key, "team1": t1, "team2": t2, "format": fmt})
-    item.pop("rawFmt", None)
     matches.append(item)
 
 def fetch_espn(matches, seen, now_ms, max_ms, cfg):
@@ -94,11 +91,12 @@ def parse_espn(ev, def_s, matches, seen, now_ms, max_ms, cfg):
     if ev.get("date"):
         try: ts = int(datetime.fromisoformat(str(ev["date"]).replace("Z", "+00:00")).timestamp() * 1000)
         except Exception: pass
-    cls = ev.get("class", {})
-    raw_fmt = f"{ev.get('eventType','')} {cls.get('generalClassCard','') if isinstance(cls, dict) else ''}"
     links = ev.get("links", [])
     lnk = links[0].get("href") if isinstance(links, list) and links else "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures"
-    add_match(matches, seen, {"source": "ESPNcricinfo", "series": def_s, "title": str(ev.get("name") or ev.get("shortName") or ""), "startTs": ts, "link": lnk, "rawFmt": raw_fmt}, now_ms, max_ms, cfg)
+    ev_type = str(ev.get("eventType") or (ev.get("class") or {}).get("generalClassCard") or "")
+    title = str(ev.get("name") or ev.get("shortName") or "")
+    fmt = detect_format(title, def_s, ev_type)
+    add_match(matches, seen, {"source": "ESPNcricinfo", "series": def_s, "title": title, "startTs": ts, "link": lnk, "format": fmt}, now_ms, max_ms, cfg)
 
 def walk_cb(obj, matches, seen, now_ms, max_ms, cfg, cur_s="Cricbuzz"):
     if isinstance(obj, dict):
@@ -117,9 +115,11 @@ def walk_cb(obj, matches, seen, now_ms, max_ms, cfg, cur_s="Cricbuzz"):
                 mid = mi.get("matchId", "")
                 desc = mi.get("matchDesc", "")
                 mfmt = mi.get("matchFormat", "")
+                s_name = mi.get("seriesName") or cur_s
                 title = f"{n1} vs {n2}" + (f" ({desc})" if desc else "")
                 lnk = f"https://www.cricbuzz.com/live-cricket-scores/{mid}" if mid else "https://www.cricbuzz.com/cricket-schedule/upcoming-series/all"
-                add_match(matches, seen, {"source": "Cricbuzz", "series": mi.get("seriesName") or cur_s, "title": title, "startTs": ts, "link": lnk, "rawFmt": f"{mfmt} {desc}"}, now_ms, max_ms, cfg)
+                fmt = detect_format(title, s_name, f"{desc} {mfmt}")
+                add_match(matches, seen, {"source": "Cricbuzz", "series": s_name, "title": title, "startTs": ts, "link": lnk, "format": fmt}, now_ms, max_ms, cfg)
         for v in obj.values(): walk_cb(v, matches, seen, now_ms, max_ms, cfg, cur_s)
     elif isinstance(obj, list):
         for x in obj: walk_cb(x, matches, seen, now_ms, max_ms, cfg, cur_s)
@@ -142,7 +142,6 @@ def build_html(matches, cfg):
     m_json = json.dumps(matches, ensure_ascii=False)
     mkt_json = json.dumps(cfg.get("rule_10_match_markets", {}), ensure_ascii=False)
     m2_json = json.dumps(cfg.get("mission_2_auto_slips", {}), ensure_ascii=False)
-    ui_json = json.dumps(cfg.get("ui_settings", {}), ensure_ascii=False)
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -171,14 +170,17 @@ h1{{font-size:15px;margin:0}}.sync{{font-size:11px;color:#16a34a;font-weight:600
 .s-mt{{font-size:12px;font-weight:700;color:#0f172a}}.s-sub{{font-size:10px;color:#64748b;margin:2px 0}}
 .s-pick{{display:inline-block;font-size:11px;font-weight:700;background:#111827;color:#fff;padding:3px 7px;border-radius:4px;margin-top:2px}}
 .batch-blk{{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px;margin-bottom:10px}}
-.batch-hdr{{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#0369a1;margin-bottom:6px}}
+.batch-hdr{{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#0369a1;margin-bottom:6px}}
 .del-btn{{font-size:10px;color:#dc2626;background:none;border:none;font-weight:700;cursor:pointer}}
 .card{{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:11px;margin-bottom:9px}}
 .top-r{{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}}
 .ser{{font-size:11px;font-weight:600;color:#0369a1}}
-.fmt{{font-size:10px;font-weight:700;color:#1e40af;background:#dbeafe;padding:2px 6px;border-radius:4px;margin-right:4px}}
-.fmt.t20{{color:#065f46;background:#d1fae5}}.fmt.odi{{color:#92400e;background:#fef3c7}}.fmt.test,.fmt.first-class{{color:#7f1d1d;background:#fee2e2}}.fmt.t10{{color:#5b21b6;background:#ede9fe}}
-.star{{background:none;border:none;font-size:17px;cursor:pointer;color:#9ca3af;padding:0 2px}}.star.on{{color:#f59e0b}}
+.fmt{{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}}
+.fmt.T20{{background:#dcfce7;color:#166534;border-color:#86efac}}
+.fmt.ODI{{background:#fef3c7;color:#92400e;border-color:#fde68a}}
+.fmt.Test{{background:#fee2e2;color:#991b1b;border-color:#fca5a5}}
+.fmt.T10{{background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe}}
+.star{{background:none;border:none;font-size:17px;cursor:pointer;color:#9ca3af;padding:0 2px;margin-left:5px}}.star.on{{color:#f59e0b}}
 .ttl{{font-size:14px;font-weight:700;margin:3px 0 5px}}.tm{{font-size:12px;color:#b45309;font-weight:600;margin-bottom:7px}}
 .ftr{{display:flex;justify-content:space-between;align-items:center}}.lnk{{font-size:12px;color:#2563eb;text-decoration:none;font-weight:600}}
 .mbtn{{font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;border:1px solid #d1d5db;background:#f9fafb;cursor:pointer}}
@@ -197,13 +199,13 @@ h1{{font-size:15px;margin:0}}.sync{{font-size:11px;color:#16a34a;font-weight:600
 <h1>Upcoming {days} Days Matches (<span id="cnt">0</span>)</h1>
 <div style="display:flex;align-items:center;gap:6px">
 <button id="favBtn" class="fbtn" onclick="togFavMode()">★ Favorites</button>
-<span id="liveSync" class="sync">● {now_str} {tz_l}</span>
+<span id="liveClk" class="sync">● {now_str} {tz_l}</span>
 </div>
 </div>
 <div id="m2Area" class="m2-box"></div>
 <div id="list"></div>
 <script>
-const MATCHES={m_json},MKT={mkt_json},M2={m2_json},UI={ui_json},TZ={tz_h}*3600000,TZL="{tz_l}";
+const MATCHES={m_json},MKT={mkt_json},M2={m2_json},TZ={tz_h}*3600000,TZL="{tz_l}";
 let favs=new Set(JSON.parse(localStorage.getItem("c_favs")||"[]")),onlyFav=false,openP=new Set(),tTab={{}},picks=JSON.parse(localStorage.getItem("c_picks")||"{{}}");
 let curBkt=(M2.time_buckets&&M2.time_buckets[0])?M2.time_buckets[0].id:"4h",showHist=false;
 let savedBatches=JSON.parse(localStorage.getItem("c_m2_batches")||"[]");
@@ -218,12 +220,6 @@ const tm=Math.floor(df/60000);if(tm<60)return `Starts in: ${{tm}}m ${{Math.floor
 const h=Math.floor(tm/60),rm=tm%60;if(h<24)return `Starts in: ${{h}}h ${{rm}}m`;
 return `Starts in: ${{Math.floor(h/24)}}d ${{h%24}}h`;
 }}
-function updClock(now){{
-if(UI.live_header_clock!==false){{
-const el=document.getElementById("liveSync");
-if(el)el.innerText=`● ${{fmtT(now)}}`;
-}}
-}}
 function shuf(a){{let b=[...a];for(let i=b.length-1;i>0;i--){{let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}}return b;}}
 function foldName(n){{return n===5?"5-fold accumulator":n===4?"4-fold accumulator":n===3?"Treble":n===2?"Double":"Single";}}
 
@@ -236,19 +232,11 @@ const opt=sec.options[Math.floor(Math.random()*sec.options.length)];
 return `${{tName}} • ${{sec.name}}: ${{opt}}`;
 }}
 
-function checkExactTriggers(now){{
-const bkts=M2.time_buckets||[];
-const tol=(M2.trigger_tolerance_seconds||90)*1000;
-let changed=false;
-bkts.forEach(bkt=>{{
-const targetMs=bkt.max_hours*3600000;
-const triggers=MATCHES.filter(m=>m.startTs>now && Math.abs((m.startTs-now)-targetMs)<=tol);
-if(!triggers.length)return;
-const pool=MATCHES.filter(m=>m.startTs>now && (m.startTs-now)<=targetMs);
-if(pool.length<bkt.min_matches)return;
-const trigKey=triggers.map(x=>x.id).sort().join(",");
-const sig=`${{bkt.id}}|${{trigKey}}`;
-if(savedBatches.some(x=>x.sig===sig))return;
+function createBatch(bkt,pool,now){{
+const mIds=pool.map(x=>x.id).sort().join(",");
+const sig=`${{bkt.id}}|${{mIds}}`;
+let found=savedBatches.find(x=>x.sig===sig);
+if(found)return found;
 const counts=M2.card_counts||[5,6,7];
 const totalCards=counts[Math.floor(Math.random()*counts.length)];
 const seq=(M2.fold_sequence_desc||[5,4,3,2,5,4,3]).slice(0,totalCards);
@@ -257,11 +245,32 @@ const sz=Math.min(fSize,pool.length);
 const chosen=shuf(pool).slice(0,sz);
 return {{type:foldName(sz),legs:chosen.map(m=>({{id:m.id,title:m.title,series:m.series,format:m.format,startTs:m.startTs,pick:getRandPick(m)}}))}};
 }});
-savedBatches.unshift({{sig:sig,bktId:bkt.id,bktLabel:bkt.label,createdAt:fmtT(now),cards:cards}});
-if(savedBatches.length>40)savedBatches=savedBatches.slice(0,40);
+const batch={{sig:sig,bktId:bkt.id,bktLabel:bkt.label,createdAt:fmtT(now),cards:cards}};
+savedBatches.unshift(batch);
+if(savedBatches.length>50)savedBatches=savedBatches.slice(0,50);
+localStorage.setItem("c_m2_batches",JSON.stringify(savedBatches));
+return batch;
+}}
+
+function checkExactTriggers(now){{
+const bkts=M2.time_buckets||[];
+const tol=(M2.trigger_tolerance_seconds||65)*1000;
+let changed=false;
+bkts.forEach(bkt=>{{
+const targetMs=bkt.max_hours*3600000;
+const hasExactMatch=MATCHES.some(m=>m.startTs>now && Math.abs((m.startTs-now)-targetMs)<=tol);
+if(hasExactMatch){{
+const pool=MATCHES.filter(m=>m.startTs>now && (m.startTs-now)<=targetMs);
+if(pool.length>=bkt.min_matches){{
+const mIds=pool.map(x=>x.id).sort().join(",");
+const sig=`${{bkt.id}}|${{mIds}}`;
+if(!savedBatches.some(x=>x.sig===sig)){{
+createBatch(bkt,pool,now);
 changed=true;
+}}
+}}
+}}
 }});
-if(changed)localStorage.setItem("c_m2_batches",JSON.stringify(savedBatches));
 return changed;
 }}
 
@@ -269,7 +278,7 @@ function renderCardsHtml(cards){{
 return `<div class="swipe-row">`+cards.map((c,i)=>`
 <div class="s-card">
 <div class="s-hdr"><span class="s-type">${{c.type}}</span><span class="s-cnt">Card ${{i+1}}/${{cards.length}}</span></div>
-${{c.legs.map(l=>`<div class="s-leg"><div class="s-mt">${{l.title}}</div><div class="s-sub">${{l.series}}${{l.format?` [${{l.format}}]`:""}} • ${{fmtT(l.startTs)}}</div><div class="s-pick">${{l.pick}}</div></div>`).join("")}}
+${{c.legs.map(l=>`<div class="s-leg"><div class="s-mt">${{l.title}}</div><div class="s-sub">${{l.series}} [${{l.format||"Cricket"}}] • ${{fmtT(l.startTs)}}</div><div class="s-pick">${{l.pick}}</div></div>`).join("")}}
 </div>`).join("")+`</div>`;
 }}
 
@@ -286,11 +295,12 @@ if(!savedBatches.length)bodyHtml=`<div class="empty">No saved batches yet.</div>
 else bodyHtml=savedBatches.map((bt,idx)=>`<div class="batch-blk"><div class="batch-hdr"><span>${{bt.bktLabel}} • ${{bt.createdAt}}</span><button class="del-btn" onclick="delBatch(${{idx}})">Delete</button></div>${{renderCardsHtml(bt.cards)}}</div>`).join("");
 }}else{{
 const bkt=bkts.find(x=>x.id===curBkt)||bkts[0];
-const bBatches=savedBatches.filter(x=>x.bktId===bkt.id);
-if(!bBatches.length){{
+const bktBatches=savedBatches.filter(x=>x.bktId===bkt.id);
+if(!bktBatches.length){{
 bodyHtml=`<div class="empty">No batch triggered at exact ${{bkt.label}} (min ${{bkt.min_matches}} matches) yet.</div>`;
 }}else{{
-bodyHtml=bBatches.map(bt=>`<div class="batch-blk"><div class="batch-hdr"><span>Triggered: ${{bt.createdAt}}</span><span>${{bt.cards.length}} Cards</span></div>${{renderCardsHtml(bt.cards)}}</div>`).join("");
+const latest=bktBatches[0];
+bodyHtml=`<div class="batch-hdr"><span>Triggered: ${{latest.createdAt}}</span><span>${{latest.cards.length}} Cards</span></div>${{renderCardsHtml(latest.cards)}}`;
 }}
 }}
 box.innerHTML=`<div class="m2-top"><div class="t-tabs">${{tabsHtml}}</div>${{histBtnHtml}}</div>${{bodyHtml}}`;
@@ -315,28 +325,27 @@ return `<div class="msec"><div class="mttl">${{s.name}}</div><div class="${{gc}}
 
 function render(){{
 const now=Date.now();
-updClock(now);
+const clk=document.getElementById("liveClk");
+if(clk)clk.innerText=`● ${{fmtT(now)}}`;
 renderM2(now);
 const act=MATCHES.filter(m=>m.startTs>now && (!onlyFav||favs.has(m.id)));
 document.getElementById("cnt").innerText=act.length;
 const el=document.getElementById("list");
-if(!act.length){{el.innerHTML='<div class="empty">No upcoming matches found.</div>';return;}}
-const showFmt=UI.show_format_badge!==false;
-const showOpts=UI.show_match_options_button===true;
+if(!act.length){{el.innerHTML='<div class="empty">No matches available.</div>';return;}}
+const showMkt=MKT.show_match_options_button!==false;
 el.innerHTML=act.map(m=>{{
 const isS=favs.has(m.id),isO=openP.has(m.id),ct=tTab[m.id]||"team_1";
-const fCls=(m.format||"").toLowerCase();
-const fmtBadge=showFmt?`<span class="fmt ${{fCls}}">${{m.format||"Cricket"}}</span>`:"";
-const optBtn=showOpts?`<button class="mbtn" onclick="togPnl('${{m.id}}')">${{isO?"Close ▲":"Match Options ▼"}}</button>`:"";
-const pnl=(showOpts&&isO)?`<div class="mpnl open"><div class="ttabs"><button class="ttab ${{ct==="team_1"?"act":""}}" onclick="setTT('${{m.id}}','team_1')">Team 1: ${{m.team1}}</button><button class="ttab ${{ct==="team_2"?"act":""}}" onclick="setTT('${{m.id}}','team_2')">Team 2: ${{m.team2}}</button></div>${{renderSecs(m.id,ct,MKT.shared_sections||[])}}${{renderSecs(m.id,ct,(MKT.team_specific_sections&&MKT.team_specific_sections[ct])||[])}}</div>`:"";
-return `<div class="card"><div class="top-r"><span class="ser">${{m.series}}</span><div>${{fmtBadge}}<button class="star ${{isS?"on":""}}" onclick="togFav('${{m.id}}')">${{isS?"★":"☆"}}</button></div></div><div class="ttl">${{m.title}}</div><div class="tm">${{fmtT(m.startTs)}} • ${{fmtC(m.startTs-now)}}</div><div class="ftr"><a class="lnk" href="${{m.link}}" target="_blank">Details →</a>${{optBtn}}</div>${{pnl}}</div>`;
+const mBtnHtml=showMkt?`<button class="mbtn" onclick="togPnl('${{m.id}}')">${{isO?"Close ▲":"Match Options ▼"}}</button>`:"";
+const pnl=(showMkt&&isO)?`<div class="mpnl open"><div class="ttabs"><button class="ttab ${{ct==="team_1"?"act":""}}" onclick="setTT('${{m.id}}','team_1')">Team 1: ${{m.team1}}</button><button class="ttab ${{ct==="team_2"?"act":""}}" onclick="setTT('${{m.id}}','team_2')">Team 2: ${{m.team2}}</button></div>${{renderSecs(m.id,ct,MKT.shared_sections||[])}}${{renderSecs(m.id,ct,(MKT.team_specific_sections&&MKT.team_specific_sections[ct])||[])}}</div>`:"";
+return `<div class="card"><div class="top-r"><span class="ser">${{m.series}}</span><div><span class="fmt ${{m.format}}">${{m.format}}</span><button class="star ${{isS?"on":""}}" onclick="togFav('${{m.id}}')">${{isS?"★":"☆"}}</button></div></div><div class="ttl">${{m.title}}</div><div class="tm">${{fmtT(m.startTs)}} • ${{fmtC(m.startTs-now)}}</div><div class="ftr"><a class="lnk" href="${{m.link}}" target="_blank">Details →</a>${{mBtnHtml}}</div>${{pnl}}</div>`;
 }}).join("");
 }}
 render();
 setInterval(()=>{{
 const now=Date.now();
-updClock(now);
-if(checkExactTriggers(now)){{renderM2(now);}}
+const clk=document.getElementById("liveClk");
+if(clk)clk.innerText=`● ${{fmtT(now)}}`;
+if(checkExactTriggers(now))renderM2(now);
 if(!openP.size){{
 const act=MATCHES.filter(m=>m.startTs>now && (!onlyFav||favs.has(m.id)));
 document.querySelectorAll(".tm").forEach((el,i)=>{{if(act[i])el.innerText=`${{fmtT(act[i].startTs)}} • ${{fmtC(act[i].startTs-now)}}`;}});
