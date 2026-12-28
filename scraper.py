@@ -11,7 +11,6 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9"
 }
 
-
 def load_filters():
     default_filters = {
         "rule_1_upcoming_days": 7,
@@ -35,6 +34,19 @@ def load_filters():
             "enabled": True,
             "shared_sections": [],
             "team_specific_sections": {"team_1": [], "team_2": []}
+        },
+        "mission_2_auto_slip": {
+            "enabled": True,
+            "auto_generate": True,
+            "strict_window_no_advance": True,
+            "card_count_options": [5, 6, 7],
+            "time_windows": [
+                {"id": "4h", "label": "4h", "hours": 4, "min_matches": 3, "trigger_exact": True},
+                {"id": "6h", "label": "6h", "hours": 6, "min_matches": 5, "trigger_exact": True},
+                {"id": "12h", "label": "12h", "hours": 12, "min_matches": 5, "trigger_exact": True},
+                {"id": "24h", "label": "24h", "hours": 24, "min_matches": 5, "trigger_exact": True},
+                {"id": "7d", "label": "7d", "hours": 168, "min_matches": 5, "trigger_exact": False}
+            ]
         }
     }
     try:
@@ -45,7 +57,6 @@ def load_filters():
         pass
     return default_filters
 
-
 def map_series_alias(series_name, aliases):
     if not series_name:
         return "Cricket"
@@ -55,7 +66,6 @@ def map_series_alias(series_name, aliases):
             return friendly_val
     return series_name.strip()
 
-
 def extract_teams(title):
     clean = re.sub(r"\(.*?\)", "", title).strip()
     parts = re.split(r"\s+(?:vs|v)\s+", clean, maxsplit=1, flags=re.IGNORECASE)
@@ -63,14 +73,12 @@ def extract_teams(title):
         return parts[0].strip(), parts[1].strip()
     return "Team 1", "Team 2"
 
-
 def normalize_match_key(title):
     cleaned = re.sub(r"\(.*?\)", "", title.lower())
     cleaned = re.sub(r"[^a-z0-9\s]", " ", cleaned)
     cleaned = re.sub(r"\b(vs|v|and)\b", "vs", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
-
 
 def is_valid_upcoming(start_ts, now_ms, max_ms, rule_3_enabled):
     if not start_ts:
@@ -80,7 +88,6 @@ def is_valid_upcoming(start_ts, now_ms, max_ms, rule_3_enabled):
     if start_ts > max_ms:
         return False
     return True
-
 
 def passes_keyword_filters(text, extra_filters):
     lower_text = text.lower()
@@ -92,7 +99,6 @@ def passes_keyword_filters(text, extra_filters):
     if includes and not any(kw in lower_text for kw in includes):
         return False
     return True
-
 
 def add_match_if_valid(matches, seen_keys, item, now_ms, max_ms, cfg):
     start_ts = item.get("startTs")
@@ -123,7 +129,6 @@ def add_match_if_valid(matches, seen_keys, item, now_ms, max_ms, cfg):
     item["team1"] = t1
     item["team2"] = t2
     matches.append(item)
-
 
 def fetch_espn_7_days(matches, seen_keys, now_ms, max_ms, cfg):
     days = int(cfg.get("rule_1_upcoming_days", 7))
@@ -157,7 +162,6 @@ def fetch_espn_7_days(matches, seen_keys, now_ms, max_ms, cfg):
                     process_espn_event(ev, league_name, matches, seen_keys, now_ms, max_ms, cfg)
         except Exception as e:
             print(f"ESPN scorepanel {target_date} error:", e)
-
 
 def process_espn_event(ev, default_series, matches, seen_keys, now_ms, max_ms, cfg):
     if not isinstance(ev, dict):
@@ -201,7 +205,6 @@ def process_espn_event(ev, default_series, matches, seen_keys, now_ms, max_ms, c
         now_ms, max_ms, cfg
     )
 
-
 def walk_cricbuzz_json(obj, matches, seen_keys, now_ms, max_ms, cfg, current_series="Cricbuzz"):
     if isinstance(obj, dict):
         if "seriesName" in obj and isinstance(obj["seriesName"], str):
@@ -239,7 +242,6 @@ def walk_cricbuzz_json(obj, matches, seen_keys, now_ms, max_ms, cfg, current_ser
         for item in obj:
             walk_cricbuzz_json(item, matches, seen_keys, now_ms, max_ms, cfg, current_series)
 
-
 def parse_cricbuzz_html_fallback(soup, matches, seen_keys, now_ms, max_ms, cfg):
     for a in soup.find_all("a", href=True):
         href = a["href"]
@@ -266,7 +268,6 @@ def parse_cricbuzz_html_fallback(soup, matches, seen_keys, now_ms, max_ms, cfg):
                 now_ms, max_ms, cfg
             )
 
-
 def fetch_cricbuzz_pages(urls, matches, seen_keys, now_ms, max_ms, cfg):
     for url in urls:
         try:
@@ -284,7 +285,6 @@ def fetch_cricbuzz_pages(urls, matches, seen_keys, now_ms, max_ms, cfg):
         except Exception as e:
             print(f"Cricbuzz error ({url}):", e)
 
-
 def build_html(matches, cfg):
     tz_offset = cfg.get("rule_6_timezone_offset_hours", 6)
     tz_label = cfg.get("rule_6_timezone_label", "BST")
@@ -293,9 +293,23 @@ def build_html(matches, cfg):
     days = cfg.get("rule_1_upcoming_days", 7)
     fav_enabled = "true" if cfg.get("rule_9_favorites_enabled", True) else "false"
     markets_cfg = cfg.get("rule_10_match_markets", {"enabled": True, "shared_sections": [], "team_specific_sections": {"team_1": [], "team_2": []}})
+    mission_2_cfg = cfg.get("mission_2_auto_slip", {
+        "enabled": True,
+        "auto_generate": True,
+        "strict_window_no_advance": True,
+        "card_count_options": [5, 6, 7],
+        "time_windows": [
+            {"id": "4h", "label": "4h", "hours": 4, "min_matches": 3, "trigger_exact": True},
+            {"id": "6h", "label": "6h", "hours": 6, "min_matches": 5, "trigger_exact": True},
+            {"id": "12h", "label": "12h", "hours": 12, "min_matches": 5, "trigger_exact": True},
+            {"id": "24h", "label": "24h", "hours": 24, "min_matches": 5, "trigger_exact": True},
+            {"id": "7d", "label": "7d", "hours": 168, "min_matches": 5, "trigger_exact": False}
+        ]
+    })
 
     matches_json = json.dumps(matches, ensure_ascii=False)
     markets_json = json.dumps(markets_cfg, ensure_ascii=False)
+    mission_2_json = json.dumps(mission_2_cfg, ensure_ascii=False)
 
     html = f"""<!DOCTYPE html>
 <html lang="bn">
@@ -339,6 +353,127 @@ def build_html(matches, cfg):
             background: #fef3c7;
             border-color: #f59e0b;
             color: #b45309;
+        }}
+        .m2-box {{
+            background: #ffffff;
+            border: 1px solid #111827;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }}
+        .m2-top {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 6px;
+        }}
+        .m2-title {{
+            font-size: 13px;
+            font-weight: 800;
+            color: #111827;
+        }}
+        .m2-badge {{
+            font-size: 10px;
+            font-weight: 700;
+            background: #f3f4f6;
+            color: #111827;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }}
+        .m2-windows {{
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            margin-bottom: 10px;
+        }}
+        .win-btn {{
+            padding: 6px 4px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: #f9fafb;
+            color: #374151;
+            cursor: pointer;
+            text-align: center;
+        }}
+        .win-btn.active {{
+            background: #111827;
+            color: #ffffff;
+            border-color: #111827;
+        }}
+        .swipe-track {{
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 10px;
+            padding-bottom: 6px;
+            scrollbar-width: thin;
+        }}
+        .slip-card {{
+            flex: 0 0 92%;
+            scroll-snap-align: start;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 10px;
+        }}
+        .slip-head {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+        }}
+        .slip-fold {{
+            font-size: 12px;
+            font-weight: 800;
+            color: #111827;
+        }}
+        .slip-idx {{
+            font-size: 11px;
+            font-weight: 700;
+            color: #0369a1;
+            background: #e0f2fe;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }}
+        .slip-leg {{
+            padding: 6px 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }}
+        .slip-leg:last-child {{ border-bottom: none; padding-bottom: 0; }}
+        .leg-match {{
+            font-size: 12px;
+            font-weight: 700;
+            color: #111827;
+        }}
+        .leg-meta {{
+            font-size: 10px;
+            color: #6b7280;
+            margin: 2px 0;
+        }}
+        .leg-pick {{
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            background: #111827;
+            color: #ffffff;
+            padding: 2px 7px;
+            border-radius: 4px;
+            margin-top: 2px;
+        }}
+        .m2-skip-msg {{
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 6px;
+            padding: 10px;
         }}
         .card {{
             background-color: #ffffff;
@@ -479,11 +614,14 @@ def build_html(matches, cfg):
             <span class="sync-info">● {now_str} {tz_label}</span>
         </div>
     </div>
+
+    <div id="mission2Container"></div>
     <div id="list"></div>
 
     <script>
         const ALL_MATCHES = {matches_json};
         const MARKETS_CFG = {markets_json};
+        const M2_CFG = {mission_2_json};
         const TZ_OFFSET_MS = {tz_offset} * 3600 * 1000;
         const TZ_LABEL = "{tz_label}";
         const AUTO_REMOVE = {"true" if cfg.get("rule_3_auto_remove_started", True) else "false"};
@@ -494,6 +632,10 @@ def build_html(matches, cfg):
         let openPanels = new Set();
         let activeTeamTab = {{}};
         let selectedPills = JSON.parse(localStorage.getItem("cric_picks") || "{{}}");
+
+        let activeWindowId = null;
+        let generatedSlips = [];
+        let lastTriggerBucket = "";
 
         function saveFavs() {{
             localStorage.setItem("cric_favs", JSON.stringify([...favorites]));
@@ -535,6 +677,92 @@ def build_html(matches, cfg):
             render();
         }}
 
+        function shuffleArray(arr) {{
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {{
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }}
+            return a;
+        }}
+
+        function getRandomPickForMatch(match) {{
+            const teamKey = Math.random() < 0.5 ? "team_1" : "team_2";
+            const teamName = teamKey === "team_1" ? match.team1 : match.team2;
+            const shared = MARKETS_CFG.shared_sections || [];
+            const specific = (MARKETS_CFG.team_specific_sections && MARKETS_CFG.team_specific_sections[teamKey]) || [];
+            const pool = [...shared, ...specific];
+            if (pool.length === 0) return `${{teamName}} • 1X2: W1`;
+            const sec = pool[Math.floor(Math.random() * pool.length)];
+            const opt = sec.options[Math.floor(Math.random() * sec.options.length)];
+            return `${{teamName}} • ${{sec.name}}: ${{opt}}`;
+        }}
+
+        function getFoldLabel(n) {{
+            if (n === 1) return "Single";
+            if (n === 2) return "Double";
+            if (n === 3) return "Treble";
+            return `${{n}}-fold accumulator`;
+        }}
+
+        function selectWindow(winId) {{
+            activeWindowId = winId;
+            autoBuildSlips(true);
+            renderMission2();
+        }}
+
+        function detectAutoWindow(now) {{
+            const windows = M2_CFG.time_windows || [];
+            for (const w of windows) {{
+                const maxDiff = w.hours * 3600 * 1000;
+                const count = ALL_MATCHES.filter(m => m.startTs > now && (m.startTs - now) <= maxDiff).length;
+                if (count >= w.min_matches) return w.id;
+            }}
+            return windows.length ? windows[windows.length - 1].id : "7d";
+        }}
+
+        function autoBuildSlips(forceRebuild) {{
+            if (!M2_CFG.enabled) return;
+            const now = Date.now();
+            if (!activeWindowId) {{
+                activeWindowId = detectAutoWindow(now);
+            }}
+            const winObj = (M2_CFG.time_windows || []).find(w => w.id === activeWindowId);
+            if (!winObj) return;
+
+            const bucket = `${{activeWindowId}}_${{Math.floor(now / 60000)}}`;
+            if (!forceRebuild && bucket === lastTriggerBucket && generatedSlips.length > 0) return;
+            lastTriggerBucket = bucket;
+
+            const maxDiff = winObj.hours * 3600 * 1000;
+            const eligible = ALL_MATCHES.filter(m => m.startTs > now && (m.startTs - now) <= maxDiff);
+
+            if (eligible.length < winObj.min_matches) {{
+                generatedSlips = [];
+                return;
+            }}
+
+            const cardOpts = M2_CFG.card_count_options || [5, 6, 7];
+            const numCards = cardOpts[Math.floor(Math.random() * cardOpts.length)];
+            const maxFold = Math.min(5, eligible.length);
+            const minFold = Math.min(2, maxFold);
+
+            const slips = [];
+            for (let c = 0; c < numCards; c++) {{
+                const foldSize = Math.floor(Math.random() * (maxFold - minFold + 1)) + minFold;
+                const pickedMatches = shuffleArray(eligible).slice(0, foldSize);
+                const legs = pickedMatches.map(m => ({{
+                    match: m,
+                    pickText: getRandomPickForMatch(m)
+                }}));
+                slips.push({{
+                    foldLabel: getFoldLabel(foldSize),
+                    legs: legs
+                }});
+            }}
+            generatedSlips = slips;
+        }}
+
         function formatBST(ts) {{
             const d = new Date(ts + TZ_OFFSET_MS);
             const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -562,10 +790,66 @@ def build_html(matches, cfg):
             return `শুরু হতে বাকি: ${{days}} দিন ${{remHrs}} ঘণ্টা`;
         }}
 
+        function renderMission2() {{
+            const container = document.getElementById("mission2Container");
+            if (!M2_CFG.enabled) {{
+                container.innerHTML = "";
+                return;
+            }}
+            const now = Date.now();
+            const windows = M2_CFG.time_windows || [];
+            const winObj = windows.find(w => w.id === activeWindowId) || windows[0];
+            const maxDiff = winObj ? winObj.hours * 3600 * 1000 : 0;
+            const eligibleCount = ALL_MATCHES.filter(m => m.startTs > now && (m.startTs - now) <= maxDiff).length;
+
+            const winButtonsHtml = windows.map(w => {{
+                const wMax = w.hours * 3600 * 1000;
+                const wCnt = ALL_MATCHES.filter(m => m.startTs > now && (m.startTs - now) <= wMax).length;
+                const isAct = w.id === activeWindowId ? "active" : "";
+                return `<button class="win-btn ${{isAct}}" onclick="selectWindow('${{w.id}}')">${{w.label}} (${{wCnt}})</button>`;
+            }}).join("");
+
+            let bodyHtml = "";
+            if (!winObj || eligibleCount < winObj.min_matches || generatedSlips.length === 0) {{
+                bodyHtml = `<div class="m2-skip-msg">${{winObj ? winObj.label : ""}} সময়ের ভেতরে মাত্র ${{eligibleCount}}টি ম্যাচ আছে (সর্বনিম্ন ${{winObj ? winObj.min_matches : 3}}টি প্রয়োজন) — তাই কার্ড তৈরি বাদ দেওয়া হয়েছে।</div>`;
+            }} else {{
+                const cardsHtml = generatedSlips.map((slip, idx) => {{
+                    const legsHtml = slip.legs.map(leg => `
+                        <div class="slip-leg">
+                            <div class="leg-match">${{leg.match.title}}</div>
+                            <div class="leg-meta">${{leg.match.series}} • ${{formatBST(leg.match.startTs)}}</div>
+                            <div class="leg-pick">${{leg.pickText}}</div>
+                        </div>
+                    `).join("");
+                    return `
+                        <div class="slip-card">
+                            <div class="slip-head">
+                                <span class="slip-fold">${{slip.foldLabel}}</span>
+                                <span class="slip-idx">কার্ড ${{idx + 1}} / ${{generatedSlips.length}}</span>
+                            </div>
+                            ${{legsHtml}}
+                        </div>
+                    `;
+                }}).join("");
+                bodyHtml = `<div class="swipe-track">${{cardsHtml}}</div>`;
+            }}
+
+            container.innerHTML = `
+                <div class="m2-box">
+                    <div class="m2-top">
+                        <span class="m2-title">অটো স্লিপ কার্ড (${{generatedSlips.length}}টি)</span>
+                        <span class="m2-badge">Auto • Random Shuffle</span>
+                    </div>
+                    <div class="m2-windows">${{winButtonsHtml}}</div>
+                    ${{bodyHtml}}
+                </div>
+            `;
+        }}
+
         function renderSections(matchId, teamKey, sections) {{
-            return sections.map((sec) => {{
+            return sections.map(sec => {{
                 const gridClass = sec.cols === 3 ? "mkt-grid-3" : "mkt-grid-2";
-                const pillsHtml = sec.options.map((opt) => {{
+                const pillsHtml = sec.options.map(opt => {{
                     const pickKey = `${{matchId}}|${{teamKey}}|${{sec.name}}|${{opt}}`;
                     const isSel = selectedPills[pickKey] ? "selected" : "";
                     return `<div class="mkt-pill ${{isSel}}" onclick="togglePill('${{pickKey.replace(/'/g, "\\'")}}')">${{opt}}</div>`;
@@ -646,8 +930,12 @@ def build_html(matches, cfg):
             }}).join("");
         }}
 
+        autoBuildSlips(true);
+        renderMission2();
         render();
+
         setInterval(() => {{
+            autoBuildSlips(false);
             if (openPanels.size === 0) render();
         }}, 1000);
     </script>
@@ -656,7 +944,6 @@ def build_html(matches, cfg):
 """
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
-
 
 def main():
     cfg = load_filters()
@@ -691,7 +978,6 @@ def main():
 
     build_html(matches, cfg)
     print(f"Total verified upcoming matches saved: {len(matches)}")
-
 
 if __name__ == "__main__":
     main()

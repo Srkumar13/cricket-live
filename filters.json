@@ -289,5 +289,52 @@
         }
       ]
     }
+  },
+  "mission_2_auto_slip": {
+    "enabled": true,
+    "auto_generate": true,
+    "strict_window_no_advance": true,
+    "card_count_options": [
+      5,
+      6,
+      7
+    ],
+    "time_windows": [
+      {
+        "id": "4h",
+        "label": "4h",
+        "hours": 4,
+        "min_matches": 3,
+        "trigger_exact": true
+      },
+      {
+        "id": "6h",
+        "label": "6h",
+        "hours": 6,
+        "min_matches": 5,
+        "trigger_exact": true
+      },
+      {
+        "id": "12h",
+        "label": "12h",
+        "hours": 12,
+        "min_matches": 5,
+        "trigger_exact": true
+      },
+      {
+        "id": "24h",
+        "label": "24h",
+        "hours": 24,
+        "min_matches": 5,
+        "trigger_exact": true
+      },
+      {
+        "id": "7d",
+        "label": "7d",
+        "hours": 168,
+        "min_matches": 5,
+        "trigger_exact": false
+      }
+    ]
   }
 }
