@@ -19,6 +19,16 @@ def map_series(name, aliases):
         if k.lower() in low: return v
     return name.strip()
 
+def detect_format(raw_fmt, title, series):
+    txt = f"{raw_fmt} {title} {series}".lower()
+    if "t10" in txt or "10-over" in txt or "street premier" in txt: return "T10"
+    if "the hundred" in txt or "100-ball" in txt: return "Hundred"
+    if "first-class" in txt or "first class" in txt or "4-day" in txt or "four-day" in txt or "3-day" in txt or "ranji" in txt or "sheffield" in txt or "plunket" in txt or "jay trophy" in txt: return "First-Class"
+    if "test" in txt: return "Test"
+    if "list a" in txt or "vijay hazare" in txt or "one-day" in txt or "1-day" in txt or "50-over" in txt or "odi" in txt or "president's cup" in txt: return "ODI"
+    if "t20" in txt or "twenty20" in txt or "big bash" in txt or "super smash" in txt or "sa20" in txt or "ilt20" in txt or "bpl" in txt or "ipl" in txt or "psl" in txt or "cpl" in txt or "softball" in txt: return "T20"
+    return "Cricket"
+
 def extract_teams(title):
     clean = re.sub(r"\(.*?\)", "", title).strip()
     parts = re.split(r"\s+(?:vs|v)\s+", clean, maxsplit=1, flags=re.IGNORECASE)
@@ -48,7 +58,9 @@ def add_match(matches, seen, item, now_ms, max_ms, cfg):
         if key in seen: return
         seen.add(key)
     t1, t2 = extract_teams(title)
-    item.update({"id": key, "team1": t1, "team2": t2})
+    fmt = detect_format(item.get("rawFmt", ""), title, raw_s)
+    item.update({"id": key, "team1": t1, "team2": t2, "format": fmt})
+    item.pop("rawFmt", None)
     matches.append(item)
 
 def fetch_espn(matches, seen, now_ms, max_ms, cfg):
@@ -82,9 +94,11 @@ def parse_espn(ev, def_s, matches, seen, now_ms, max_ms, cfg):
     if ev.get("date"):
         try: ts = int(datetime.fromisoformat(str(ev["date"]).replace("Z", "+00:00")).timestamp() * 1000)
         except Exception: pass
+    cls = ev.get("class", {})
+    raw_fmt = f"{ev.get('eventType','')} {cls.get('generalClassCard','') if isinstance(cls, dict) else ''}"
     links = ev.get("links", [])
     lnk = links[0].get("href") if isinstance(links, list) and links else "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures"
-    add_match(matches, seen, {"source": "ESPNcricinfo", "series": def_s, "title": str(ev.get("name") or ev.get("shortName") or ""), "startTs": ts, "link": lnk}, now_ms, max_ms, cfg)
+    add_match(matches, seen, {"source": "ESPNcricinfo", "series": def_s, "title": str(ev.get("name") or ev.get("shortName") or ""), "startTs": ts, "link": lnk, "rawFmt": raw_fmt}, now_ms, max_ms, cfg)
 
 def walk_cb(obj, matches, seen, now_ms, max_ms, cfg, cur_s="Cricbuzz"):
     if isinstance(obj, dict):
@@ -102,9 +116,10 @@ def walk_cb(obj, matches, seen, now_ms, max_ms, cfg, cur_s="Cricbuzz"):
                     except Exception: pass
                 mid = mi.get("matchId", "")
                 desc = mi.get("matchDesc", "")
+                mfmt = mi.get("matchFormat", "")
                 title = f"{n1} vs {n2}" + (f" ({desc})" if desc else "")
                 lnk = f"https://www.cricbuzz.com/live-cricket-scores/{mid}" if mid else "https://www.cricbuzz.com/cricket-schedule/upcoming-series/all"
-                add_match(matches, seen, {"source": "Cricbuzz", "series": mi.get("seriesName") or cur_s, "title": title, "startTs": ts, "link": lnk}, now_ms, max_ms, cfg)
+                add_match(matches, seen, {"source": "Cricbuzz", "series": mi.get("seriesName") or cur_s, "title": title, "startTs": ts, "link": lnk, "rawFmt": f"{mfmt} {desc}"}, now_ms, max_ms, cfg)
         for v in obj.values(): walk_cb(v, matches, seen, now_ms, max_ms, cfg, cur_s)
     elif isinstance(obj, list):
         for x in obj: walk_cb(x, matches, seen, now_ms, max_ms, cfg, cur_s)
@@ -127,12 +142,13 @@ def build_html(matches, cfg):
     m_json = json.dumps(matches, ensure_ascii=False)
     mkt_json = json.dumps(cfg.get("rule_10_match_markets", {}), ensure_ascii=False)
     m2_json = json.dumps(cfg.get("mission_2_auto_slips", {}), ensure_ascii=False)
+    ui_json = json.dumps(cfg.get("ui_settings", {}), ensure_ascii=False)
 
     html = f"""<!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>আগামী {days} দিনের ম্যাচ</title>
+<title>Upcoming {days} Days Matches</title>
 <style>
 *{{box-sizing:border-box}}body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#111827;margin:0;padding:12px}}
 .hdr{{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:8px;margin-bottom:10px}}
@@ -159,7 +175,9 @@ h1{{font-size:15px;margin:0}}.sync{{font-size:11px;color:#16a34a;font-weight:600
 .del-btn{{font-size:10px;color:#dc2626;background:none;border:none;font-weight:700;cursor:pointer}}
 .card{{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:11px;margin-bottom:9px}}
 .top-r{{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}}
-.ser{{font-size:11px;font-weight:600;color:#0369a1}}.src{{font-size:10px;color:#6b7280;background:#f3f4f6;padding:2px 6px;border-radius:4px}}
+.ser{{font-size:11px;font-weight:600;color:#0369a1}}
+.fmt{{font-size:10px;font-weight:700;color:#1e40af;background:#dbeafe;padding:2px 6px;border-radius:4px;margin-right:4px}}
+.fmt.t20{{color:#065f46;background:#d1fae5}}.fmt.odi{{color:#92400e;background:#fef3c7}}.fmt.test,.fmt.first-class{{color:#7f1d1d;background:#fee2e2}}.fmt.t10{{color:#5b21b6;background:#ede9fe}}
 .star{{background:none;border:none;font-size:17px;cursor:pointer;color:#9ca3af;padding:0 2px}}.star.on{{color:#f59e0b}}
 .ttl{{font-size:14px;font-weight:700;margin:3px 0 5px}}.tm{{font-size:12px;color:#b45309;font-weight:600;margin-bottom:7px}}
 .ftr{{display:flex;justify-content:space-between;align-items:center}}.lnk{{font-size:12px;color:#2563eb;text-decoration:none;font-weight:600}}
@@ -176,16 +194,16 @@ h1{{font-size:15px;margin:0}}.sync{{font-size:11px;color:#16a34a;font-weight:600
 </head>
 <body>
 <div class="hdr">
-<h1>আগামী {days} দিনের ম্যাচ (<span id="cnt">0</span>)</h1>
+<h1>Upcoming {days} Days Matches (<span id="cnt">0</span>)</h1>
 <div style="display:flex;align-items:center;gap:6px">
-<button id="favBtn" class="fbtn" onclick="togFavMode()">★ ফেভারিট</button>
-<span class="sync">● {now_str} {tz_l}</span>
+<button id="favBtn" class="fbtn" onclick="togFavMode()">★ Favorites</button>
+<span id="liveSync" class="sync">● {now_str} {tz_l}</span>
 </div>
 </div>
 <div id="m2Area" class="m2-box"></div>
 <div id="list"></div>
 <script>
-const MATCHES={m_json},MKT={mkt_json},M2={m2_json},TZ={tz_h}*3600000,TZL="{tz_l}";
+const MATCHES={m_json},MKT={mkt_json},M2={m2_json},UI={ui_json},TZ={tz_h}*3600000,TZL="{tz_l}";
 let favs=new Set(JSON.parse(localStorage.getItem("c_favs")||"[]")),onlyFav=false,openP=new Set(),tTab={{}},picks=JSON.parse(localStorage.getItem("c_picks")||"{{}}");
 let curBkt=(M2.time_buckets&&M2.time_buckets[0])?M2.time_buckets[0].id:"4h",showHist=false;
 let savedBatches=JSON.parse(localStorage.getItem("c_m2_batches")||"[]");
@@ -196,9 +214,15 @@ let h=d.getUTCHours(),m=String(d.getUTCMinutes()).padStart(2,"0"),ap=h>=12?"PM":
 return `${{String(d.getUTCDate()).padStart(2,"0")}} ${{ms[d.getUTCMonth()]}}, ${{String(h).padStart(2,"0")}}:${{m}} ${{ap}} ${{TZL}}`;
 }}
 function fmtC(df){{
-const tm=Math.floor(df/60000);if(tm<60)return `বাকি: ${{tm}}মি ${{Math.floor((df%60000)/1000)}}সে`;
-const h=Math.floor(tm/60),rm=tm%60;if(h<24)return `বাকি: ${{h}}ঘ ${{rm}}মি`;
-return `বাকি: ${{Math.floor(h/24)}}দিন ${{h%24}}ঘ`;
+const tm=Math.floor(df/60000);if(tm<60)return `Starts in: ${{tm}}m ${{Math.floor((df%60000)/1000)}}s`;
+const h=Math.floor(tm/60),rm=tm%60;if(h<24)return `Starts in: ${{h}}h ${{rm}}m`;
+return `Starts in: ${{Math.floor(h/24)}}d ${{h%24}}h`;
+}}
+function updClock(now){{
+if(UI.live_header_clock!==false){{
+const el=document.getElementById("liveSync");
+if(el)el.innerText=`● ${{fmtT(now)}}`;
+}}
 }}
 function shuf(a){{let b=[...a];for(let i=b.length-1;i>0;i--){{let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}}return b;}}
 function foldName(n){{return n===5?"5-fold accumulator":n===4?"4-fold accumulator":n===3?"Treble":n===2?"Double":"Single";}}
@@ -212,62 +236,61 @@ const opt=sec.options[Math.floor(Math.random()*sec.options.length)];
 return `${{tName}} • ${{sec.name}}: ${{opt}}`;
 }}
 
-function checkAndCreateTriggers(now){{
+function checkExactTriggers(now){{
 const bkts=M2.time_buckets||[];
-const winMs=(M2.trigger_window_minutes||10)*60000;
+const tol=(M2.trigger_tolerance_seconds||90)*1000;
 let changed=false;
-bkts.forEach(b=>{{
-const targetMs=b.hours*3600000;
-const triggered=MATCHES.filter(m=>m.startTs>now && Math.abs((m.startTs-now)-targetMs)<=winMs);
-if(!triggered.length)return;
-const trigSlot=Math.round(triggered[0].startTs/60000);
-const sig=`${{b.id}}|${{trigSlot}}`;
+bkts.forEach(bkt=>{{
+const targetMs=bkt.max_hours*3600000;
+const triggers=MATCHES.filter(m=>m.startTs>now && Math.abs((m.startTs-now)-targetMs)<=tol);
+if(!triggers.length)return;
+const pool=MATCHES.filter(m=>m.startTs>now && (m.startTs-now)<=targetMs);
+if(pool.length<bkt.min_matches)return;
+const trigKey=triggers.map(x=>x.id).sort().join(",");
+const sig=`${{bkt.id}}|${{trigKey}}`;
 if(savedBatches.some(x=>x.sig===sig))return;
-const pool=MATCHES.filter(m=>m.startTs>now && (m.startTs-now)<=(targetMs+winMs));
-if(pool.length<b.min_matches)return;
 const counts=M2.card_counts||[5,6,7];
 const totalCards=counts[Math.floor(Math.random()*counts.length)];
 const seq=(M2.fold_sequence_desc||[5,4,3,2,5,4,3]).slice(0,totalCards);
 const cards=seq.map(fSize=>{{
 const sz=Math.min(fSize,pool.length);
 const chosen=shuf(pool).slice(0,sz);
-return {{type:foldName(sz),legs:chosen.map(m=>({{id:m.id,title:m.title,series:m.series,startTs:m.startTs,pick:getRandPick(m)}}))}};
+return {{type:foldName(sz),legs:chosen.map(m=>({{id:m.id,title:m.title,series:m.series,format:m.format,startTs:m.startTs,pick:getRandPick(m)}}))}};
 }});
-savedBatches.unshift({{sig:sig,bktId:b.id,bktLabel:b.label,createdAt:fmtT(now),cards:cards}});
+savedBatches.unshift({{sig:sig,bktId:bkt.id,bktLabel:bkt.label,createdAt:fmtT(now),cards:cards}});
+if(savedBatches.length>40)savedBatches=savedBatches.slice(0,40);
 changed=true;
 }});
-if(changed){{
-if(savedBatches.length>50)savedBatches=savedBatches.slice(0,50);
-localStorage.setItem("c_m2_batches",JSON.stringify(savedBatches));
-}}
+if(changed)localStorage.setItem("c_m2_batches",JSON.stringify(savedBatches));
+return changed;
 }}
 
 function renderCardsHtml(cards){{
 return `<div class="swipe-row">`+cards.map((c,i)=>`
 <div class="s-card">
-<div class="s-hdr"><span class="s-type">${{c.type}}</span><span class="s-cnt">কার্ড ${{i+1}}/${{cards.length}}</span></div>
-${{c.legs.map(l=>`<div class="s-leg"><div class="s-mt">${{l.title}}</div><div class="s-sub">${{l.series}} • ${{fmtT(l.startTs)}}</div><div class="s-pick">${{l.pick}}</div></div>`).join("")}}
+<div class="s-hdr"><span class="s-type">${{c.type}}</span><span class="s-cnt">Card ${{i+1}}/${{cards.length}}</span></div>
+${{c.legs.map(l=>`<div class="s-leg"><div class="s-mt">${{l.title}}</div><div class="s-sub">${{l.series}}${{l.format?` [${{l.format}}]`:""}} • ${{fmtT(l.startTs)}}</div><div class="s-pick">${{l.pick}}</div></div>`).join("")}}
 </div>`).join("")+`</div>`;
 }}
 
 function renderM2(now){{
 const box=document.getElementById("m2Area");
 if(!M2.enabled){{box.style.display="none";return;}}
-checkAndCreateTriggers(now);
+checkExactTriggers(now);
 const bkts=M2.time_buckets||[];
 const tabsHtml=bkts.map(b=>`<button class="t-btn ${{(!showHist&&curBkt===b.id)?"act":""}}" onclick="selBkt('${{b.id}}')">${{b.label}}</button>`).join("");
-const histBtnHtml=`<button class="hist-btn ${{showHist?"act":""}}" onclick="togHist()">সেভড ব্যাচ (${{savedBatches.length}})</button>`;
+const histBtnHtml=`<button class="hist-btn ${{showHist?"act":""}}" onclick="togHist()">Saved Batches (${{savedBatches.length}})</button>`;
 let bodyHtml="";
 if(showHist){{
-if(!savedBatches.length)bodyHtml=`<div class="empty">এখনো কোনো সেভড ব্যাচ নেই।</div>`;
-else bodyHtml=savedBatches.map((bt,idx)=>`<div class="batch-blk"><div class="batch-hdr"><span>${{bt.bktLabel}} • ${{bt.createdAt}}</span><button class="del-btn" onclick="delBatch(${{idx}})">মুছুন</button></div>${{renderCardsHtml(bt.cards)}}</div>`).join("");
+if(!savedBatches.length)bodyHtml=`<div class="empty">No saved batches yet.</div>`;
+else bodyHtml=savedBatches.map((bt,idx)=>`<div class="batch-blk"><div class="batch-hdr"><span>${{bt.bktLabel}} • ${{bt.createdAt}}</span><button class="del-btn" onclick="delBatch(${{idx}})">Delete</button></div>${{renderCardsHtml(bt.cards)}}</div>`).join("");
 }}else{{
 const bkt=bkts.find(x=>x.id===curBkt)||bkts[0];
-const latest=savedBatches.find(x=>x.bktId===bkt.id);
-if(!latest){{
-bodyHtml=`<div class="empty">ঠিক ${{bkt.hours}} ঘণ্টা আগে ট্রিগার হওয়া (সর্বনিম্ন ${{bkt.min_matches}}টি ম্যাচ) কোনো ব্যাচ এখনো তৈরি হয়নি।</div>`;
+const bBatches=savedBatches.filter(x=>x.bktId===bkt.id);
+if(!bBatches.length){{
+bodyHtml=`<div class="empty">No batch triggered at exact ${{bkt.label}} (min ${{bkt.min_matches}} matches) yet.</div>`;
 }}else{{
-bodyHtml=`<div style="font-size:10px;color:#0369a1;font-weight:700;margin-bottom:6px">সর্বশেষ ট্রিগার: ${{latest.createdAt}}</div>`+renderCardsHtml(latest.cards);
+bodyHtml=bBatches.map(bt=>`<div class="batch-blk"><div class="batch-hdr"><span>Triggered: ${{bt.createdAt}}</span><span>${{bt.cards.length}} Cards</span></div>${{renderCardsHtml(bt.cards)}}</div>`).join("");
 }}
 }}
 box.innerHTML=`<div class="m2-top"><div class="t-tabs">${{tabsHtml}}</div>${{histBtnHtml}}</div>${{bodyHtml}}`;
@@ -285,31 +308,39 @@ function togPill(k){{picks[k]?delete picks[k]:picks[k]=true;localStorage.setItem
 function renderSecs(mid,tk,secs){{
 return secs.map(s=>{{
 const gc=s.cols===3?"g3":"g2";
-const ps=s.options.map(o=>{{const k=`${{mid}}|${{tk}}|${{s.name}}|${{o}}`;return `<div class="pill ${{picks[k]?"sel":""}}" onclick="togPill('${{k.replace(/'/g,"\\'")}}')">${{o}}</div>`}}).join("");
+const ps=s.options.map(o=>{{const k=`${{mid}}|${{tk}}|${{s.name}}|${{o}}`;return `<div class="pill ${{picks[k]?"sel":""}}" onclick="togPill('${{k.replace(/'/g,"\'")}}')">${{o}}</div>`}}).join("");
 return `<div class="msec"><div class="mttl">${{s.name}}</div><div class="${{gc}}">${{ps}}</div></div>`;
 }}).join("");
 }}
 
 function render(){{
 const now=Date.now();
+updClock(now);
 renderM2(now);
 const act=MATCHES.filter(m=>m.startTs>now && (!onlyFav||favs.has(m.id)));
 document.getElementById("cnt").innerText=act.length;
 const el=document.getElementById("list");
-if(!act.length){{el.innerHTML='<div class="empty">কোনো ম্যাচ নেই।</div>';return;}}
+if(!act.length){{el.innerHTML='<div class="empty">No upcoming matches found.</div>';return;}}
+const showFmt=UI.show_format_badge!==false;
+const showOpts=UI.show_match_options_button===true;
 el.innerHTML=act.map(m=>{{
 const isS=favs.has(m.id),isO=openP.has(m.id),ct=tTab[m.id]||"team_1";
-const pnl=isO?`<div class="mpnl open"><div class="ttabs"><button class="ttab ${{ct==="team_1"?"act":""}}" onclick="setTT('${{m.id}}','team_1')">Team 1: ${{m.team1}}</button><button class="ttab ${{ct==="team_2"?"act":""}}" onclick="setTT('${{m.id}}','team_2')">Team 2: ${{m.team2}}</button></div>${{renderSecs(m.id,ct,MKT.shared_sections||[])}}${{renderSecs(m.id,ct,(MKT.team_specific_sections&&MKT.team_specific_sections[ct])||[])}}</div>`:"";
-return `<div class="card"><div class="top-r"><span class="ser">${{m.series}}</span><div><span class="src">${{m.source}}</span><button class="star ${{isS?"on":""}}" onclick="togFav('${{m.id}}')">${{isS?"★":"☆"}}</button></div></div><div class="ttl">${{m.title}}</div><div class="tm">${{fmtT(m.startTs)}} • ${{fmtC(m.startTs-now)}}</div><div class="ftr"><a class="lnk" href="${{m.link}}" target="_blank">বিস্তারিত →</a><button class="mbtn" onclick="togPnl('${{m.id}}')">${{isO?"বন্ধ করুন ▲":"ম্যাচ অপশন ▼"}}</button></div>${{pnl}}</div>`;
+const fCls=(m.format||"").toLowerCase();
+const fmtBadge=showFmt?`<span class="fmt ${{fCls}}">${{m.format||"Cricket"}}</span>`:"";
+const optBtn=showOpts?`<button class="mbtn" onclick="togPnl('${{m.id}}')">${{isO?"Close ▲":"Match Options ▼"}}</button>`:"";
+const pnl=(showOpts&&isO)?`<div class="mpnl open"><div class="ttabs"><button class="ttab ${{ct==="team_1"?"act":""}}" onclick="setTT('${{m.id}}','team_1')">Team 1: ${{m.team1}}</button><button class="ttab ${{ct==="team_2"?"act":""}}" onclick="setTT('${{m.id}}','team_2')">Team 2: ${{m.team2}}</button></div>${{renderSecs(m.id,ct,MKT.shared_sections||[])}}${{renderSecs(m.id,ct,(MKT.team_specific_sections&&MKT.team_specific_sections[ct])||[])}}</div>`:"";
+return `<div class="card"><div class="top-r"><span class="ser">${{m.series}}</span><div>${{fmtBadge}}<button class="star ${{isS?"on":""}}" onclick="togFav('${{m.id}}')">${{isS?"★":"☆"}}</button></div></div><div class="ttl">${{m.title}}</div><div class="tm">${{fmtT(m.startTs)}} • ${{fmtC(m.startTs-now)}}</div><div class="ftr"><a class="lnk" href="${{m.link}}" target="_blank">Details →</a>${{optBtn}}</div>${{pnl}}</div>`;
 }}).join("");
 }}
 render();
 setInterval(()=>{{
 const now=Date.now();
-const prevLen=savedBatches.length;
-checkAndCreateTriggers(now);
-if(savedBatches.length!==prevLen){{render();return;}}
-if(!openP.size){{document.querySelectorAll(".tm").forEach((el,i)=>{{const act=MATCHES.filter(m=>m.startTs>now && (!onlyFav||favs.has(m.id)));if(act[i])el.innerText=`${{fmtT(act[i].startTs)}} • ${{fmtC(act[i].startTs-now)}}`;}});}}
+updClock(now);
+if(checkExactTriggers(now)){{renderM2(now);}}
+if(!openP.size){{
+const act=MATCHES.filter(m=>m.startTs>now && (!onlyFav||favs.has(m.id)));
+document.querySelectorAll(".tm").forEach((el,i)=>{{if(act[i])el.innerText=`${{fmtT(act[i].startTs)}} • ${{fmtC(act[i].startTs-now)}}`;}});
+}}
 }},1000);
 </script>
 </body>

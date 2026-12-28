@@ -11,92 +11,50 @@
   "rule_6_timezone_offset_hours": 6,
   "rule_6_timezone_label": "BST",
   "rule_7_extra_filters": {
-    "include_only_keywords": [],
-    "exclude_keywords": []
+    "exclude_keywords": [],
+    "include_only_keywords": []
   },
   "rule_8_series_aliases": {
-    "vijay hazare": "Vijay Hazare Trophy",
-    "big bash": "Big Bash League",
-    "super smash": "Super Smash",
-    "csa four-day": "CSA 4-Day Series",
-    "csa 4-day": "CSA 4-Day Series",
-    "jay trophy": "Jay Trophy",
-    "president's cup": "President's Cup",
-    "major league 4-day": "Major League 4-Day",
-    "bcb d3": "BCB D3 Trophy"
+    "Big Bash League": "Big Bash League",
+    "Vijay Hazare Trophy": "Vijay Hazare Trophy",
+    "Super Smash": "Super Smash",
+    "Major League 4-day Tournament": "Major League 4-day",
+    "CSA 4-Day Series": "CSA 4-Day Series",
+    "CSA Four-Day Series": "CSA 4-Day Series",
+    "Jay Trophy": "Jay Trophy",
+    "President's Cup": "President's Cup",
+    "BCB D3 Trophy": "BCB D3 Trophy",
+    "Indian Street Premier League": "ISPL",
+    "Indian Softball Cricket League": "ISCL"
   },
   "rule_9_favorites_enabled": true,
+  "ui_settings": {
+    "language": "en",
+    "show_format_badge": true,
+    "show_source_badge": false,
+    "show_match_options_button": false,
+    "live_header_clock": true
+  },
   "rule_10_match_markets": {
     "shared_sections": [
       {
-        "name": "Team Wins",
+        "name": "Match Winner",
         "cols": 2,
         "options": [
-          "Yes",
-          "No"
+          "Team 1",
+          "Team 2"
         ]
       },
       {
-        "name": "Team 1 To Win The Toss",
+        "name": "Toss Winner",
         "cols": 2,
         "options": [
-          "Yes",
-          "No"
+          "Team 1",
+          "Team 2"
         ]
       },
       {
-        "name": "Team 2 To Win The Toss",
-        "cols": 2,
-        "options": [
-          "Yes",
-          "No"
-        ]
-      },
-      {
-        "name": "Team To Win Match & Toss",
-        "cols": 2,
-        "options": [
-          "Yes",
-          "No"
-        ]
-      },
-      {
-        "name": "Tie",
-        "cols": 2,
-        "options": [
-          "Yes",
-          "No"
-        ]
-      },
-      {
-        "name": "Double Chance",
-        "cols": 3,
-        "options": [
-          "1X",
-          "12",
-          "2X"
-        ]
-      },
-      {
-        "name": "Highest Opening Partnership",
-        "cols": 3,
-        "options": [
-          "W1",
-          "X",
-          "W2"
-        ]
-      },
-      {
-        "name": "Team With Highest Score At 1st Dismissal",
-        "cols": 3,
-        "options": [
-          "W1",
-          "X",
-          "W2"
-        ]
-      },
-      {
-        "name": "Runs In First Over",
+        "name": "1st Over Total Runs",
         "cols": 2,
         "options": [
           "Over 5.5",
@@ -104,42 +62,89 @@
         ]
       },
       {
-        "name": "Most Fours",
-        "cols": 3,
+        "name": "1st 6 Overs Total",
+        "cols": 2,
         "options": [
-          "W1",
-          "X",
-          "W2"
+          "Over 45.5",
+          "Under 45.5"
+        ]
+      },
+      {
+        "name": "Total Match Sixes",
+        "cols": 2,
+        "options": [
+          "Over 10.5",
+          "Under 10.5"
+        ]
+      },
+      {
+        "name": "Total Match Fours",
+        "cols": 2,
+        "options": [
+          "Over 26.5",
+          "Under 26.5"
+        ]
+      },
+      {
+        "name": "Highest Opening Partnership",
+        "cols": 2,
+        "options": [
+          "Team 1",
+          "Team 2"
+        ]
+      },
+      {
+        "name": "Fall of 1st Wicket",
+        "cols": 2,
+        "options": [
+          "Over 20.5",
+          "Under 20.5"
+        ]
+      },
+      {
+        "name": "Any Player to Score 50",
+        "cols": 2,
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "name": "Any Player to Score 100",
+        "cols": 2,
+        "options": [
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "name": "Will There Be a Run Out",
+        "cols": 2,
+        "options": [
+          "Yes",
+          "No"
         ]
       },
       {
         "name": "Most Sixes",
         "cols": 3,
         "options": [
-          "W1",
-          "X",
-          "W2"
+          "Team 1",
+          "Draw",
+          "Team 2"
         ]
       },
       {
-        "name": "Most Run Outs",
+        "name": "Most Fours",
         "cols": 3,
         "options": [
-          "W1",
-          "X",
-          "W2"
+          "Team 1",
+          "Draw",
+          "Team 2"
         ]
       },
       {
-        "name": "Total Run Outs",
-        "cols": 2,
-        "options": [
-          "Over 1.5",
-          "Under 1.5"
-        ]
-      },
-      {
-        "name": "A Fifty To Be Scored In Match",
+        "name": "Super Over",
         "cols": 2,
         "options": [
           "Yes",
@@ -147,27 +152,19 @@
         ]
       },
       {
-        "name": "A Hundred To Be Scored In Match",
-        "cols": 2,
-        "options": [
-          "Yes",
-          "No"
-        ]
-      },
-      {
-        "name": "1st Ball Of Match",
+        "name": "Method of 1st Dismissal",
         "cols": 3,
         "options": [
-          "Dot",
-          "1 Run",
-          "Boundary/Wicket"
+          "Caught",
+          "Bowled",
+          "Other"
         ]
       }
     ],
     "team_specific_sections": {
       "team_1": [
         {
-          "name": "Total Runs (Team 1)",
+          "name": "Team 1 Total Runs",
           "cols": 2,
           "options": [
             "Over 165.5",
@@ -175,49 +172,57 @@
           ]
         },
         {
-          "name": "Total Fours (Team 1)",
-          "cols": 2,
-          "options": [
-            "Over 14.5",
-            "Under 14.5"
-          ]
-        },
-        {
-          "name": "Total Sixes (Team 1)",
-          "cols": 2,
-          "options": [
-            "Over 6.5",
-            "Under 6.5"
-          ]
-        },
-        {
-          "name": "Fall Of 1st Wicket (Team 1)",
-          "cols": 2,
-          "options": [
-            "Over 24.5",
-            "Under 24.5"
-          ]
-        },
-        {
-          "name": "Top Batter Runs (Team 1)",
-          "cols": 2,
-          "options": [
-            "Over 42.5",
-            "Under 42.5"
-          ]
-        },
-        {
-          "name": "1st Over Runs (Team 1)",
+          "name": "Team 1 1st Over Runs",
           "cols": 2,
           "options": [
             "Over 5.5",
             "Under 5.5"
+          ]
+        },
+        {
+          "name": "Team 1 Powerplay Runs",
+          "cols": 2,
+          "options": [
+            "Over 46.5",
+            "Under 46.5"
+          ]
+        },
+        {
+          "name": "Team 1 Total Sixes",
+          "cols": 2,
+          "options": [
+            "Over 5.5",
+            "Under 5.5"
+          ]
+        },
+        {
+          "name": "Team 1 Total Fours",
+          "cols": 2,
+          "options": [
+            "Over 13.5",
+            "Under 13.5"
+          ]
+        },
+        {
+          "name": "Team 1 Top Batter Runs",
+          "cols": 2,
+          "options": [
+            "Over 32.5",
+            "Under 32.5"
+          ]
+        },
+        {
+          "name": "Team 1 Wickets Lost",
+          "cols": 2,
+          "options": [
+            "Over 6.5",
+            "Under 6.5"
           ]
         }
       ],
       "team_2": [
         {
-          "name": "Total Runs (Team 2)",
+          "name": "Team 2 Total Runs",
           "cols": 2,
           "options": [
             "Over 165.5",
@@ -225,43 +230,51 @@
           ]
         },
         {
-          "name": "Total Fours (Team 2)",
-          "cols": 2,
-          "options": [
-            "Over 14.5",
-            "Under 14.5"
-          ]
-        },
-        {
-          "name": "Total Sixes (Team 2)",
-          "cols": 2,
-          "options": [
-            "Over 6.5",
-            "Under 6.5"
-          ]
-        },
-        {
-          "name": "Fall Of 1st Wicket (Team 2)",
-          "cols": 2,
-          "options": [
-            "Over 24.5",
-            "Under 24.5"
-          ]
-        },
-        {
-          "name": "Top Batter Runs (Team 2)",
-          "cols": 2,
-          "options": [
-            "Over 42.5",
-            "Under 42.5"
-          ]
-        },
-        {
-          "name": "1st Over Runs (Team 2)",
+          "name": "Team 2 1st Over Runs",
           "cols": 2,
           "options": [
             "Over 5.5",
             "Under 5.5"
+          ]
+        },
+        {
+          "name": "Team 2 Powerplay Runs",
+          "cols": 2,
+          "options": [
+            "Over 46.5",
+            "Under 46.5"
+          ]
+        },
+        {
+          "name": "Team 2 Total Sixes",
+          "cols": 2,
+          "options": [
+            "Over 5.5",
+            "Under 5.5"
+          ]
+        },
+        {
+          "name": "Team 2 Total Fours",
+          "cols": 2,
+          "options": [
+            "Over 13.5",
+            "Under 13.5"
+          ]
+        },
+        {
+          "name": "Team 2 Top Batter Runs",
+          "cols": 2,
+          "options": [
+            "Over 32.5",
+            "Under 32.5"
+          ]
+        },
+        {
+          "name": "Team 2 Wickets Lost",
+          "cols": 2,
+          "options": [
+            "Over 6.5",
+            "Under 6.5"
           ]
         }
       ]
@@ -269,11 +282,11 @@
   },
   "mission_2_auto_slips": {
     "enabled": true,
+    "auto_generate": true,
     "exact_trigger_mode": true,
-    "trigger_window_minutes": 10,
+    "trigger_tolerance_seconds": 90,
     "no_advance_matches": true,
-    "persist_on_refresh": true,
-    "save_history_batches": true,
+    "unique_matches_per_card": true,
     "card_counts": [
       5,
       6,
@@ -292,25 +305,25 @@
       {
         "id": "4h",
         "label": "4 Hours",
-        "hours": 4,
+        "max_hours": 4,
         "min_matches": 3
       },
       {
         "id": "6h",
         "label": "6 Hours",
-        "hours": 6,
+        "max_hours": 6,
         "min_matches": 5
       },
       {
         "id": "12h",
         "label": "12 Hours",
-        "hours": 12,
+        "max_hours": 12,
         "min_matches": 5
       },
       {
         "id": "24h",
         "label": "24 Hours",
-        "hours": 24,
+        "max_hours": 24,
         "min_matches": 5
       }
     ]
