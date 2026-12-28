@@ -1,52 +1,42 @@
 {
+  "version": "2.0",
   "mission_1": {
     "days_ahead": 7,
     "timezone_offset_hours": 6,
     "timezone_label": "BST",
     "sources": [
-      "https://hs-consumer-api.espncricinfo.com/v1/pages/matches/upcoming?lang=en",
-      "https://site.web.api.espn.com/apis/site/v2/sports/cricket/scoreboard",
-      "https://www.cricbuzz.com/cricket-schedule/upcoming-series/all"
+      "ESPNcricinfo",
+      "Cricbuzz"
     ],
     "auto_remove_started": true,
     "deduplicate": true,
-    "sort_by_start_time": true,
+    "sort_by_time": true,
+    "favorites_enabled": true,
     "tournament_aliases": {
-      "Big Bash League 2026-27": "BBL",
-      "Super Smash 2026-27": "Super Smash",
-      "Vijay Hazare Trophy Elite 2026-27": "Vijay Hazare Trophy",
-      "Vijay Hazare Trophy Plate 2026": "Vijay Hazare Trophy",
-      "Indian Softball Cricket League 2026": "ISPL",
-      "President's Cup Grade-I 2026-27": "President's Cup",
-      "Jay Trophy Men's Elite Cup 2026": "Jay Trophy",
-      "Bangladesh Cricket Board D3 T20": "BCB D3 T20",
-      "CSA Four-Day Series Division One 2026-27": "CSA Four-Day Series",
-      "CSA Three-Day Series Division Two 2026-27": "CSA Three-Day Series",
-      "New Zealand tour of Australia, 2026-27": "Australia v New Zealand",
-      "England tour of South Africa, 2026-27": "South Africa v England",
-      "Philippines Women tour of Indonesia, 2026": "Indonesia W v Philippines W"
+      "Big Bash League": "BBL",
+      "Indian Street Premier League": "ISPL",
+      "Bangladesh Cricket Board": "BCB T20",
+      "Super Smash": "Super Smash",
+      "SA20": "SA20",
+      "International League T20": "ILT20",
+      "Vijay Hazare Trophy": "Vijay Hazare Trophy",
+      "President's Cup Grade-I": "President's Cup",
+      "Jay Trophy Men's Elite Cup": "Jay Trophy"
     },
     "markets": [
       {
         "category": "1X2",
         "options": [
           "W1",
+          "X",
           "W2"
         ]
       },
       {
         "category": "Team To Win The Toss",
         "options": [
-          "W1",
-          "W2"
-        ]
-      },
-      {
-        "category": "1X2 (1st 6 Overs)",
-        "options": [
-          "W1",
-          "X",
-          "W2"
+          "Yes",
+          "No"
         ]
       },
       {
@@ -57,198 +47,191 @@
         ]
       },
       {
-        "category": "Total Runs 1",
+        "category": "Total Runs 1/2",
         "options": [
           "Over",
           "Under"
         ]
       },
       {
-        "category": "Total Runs 2",
+        "category": "Total Runs (3Way)",
+        "options": [
+          "Over",
+          "Exact",
+          "Under"
+        ]
+      },
+      {
+        "category": "First 2 Overs Over",
         "options": [
           "Over",
           "Under"
         ]
       },
       {
-        "category": "Total Runs: First N Overs",
-        "options": [
-          "First 6 Overs Over",
-          "First 6 Overs Under",
-          "First 10 Overs Over",
-          "First 10 Overs Under"
-        ]
-      },
-      {
-        "category": "Team 1 Total Runs (3Way): First N Overs",
-        "options": [
-          "First 6 Overs Over",
-          "First 6 Overs Exact",
-          "First 6 Overs Under",
-          "First 10 Overs Over",
-          "First 10 Overs Exact",
-          "First 10 Overs Under"
-        ]
-      },
-      {
-        "category": "Team 2 Total Runs (3Way): First N Overs",
-        "options": [
-          "First 6 Overs Over",
-          "First 6 Overs Exact",
-          "First 6 Overs Under",
-          "First 10 Overs Over",
-          "First 10 Overs Exact",
-          "First 10 Overs Under"
-        ]
-      },
-      {
-        "category": "Total Runs: First 2 Overs",
+        "category": "First 6 Overs Over",
         "options": [
           "Over",
           "Under"
         ]
       },
       {
-        "category": "Team 1 Total Runs: First 2 Overs",
+        "category": "First 10 Overs Range",
+        "options": [
+          "0-45",
+          "46-60",
+          "61+"
+        ]
+      },
+      {
+        "category": "First 15 Overs Over",
         "options": [
           "Over",
           "Under"
         ]
       },
       {
-        "category": "Team 2 Total Runs: First 2 Overs",
+        "category": "First 20 Overs Over",
         "options": [
           "Over",
           "Under"
         ]
       },
       {
-        "category": "Will A 6 Be Hit In Over",
+        "category": "Total Runs Even/Odd",
         "options": [
-          "Over (1) - Yes",
-          "Over (1) - No",
-          "Over (2) - Yes",
-          "Over (2) - No"
+          "Even",
+          "Odd"
         ]
       },
       {
-        "category": "Will There Be A Boundary In Over",
+        "category": "Will There Be A Boundary In Over: Over (1)",
         "options": [
-          "Over (1) - Yes",
-          "Over (1) - No",
-          "Over (2) - Yes",
-          "Over (2) - No"
+          "Yes",
+          "No"
         ]
       },
       {
-        "category": "1st Over Total Runs",
+        "category": "Will A 6 Be Hit In Over: Over (1)",
         "options": [
-          "Over",
-          "Under"
+          "Yes",
+          "No"
         ]
       },
       {
-        "category": "1st Over Runs - Team 1",
+        "category": "Will A Wicket Fall In Over: Over (1)",
         "options": [
-          "Over",
-          "Under"
-        ]
-      },
-      {
-        "category": "1st Over Runs - Team 2",
-        "options": [
-          "Over",
-          "Under"
+          "Yes",
+          "No"
         ]
       },
       {
         "category": "Both Teams Will Score N Runs Each",
         "options": [
           "Or More Runs Each - Yes",
-          "Or More Runs Each - No"
+          "No"
         ]
       },
       {
-        "category": "Total Runs - Even/Odd",
+        "category": "Totals in Overs, Comparison",
         "options": [
-          "Even",
-          "Odd"
-        ]
-      },
-      {
-        "category": "Team 1 Total Runs - Even/Odd",
-        "options": [
-          "Even",
-          "Odd"
-        ]
-      },
-      {
-        "category": "Team 2 Total Runs - Even/Odd",
-        "options": [
-          "Even",
-          "Odd"
+          "Higher",
+          "Equal",
+          "Lower"
         ]
       },
       {
         "category": "Highest Opening Partnership",
         "options": [
-          "W1",
-          "X",
-          "W2"
+          "Team 1",
+          "Tie",
+          "Team 2"
+        ]
+      },
+      {
+        "category": "Most Fours",
+        "options": [
+          "Team 1",
+          "Tie",
+          "Team 2"
+        ]
+      },
+      {
+        "category": "Most Sixes",
+        "options": [
+          "Team 1",
+          "Tie",
+          "Team 2"
+        ]
+      },
+      {
+        "category": "Most Run Outs",
+        "options": [
+          "Team 1",
+          "Tie",
+          "Team 2"
+        ]
+      },
+      {
+        "category": "Player To Score Most Runs",
+        "options": [
+          "Top Batter 1",
+          "Top Batter 2"
+        ]
+      },
+      {
+        "category": "Bowler To Take Most Wickets",
+        "options": [
+          "Top Bowler 1",
+          "Top Bowler 2"
         ]
       }
     ]
   },
   "mission_2": {
-    "enabled": true,
-    "auto_generate": true,
-    "persistent_lock": true,
-    "saved_batches": true,
-    "no_advance_matches": true,
-    "no_duplicate_match_in_card": true,
-    "card_count_choices": [
-      5,
-      6,
-      7
-    ],
-    "fold_sequence": [
-      "5-fold accumulator",
-      "4-fold accumulator",
-      "Treble",
-      "Double",
-      "5-fold accumulator",
-      "4-fold accumulator",
-      "Treble"
-    ],
     "time_triggers": [
       {
         "id": "4h",
         "label": "4 Hours",
         "hours": 4,
         "min_matches": 3,
-        "window_minutes": 45
+        "tolerance_minutes": 15
       },
       {
         "id": "6h",
         "label": "6 Hours",
         "hours": 6,
         "min_matches": 5,
-        "window_minutes": 45
+        "tolerance_minutes": 15
       },
       {
         "id": "12h",
         "label": "12 Hours",
         "hours": 12,
         "min_matches": 5,
-        "window_minutes": 45
+        "tolerance_minutes": 15
       },
       {
         "id": "24h",
         "label": "24 Hours",
         "hours": 24,
         "min_matches": 5,
-        "window_minutes": 45
+        "tolerance_minutes": 15
       }
-    ]
+    ],
+    "fold_sequence": [
+      5,
+      4,
+      3,
+      2,
+      5,
+      4,
+      3
+    ],
+    "min_cards": 5,
+    "max_cards": 7,
+    "no_duplicate_match_per_card": true,
+    "persistent_batches": true,
+    "auto_trigger": true
   }
 }
