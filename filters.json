@@ -1,147 +1,142 @@
 {
-  "version": "2.0",
-  "mission_1": {
-    "days_ahead": 7,
-    "timezone_offset_hours": 6,
-    "timezone_label": "BST",
-    "sources": [
-      "ESPNcricinfo",
-      "Cricbuzz"
-    ],
-    "auto_remove_started": true,
-    "deduplicate": true,
-    "sort_by_time": true,
-    "favorites_enabled": true,
-    "tournament_aliases": {
-      "Big Bash League": "BBL",
-      "Indian Street Premier League": "ISPL",
-      "Bangladesh Cricket Board": "BCB T20",
-      "Super Smash": "Super Smash",
-      "SA20": "SA20",
-      "International League T20": "ILT20",
-      "Vijay Hazare Trophy": "Vijay Hazare Trophy",
-      "President's Cup Grade-I": "President's Cup",
-      "Jay Trophy Men's Elite Cup": "Jay Trophy"
-    },
-    "markets": [
+  "rule_1_upcoming_days": 7,
+  "rule_2_sources": {
+    "espn_daily_scoreboard": true,
+    "cricbuzz_schedule_pages": true,
+    "cricbuzz_upcoming_list": true
+  },
+  "rule_3_auto_remove_started": true,
+  "rule_4_remove_duplicates": true,
+  "rule_5_sort_by_start_time": true,
+  "rule_6_timezone_offset_hours": 6,
+  "rule_6_timezone_label": "BST",
+  "rule_7_extra_filters": {
+    "exclude_keywords": [],
+    "include_only_keywords": []
+  },
+  "rule_8_series_aliases": {
+    "Big Bash League": "BBL",
+    "Indian Street Premier League": "ISPL",
+    "Super Smash": "Super Smash",
+    "Vijay Hazare Trophy": "Vijay Hazare Trophy",
+    "Jay Trophy": "Jay Trophy",
+    "President's Cup": "President's Cup",
+    "BCB D3 Trophy": "BCB D3 T20",
+    "CSA 4-Day": "CSA 4-Day"
+  },
+  "rule_10_match_markets": {
+    "shared_sections": [
       {
-        "category": "1X2",
+        "name": "1X2",
+        "cols": 3,
         "options": [
           "W1",
-          "X",
+          "Draw",
           "W2"
         ]
       },
       {
-        "category": "Team To Win The Toss",
+        "name": "Team To Win The Toss",
+        "cols": 2,
+        "options": [
+          "Team 1",
+          "Team 2"
+        ]
+      },
+      {
+        "name": "Total",
+        "cols": 2,
+        "options": [
+          "Over",
+          "Under"
+        ]
+      },
+      {
+        "name": "Double Chance",
+        "cols": 3,
+        "options": [
+          "1X",
+          "12",
+          "2X"
+        ]
+      },
+      {
+        "name": "Both Teams To Score N Runs Each",
+        "cols": 2,
         "options": [
           "Yes",
           "No"
         ]
       },
       {
-        "category": "Total",
-        "options": [
-          "Over",
-          "Under"
-        ]
-      },
-      {
-        "category": "Total Runs 1/2",
-        "options": [
-          "Over",
-          "Under"
-        ]
-      },
-      {
-        "category": "Total Runs (3Way)",
-        "options": [
-          "Over",
-          "Exact",
-          "Under"
-        ]
-      },
-      {
-        "category": "First 2 Overs Over",
-        "options": [
-          "Over",
-          "Under"
-        ]
-      },
-      {
-        "category": "First 6 Overs Over",
-        "options": [
-          "Over",
-          "Under"
-        ]
-      },
-      {
-        "category": "First 10 Overs Range",
-        "options": [
-          "0-45",
-          "46-60",
-          "61+"
-        ]
-      },
-      {
-        "category": "First 15 Overs Over",
-        "options": [
-          "Over",
-          "Under"
-        ]
-      },
-      {
-        "category": "First 20 Overs Over",
-        "options": [
-          "Over",
-          "Under"
-        ]
-      },
-      {
-        "category": "Total Runs Even/Odd",
-        "options": [
-          "Even",
-          "Odd"
-        ]
-      },
-      {
-        "category": "Will There Be A Boundary In Over: Over (1)",
+        "name": "Will There Be A Boundary In Over: Over (1)",
+        "cols": 2,
         "options": [
           "Yes",
           "No"
         ]
       },
       {
-        "category": "Will A 6 Be Hit In Over: Over (1)",
+        "name": "Will A 6 Be Hit In Over: Over (1)",
+        "cols": 2,
         "options": [
           "Yes",
           "No"
         ]
       },
       {
-        "category": "Will A Wicket Fall In Over: Over (1)",
+        "name": "Result After First 6 Overs",
+        "cols": 3,
         "options": [
-          "Yes",
-          "No"
+          "W1",
+          "Draw",
+          "W2"
         ]
       },
       {
-        "category": "Both Teams Will Score N Runs Each",
+        "name": "First 6 Overs Total",
+        "cols": 2,
         "options": [
-          "Or More Runs Each - Yes",
-          "No"
+          "Over",
+          "Under"
         ]
       },
       {
-        "category": "Totals in Overs, Comparison",
+        "name": "Result After First 10 Overs",
+        "cols": 3,
         "options": [
-          "Higher",
-          "Equal",
-          "Lower"
+          "W1",
+          "Draw",
+          "W2"
         ]
       },
       {
-        "category": "Highest Opening Partnership",
+        "name": "First 10 Overs Total",
+        "cols": 2,
+        "options": [
+          "Over",
+          "Under"
+        ]
+      },
+      {
+        "name": "Top Batsman",
+        "cols": 2,
+        "options": [
+          "Team 1 Batsman",
+          "Team 2 Batsman"
+        ]
+      },
+      {
+        "name": "Top Bowler",
+        "cols": 2,
+        "options": [
+          "Team 1 Bowler",
+          "Team 2 Bowler"
+        ]
+      },
+      {
+        "name": "Highest Opening Partnership",
+        "cols": 3,
         "options": [
           "Team 1",
           "Tie",
@@ -149,7 +144,8 @@
         ]
       },
       {
-        "category": "Most Fours",
+        "name": "Most Match Sixes",
+        "cols": 3,
         "options": [
           "Team 1",
           "Tie",
@@ -157,7 +153,8 @@
         ]
       },
       {
-        "category": "Most Sixes",
+        "name": "Most Match Fours",
+        "cols": 3,
         "options": [
           "Team 1",
           "Tie",
@@ -165,61 +162,92 @@
         ]
       },
       {
-        "category": "Most Run Outs",
+        "name": "Method Of First Dismissal",
+        "cols": 2,
         "options": [
-          "Team 1",
-          "Tie",
-          "Team 2"
+          "Caught",
+          "Other"
         ]
       },
       {
-        "category": "Player To Score Most Runs",
+        "name": "A Fifty To Be Scored In Match",
+        "cols": 2,
         "options": [
-          "Top Batter 1",
-          "Top Batter 2"
+          "Yes",
+          "No"
         ]
       },
       {
-        "category": "Bowler To Take Most Wickets",
+        "name": "A Hundred To Be Scored In Match",
+        "cols": 2,
         "options": [
-          "Top Bowler 1",
-          "Top Bowler 2"
+          "Yes",
+          "No"
         ]
-      }
-    ]
-  },
-  "mission_2": {
-    "time_triggers": [
-      {
-        "id": "4h",
-        "label": "4 Hours",
-        "hours": 4,
-        "min_matches": 3,
-        "tolerance_minutes": 15
       },
       {
-        "id": "6h",
-        "label": "6 Hours",
-        "hours": 6,
-        "min_matches": 5,
-        "tolerance_minutes": 15
-      },
-      {
-        "id": "12h",
-        "label": "12 Hours",
-        "hours": 12,
-        "min_matches": 5,
-        "tolerance_minutes": 15
-      },
-      {
-        "id": "24h",
-        "label": "24 Hours",
-        "hours": 24,
-        "min_matches": 5,
-        "tolerance_minutes": 15
+        "name": "Super Over In Match",
+        "cols": 2,
+        "options": [
+          "Yes",
+          "No"
+        ]
       }
     ],
-    "fold_sequence": [
+    "team_specific_sections": {
+      "team_1": [
+        {
+          "name": "Total Runs 1",
+          "cols": 2,
+          "options": [
+            "Over",
+            "Under"
+          ]
+        },
+        {
+          "name": "Team 1 Total Runs (3Way): First 10 Overs Range",
+          "cols": 3,
+          "options": [
+            "Under",
+            "Exact",
+            "Over"
+          ]
+        }
+      ],
+      "team_2": [
+        {
+          "name": "Total Runs 2",
+          "cols": 2,
+          "options": [
+            "Over",
+            "Under"
+          ]
+        },
+        {
+          "name": "Team 2 Total Runs (3Way): First 8 Overs Range",
+          "cols": 3,
+          "options": [
+            "Under",
+            "Exact",
+            "Over"
+          ]
+        }
+      ]
+    }
+  },
+  "mission_2_auto_slips": {
+    "enabled": true,
+    "exact_trigger_mode": true,
+    "trigger_window_minutes": 15,
+    "no_advance_matches": true,
+    "persist_on_refresh": true,
+    "save_history_batches": true,
+    "card_counts": [
+      5,
+      6,
+      7
+    ],
+    "fold_sequence_desc": [
       5,
       4,
       3,
@@ -228,10 +256,31 @@
       4,
       3
     ],
-    "min_cards": 5,
-    "max_cards": 7,
-    "no_duplicate_match_per_card": true,
-    "persistent_batches": true,
-    "auto_trigger": true
+    "time_buckets": [
+      {
+        "id": "4h",
+        "label": "4 Hours",
+        "trigger_hours": 4,
+        "min_matches": 3
+      },
+      {
+        "id": "6h",
+        "label": "6 Hours",
+        "trigger_hours": 6,
+        "min_matches": 5
+      },
+      {
+        "id": "12h",
+        "label": "12 Hours",
+        "trigger_hours": 12,
+        "min_matches": 5
+      },
+      {
+        "id": "24h",
+        "label": "24 Hours",
+        "trigger_hours": 24,
+        "min_matches": 5
+      }
+    ]
   }
 }

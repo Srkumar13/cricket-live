@@ -1,491 +1,347 @@
-import json
-import os
-import re
-import urllib.request
-from datetime import datetime, timezone, timedelta
+import re, json, time
+from datetime import datetime, timedelta, timezone
+import requests
+from bs4 import BeautifulSoup
 
-BST = timezone(timedelta(hours=6))
-
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
 def load_filters():
-    if os.path.exists("filters.json"):
+    try:
         with open("filters.json", "r", encoding="utf-8") as f:
             return json.load(f)
-    return {}
+    except Exception:
+        return {}
 
-
-def fetch_url(url):
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            "Accept": "application/json, text/html, */*"
-        }
-    )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
-
-
-def normalize_team(name):
-    return re.sub(r"[^a-z0-9]", "", name.lower())
-
-
-def simplify_tournament(name, aliases):
-    if not name:
-        return "Cricket Series"
+def map_series(name, aliases):
+    if not name: return "Cricket"
+    low = name.strip().lower()
     for k, v in aliases.items():
-        if k.lower() in name.lower():
-            return v
+        if k.lower() in low: return v
     return name.strip()
 
+def extract_teams(title):
+    clean = re.sub(r"\(.*?\)", "", title).strip()
+    parts = re.split(r"\s+(?:vs|v)\s+", clean, maxsplit=1, flags=re.IGNORECASE)
+    return (parts[0].strip(), parts[1].strip()) if len(parts) == 2 else ("Team 1", "Team 2")
 
-def fetch_espn_matches(aliases, now_utc, max_utc):
-    matches = []
-    urls = [
-        "https://hs-consumer-api.espncricinfo.com/v1/pages/matches/current?lang=en&latest=true",
-        "https://hs-consumer-api.espncricinfo.com/v1/pages/matches/upcoming?lang=en"
-    ]
-    for url in urls:
-        try:
-            raw = fetch_url(url)
-            data = json.loads(raw)
-            items = data.get("matches", [])
-            for m in items:
-                state = str(m.get("state", "")).upper()
-                if state not in ("PRE", "SCHEDULED", "UPCOMING"):
-                    continue
-                start_str = m.get("startTime") or m.get("startDate")
-                if not start_str:
-                    continue
-                dt = datetime.fromisoformat(start_str.replace("Z", "+00:00"))
-                if dt <= now_utc or dt > max_utc:
-                    continue
-                teams = m.get("teams", [])
-                if len(teams) < 2:
-                    continue
-                t1 = teams[0].get("team", {}).get("longName") or teams[0].get("team", {}).get("name", "Team 1")
-                t2 = teams[1].get("team", {}).get("longName") or teams[1].get("team", {}).get("name", "Team 2")
-                series_name = m.get("series", {}).get("longName") or m.get("series", {}).get("name", "")
-                slug = m.get("slug", "")
-                obj_id = m.get("objectId", "")
-                series_id = m.get("series", {}).get("objectId", "")
-                link = f"https://www.espncricinfo.com/series/{series_id}/{slug}-{obj_id}" if slug and obj_id else "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures"
-                matches.append({
-                    "id": f"espn_{obj_id or normalize_team(t1+t2)}_{int(dt.timestamp())}",
-                    "team1": t1,
-                    "team2": t2,
-                    "tournament": simplify_tournament(series_name, aliases),
-                    "start_ts": int(dt.timestamp() * 1000),
-                    "source": "ESPNcricinfo",
-                    "url": link
-                })
-        except Exception:
-            continue
-    return matches
+def norm_key(title):
+    c = re.sub(r"\(.*?\)", "", title.lower())
+    c = re.sub(r"[^a-z0-9\s]", " ", c)
+    c = re.sub(r"\b(vs|v|and)\b", "vs", c)
+    return re.sub(r"\s+", " ", c).strip()
 
-
-def fetch_cricbuzz_matches(aliases, now_utc, max_utc):
-    matches = []
-    try:
-        html_text = fetch_url("https://www.cricbuzz.com/cricket-schedule/upcoming-series/all")
-        blocks = re.findall(r'(\d{13})[^>]*>.*?<a[^>]+href="(/live-cricket-scores/\d+/[^"]+)"[^>]*>([^<]+)</a>', html_text, re.S)
-        for ts_str, href, title in blocks:
-            ts_ms = int(ts_str)
-            dt = datetime.fromtimestamp(ts_ms / 1000.0, tz=timezone.utc)
-            if dt <= now_utc or dt > max_utc:
-                continue
-            parts = re.split(r"\s+vs\s+|\s+v\s+", title.split(",")[0], flags=re.I)
-            if len(parts) < 2:
-                continue
-            t1, t2 = parts[0].strip(), parts[1].strip()
-            matches.append({
-                "id": f"cb_{ts_ms}_{normalize_team(t1+t2)}",
-                "team1": t1,
-                "team2": t2,
-                "tournament": simplify_tournament("Upcoming Match", aliases),
-                "start_ts": ts_ms,
-                "source": "Cricbuzz",
-                "url": f"https://www.cricbuzz.com{href}"
-            })
-    except Exception:
-        pass
-    return matches
-
-
-def deduplicate_and_sort(matches):
-    seen = set()
-    unique = []
-    for m in sorted(matches, key=lambda x: x["start_ts"]):
-        day_key = datetime.fromtimestamp(m["start_ts"] / 1000.0, tz=BST).strftime("%Y-%m-%d")
-        pair = tuple(sorted([normalize_team(m["team1"]), normalize_team(m["team2"])]))
-        key = (day_key, pair)
-        if key in seen:
-            continue
+def add_match(matches, seen, item, now_ms, max_ms, cfg):
+    ts = item.get("startTs")
+    if not ts or (cfg.get("rule_3_auto_remove_started", True) and ts <= now_ms) or ts > max_ms:
+        return
+    title = item.get("title", "").strip()
+    if not title: return
+    raw_s = item.get("series", "").strip()
+    item["series"] = map_series(raw_s, cfg.get("rule_8_series_aliases", {}))
+    ext = cfg.get("rule_7_extra_filters", {})
+    txt = f"{title} {raw_s} {item['series']}".lower()
+    if any(k.lower() in txt for k in ext.get("exclude_keywords", []) if k.strip()): return
+    inc = [k.lower() for k in ext.get("include_only_keywords", []) if k.strip()]
+    if inc and not any(k in txt for k in inc): return
+    key = f"{norm_key(title)}_{int(ts // 43200000)}"
+    if cfg.get("rule_4_remove_duplicates", True):
+        if key in seen: return
         seen.add(key)
-        unique.append(m)
-    return unique
+    t1, t2 = extract_teams(title)
+    item.update({"id": key, "team1": t1, "team2": t2})
+    matches.append(item)
 
+def fetch_espn(matches, seen, now_ms, max_ms, cfg):
+    days = int(cfg.get("rule_1_upcoming_days", 7))
+    base = datetime.now(timezone.utc)
+    try:
+        r = requests.get("https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&tz=Asia/Dhaka", headers=HEADERS, timeout=15)
+        if r.status_code == 200:
+            for sp in r.json().get("sports", []):
+                for lg in sp.get("leagues", []):
+                    for ev in lg.get("events", []):
+                        parse_espn(ev, lg.get("name", "Cricket"), matches, seen, now_ms, max_ms, cfg)
+    except Exception: pass
+    for i in range(days + 1):
+        dt_str = (base + timedelta(days=i)).strftime("%Y%m%d")
+        try:
+            r = requests.get(f"https://site.web.api.espn.com/apis/site/v2/sports/cricket/scorepanel?dates={dt_str}", headers=HEADERS, timeout=15)
+            if r.status_code == 200:
+                for sc in r.json().get("scores", []):
+                    lgs = sc.get("leagues", [])
+                    lname = lgs[0].get("name", "Cricket") if lgs else "Cricket"
+                    for ev in sc.get("events", []):
+                        parse_espn(ev, lname, matches, seen, now_ms, max_ms, cfg)
+        except Exception: pass
 
-def build_html(matches, filters):
-    now_bst = datetime.now(BST).strftime("%d %b, %I:%M %p BST")
-    matches_json = json.dumps(matches, ensure_ascii=False)
-    filters_json = json.dumps(filters, ensure_ascii=False)
+def parse_espn(ev, def_s, matches, seen, now_ms, max_ms, cfg):
+    st = ev.get("status", {})
+    tp = st.get("type", {}) if isinstance(st, dict) else {}
+    if tp.get("completed") or str(tp.get("state", st)).lower() in ("in", "post", "live", "final"): return
+    ts = None
+    if ev.get("date"):
+        try: ts = int(datetime.fromisoformat(str(ev["date"]).replace("Z", "+00:00")).timestamp() * 1000)
+        except Exception: pass
+    links = ev.get("links", [])
+    lnk = links[0].get("href") if isinstance(links, list) and links else "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures"
+    add_match(matches, seen, {"source": "ESPNcricinfo", "series": def_s, "title": str(ev.get("name") or ev.get("shortName") or ""), "startTs": ts, "link": lnk}, now_ms, max_ms, cfg)
 
-    return f"""<!DOCTYPE html>
+def walk_cb(obj, matches, seen, now_ms, max_ms, cfg, cur_s="Cricbuzz"):
+    if isinstance(obj, dict):
+        if isinstance(obj.get("seriesName"), str): cur_s = obj["seriesName"]
+        mi = obj.get("matchInfo")
+        if isinstance(mi, dict):
+            n1 = (mi.get("team1") or {}).get("teamName") or (mi.get("team1") or {}).get("teamSName") or ""
+            n2 = (mi.get("team2") or {}).get("teamName") or (mi.get("team2") or {}).get("teamSName") or ""
+            if n1 and n2 and str(mi.get("state", "")).lower() not in ("in progress", "complete", "stumps", "innings break", "rain", "abandon"):
+                ts = None
+                if mi.get("startDate"):
+                    try:
+                        v = int(str(mi["startDate"]))
+                        ts = v if v > 10**11 else v * 1000
+                    except Exception: pass
+                mid = mi.get("matchId", "")
+                desc = mi.get("matchDesc", "")
+                title = f"{n1} vs {n2}" + (f" ({desc})" if desc else "")
+                lnk = f"https://www.cricbuzz.com/live-cricket-scores/{mid}" if mid else "https://www.cricbuzz.com/cricket-schedule/upcoming-series/all"
+                add_match(matches, seen, {"source": "Cricbuzz", "series": mi.get("seriesName") or cur_s, "title": title, "startTs": ts, "link": lnk}, now_ms, max_ms, cfg)
+        for v in obj.values(): walk_cb(v, matches, seen, now_ms, max_ms, cfg, cur_s)
+    elif isinstance(obj, list):
+        for x in obj: walk_cb(x, matches, seen, now_ms, max_ms, cfg, cur_s)
+
+def fetch_cb(urls, matches, seen, now_ms, max_ms, cfg):
+    for u in urls:
+        try:
+            r = requests.get(u, headers=HEADERS, timeout=20)
+            if r.status_code != 200: continue
+            soup = BeautifulSoup(r.text, "html.parser")
+            sc = soup.find("script", id="__NEXT_DATA__")
+            if sc and sc.string: walk_cb(json.loads(sc.string), matches, seen, now_ms, max_ms, cfg)
+        except Exception: pass
+
+def build_html(matches, cfg):
+    tz_h = cfg.get("rule_6_timezone_offset_hours", 6)
+    tz_l = cfg.get("rule_6_timezone_label", "BST")
+    now_str = datetime.now(timezone(timedelta(hours=tz_h))).strftime("%d %b, %I:%M %p")
+    days = cfg.get("rule_1_upcoming_days", 7)
+    m_json = json.dumps(matches, ensure_ascii=False)
+    mkt_json = json.dumps(cfg.get("rule_10_match_markets", {}), ensure_ascii=False)
+    m2_json = json.dumps(cfg.get("mission_2_auto_slips", {}), ensure_ascii=False)
+
+    html = f"""<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Upcoming Cricket Matches</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>আগামী {days} দিনের ম্যাচ</title>
 <style>
-  * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
-  body {{ background: #ffffff; color: #111827; padding: 14px; max-width: 760px; margin: 0 auto; }}
-  .topbar {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }}
-  .title {{ font-size: 18px; font-weight: 700; }}
-  .badges {{ display: flex; align-items: center; gap: 6px; }}
-  .badge {{ font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid #e5e7eb; background: #f9fafb; cursor: pointer; }}
-  .badge.active {{ background: #111827; color: #fff; border-color: #111827; }}
-  .badge.time {{ background: #ecfdf5; color: #065f46; border-color: #a7f3d0; cursor: default; }}
-  .m2-box {{ border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-bottom: 16px; background: #f8fafc; }}
-  .m2-header {{ display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }}
-  .time-tabs {{ display: flex; gap: 6px; flex-wrap: wrap; }}
-  .t-btn {{ padding: 6px 12px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }}
-  .t-btn.active {{ background: #111827; color: #fff; border-color: #111827; }}
-  .saved-btn {{ padding: 6px 12px; border-radius: 8px; border: 1px solid #bae6fd; background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: 600; cursor: pointer; }}
-  .swipe-track {{ display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }}
-  .swipe-track::-webkit-scrollbar {{ height: 5px; }}
-  .swipe-track::-webkit-scrollbar-thumb {{ background: #cbd5e1; border-radius: 4px; }}
-  .slip-card {{ flex: 0 0 88%; scroll-snap-align: start; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; }}
-  .slip-head {{ display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; margin-bottom: 8px; font-size: 13px; font-weight: 700; }}
-  .slip-tag {{ background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-size: 11px; }}
-  .slip-item {{ padding: 6px 0; border-bottom: 1px dashed #f1f5f9; }}
-  .slip-item:last-child {{ border-bottom: none; }}
-  .slip-match {{ font-size: 13px; font-weight: 600; }}
-  .slip-sub {{ font-size: 11px; color: #64748b; margin: 2px 0 4px; }}
-  .slip-pick {{ display: inline-block; background: #111827; color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 5px; }}
-  .empty-msg {{ text-align: center; font-size: 13px; color: #64748b; padding: 16px 8px; }}
-  .match-card {{ border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }}
-  .mc-top {{ display: flex; justify-content: space-between; font-size: 12px; color: #6b7280; margin-bottom: 4px; }}
-  .star-btn {{ background: none; border: none; font-size: 18px; cursor: pointer; color: #9ca3af; line-height: 1; }}
-  .star-btn.fav {{ color: #f59e0b; }}
-  .mc-teams {{ font-size: 15px; font-weight: 700; margin-bottom: 4px; }}
-  .mc-time {{ font-size: 12px; color: #d97706; font-weight: 600; margin-bottom: 8px; }}
-  .mc-actions {{ display: flex; justify-content: space-between; align-items: center; }}
-  .mc-link {{ font-size: 12px; color: #2563eb; text-decoration: none; font-weight: 600; }}
-  .opt-toggle {{ font-size: 12px; padding: 5px 10px; border-radius: 6px; border: 1px solid #d1d5db; background: #f9fafb; cursor: pointer; font-weight: 600; }}
-  .markets-panel {{ display: none; margin-top: 10px; border-top: 1px solid #f3f4f6; padding-top: 10px; }}
-  .markets-panel.open {{ display: block; }}
-  .team-tabs {{ display: flex; gap: 6px; margin-bottom: 10px; }}
-  .team-tab {{ flex: 1; padding: 6px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; font-size: 12px; font-weight: 600; cursor: pointer; }}
-  .team-tab.active {{ background: #111827; color: #fff; border-color: #111827; }}
-  .mkt-group {{ margin-bottom: 8px; }}
-  .mkt-title {{ font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 4px; }}
-  .mkt-opts {{ display: flex; gap: 6px; flex-wrap: wrap; }}
-  .mkt-btn {{ font-size: 11px; padding: 4px 10px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; }}
-  .mkt-btn.sel {{ background: #111827; color: #fff; border-color: #111827; }}
-  .saved-drawer {{ display: none; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 10px; }}
-  .saved-drawer.open {{ display: block; }}
-  .batch-box {{ background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; margin-bottom: 8px; }}
-  .batch-title {{ font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; display: flex; justify-content: space-between; }}
+*{{box-sizing:border-box}}body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#111827;margin:0;padding:12px}}
+.hdr{{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:8px;margin-bottom:10px}}
+h1{{font-size:15px;margin:0}}.sync{{font-size:11px;color:#16a34a;font-weight:600}}
+.fbtn{{font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;border:1px solid #d1d5db;background:#fff;cursor:pointer}}
+.fbtn.act{{background:#fef3c7;border-color:#f59e0b;color:#b45309}}
+.m2-box{{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:14px}}
+.m2-top{{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}}
+.t-tabs{{display:flex;gap:5px;flex-wrap:wrap}}
+.t-btn{{padding:5px 9px;font-size:11px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer}}
+.t-btn.act{{background:#111827;color:#fff;border-color:#111827}}
+.hist-btn{{padding:5px 9px;font-size:11px;font-weight:700;border-radius:6px;border:1px solid #0284c7;background:#e0f2fe;color:#0369a1;cursor:pointer}}
+.hist-btn.act{{background:#0369a1;color:#fff}}
+.swipe-row{{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}}
+.swipe-row::-webkit-scrollbar{{height:4px}}.swipe-row::-webkit-scrollbar-thumb{{background:#cbd5e1;border-radius:4px}}
+.s-card{{flex:0 0 88%;max-width:88%;scroll-snap-align:start;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px}}
+.s-hdr{{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:8px}}
+.s-type{{font-size:12px;font-weight:800;color:#111827}}.s-cnt{{font-size:10px;font-weight:700;background:#e0f2fe;color:#0369a1;padding:2px 6px;border-radius:4px}}
+.s-leg{{border-bottom:1px dashed #e2e8f0;padding-bottom:6px;margin-bottom:6px}}.s-leg:last-child{{border-bottom:none;margin-bottom:0;padding-bottom:0}}
+.s-mt{{font-size:12px;font-weight:700;color:#0f172a}}.s-sub{{font-size:10px;color:#64748b;margin:2px 0}}
+.s-pick{{display:inline-block;font-size:11px;font-weight:700;background:#111827;color:#fff;padding:3px 7px;border-radius:4px;margin-top:2px}}
+.batch-blk{{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px;margin-bottom:10px}}
+.batch-hdr{{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#0369a1;margin-bottom:6px}}
+.del-btn{{font-size:10px;color:#dc2626;background:none;border:none;font-weight:700;cursor:pointer}}
+.card{{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:11px;margin-bottom:9px}}
+.top-r{{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}}
+.ser{{font-size:11px;font-weight:600;color:#0369a1}}.src{{font-size:10px;color:#6b7280;background:#f3f4f6;padding:2px 6px;border-radius:4px}}
+.star{{background:none;border:none;font-size:17px;cursor:pointer;color:#9ca3af;padding:0 2px}}.star.on{{color:#f59e0b}}
+.ttl{{font-size:14px;font-weight:700;margin:3px 0 5px}}.tm{{font-size:12px;color:#b45309;font-weight:600;margin-bottom:7px}}
+.ftr{{display:flex;justify-content:space-between;align-items:center}}.lnk{{font-size:12px;color:#2563eb;text-decoration:none;font-weight:600}}
+.mbtn{{font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;border:1px solid #d1d5db;background:#f9fafb;cursor:pointer}}
+.mpnl{{display:none;margin-top:9px;padding-top:9px;border-top:2px solid #111827}}.mpnl.open{{display:block}}
+.ttabs{{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}}
+.ttab{{padding:6px;font-size:11px;font-weight:700;border:1px solid #d1d5db;border-radius:6px;background:#f3f4f6;cursor:pointer}}
+.ttab.act{{background:#111827;color:#fff}}
+.msec{{border-bottom:2px solid #1f2937;padding-bottom:8px;margin-bottom:8px}}.msec:last-child{{border-bottom:none;margin-bottom:0}}
+.mttl{{font-size:12px;font-weight:700;margin-bottom:6px}}.g2{{display:grid;grid-template-columns:1fr 1fr;gap:5px}}.g3{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}}
+.pill{{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;padding:6px 4px;font-size:10px;font-weight:600;text-align:center;cursor:pointer}}
+.pill.sel{{background:#111827;color:#fff}}.empty{{text-align:center;color:#64748b;font-size:12px;padding:12px}}
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="title" id="matchCountTitle">আগামী 7 দিনের ম্যাচ (0)</div>
-    <div class="badges">
-      <button class="badge" id="favFilterBtn" onclick="toggleFavFilter()">★ ফেভারিট</button>
-      <span class="badge time">• {now_bst}</span>
-    </div>
-  </div>
-
-  <div class="m2-box">
-    <div class="m2-header">
-      <div class="time-tabs" id="timeTabs"></div>
-      <button class="saved-btn" id="savedBatchBtn" onclick="toggleSavedDrawer()">সেভড ব্যাচ (0)</button>
-    </div>
-    <div id="slipContainer"></div>
-    <div class="saved-drawer" id="savedDrawer"></div>
-  </div>
-
-  <div id="matchList"></div>
-
+<div class="hdr">
+<h1>আগামী {days} দিনের ম্যাচ (<span id="cnt">0</span>)</h1>
+<div style="display:flex;align-items:center;gap:6px">
+<button id="favBtn" class="fbtn" onclick="togFavMode()">★ ফেভারিট</button>
+<span class="sync">● {now_str} {tz_l}</span>
+</div>
+</div>
+<div id="m2Area" class="m2-box"></div>
+<div id="list"></div>
 <script>
-const RAW_MATCHES = {matches_json};
-const FILTERS = {filters_json};
-const M1 = FILTERS.mission_1 || {{}};
-const M2 = FILTERS.mission_2 || {{}};
+const MATCHES={m_json},MKT={mkt_json},M2={m2_json},TZ={tz_h}*3600000,TZL="{tz_l}";
+let favs=new Set(JSON.parse(localStorage.getItem("c_favs")||"[]")),onlyFav=false,openP=new Set(),tTab={{}},picks=JSON.parse(localStorage.getItem("c_picks")||"{{}}");
+let curBkt=(M2.time_buckets&&M2.time_buckets[0])?M2.time_buckets[0].id:"4h",showHist=false;
+let savedBatches=JSON.parse(localStorage.getItem("c_m2_batches")||"[]");
 
-let favs = JSON.parse(localStorage.getItem("cricket_favs") || "[]");
-let favOnly = false;
-let activeTriggerId = "4h";
-let savedBatches = JSON.parse(localStorage.getItem("cricket_saved_batches_v2") || "[]");
+function fmtT(ts){{
+const d=new Date(ts+TZ),ms=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let h=d.getUTCHours(),m=String(d.getUTCMinutes()).padStart(2,"0"),ap=h>=12?"PM":"AM";h=h%12||12;
+return `${{String(d.getUTCDate()).padStart(2,"0")}} ${{ms[d.getUTCMonth()]}}, ${{String(h).padStart(2,"0")}}:${{m}} ${{ap}} ${{TZL}}`;
+}}
+function fmtC(df){{
+const tm=Math.floor(df/60000);if(tm<60)return `বাকি: ${{tm}}মি ${{Math.floor((df%60000)/1000)}}সে`;
+const h=Math.floor(tm/60),rm=tm%60;if(h<24)return `বাকি: ${{h}}ঘ ${{rm}}মি`;
+return `বাকি: ${{Math.floor(h/24)}}দিন ${{h%24}}ঘ`;
+}}
+function shuf(a){{let b=[...a];for(let i=b.length-1;i>0;i--){{let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}}return b;}}
+function foldName(n){{return n===5?"5-fold accumulator":n===4?"4-fold accumulator":n===3?"Treble":n===2?"Double":"Single";}}
 
-function formatBST(ts) {{
-  const d = new Date(ts + 6 * 3600 * 1000);
-  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const day = String(d.getUTCDate()).padStart(2, "0");
-  const mon = months[d.getUTCMonth()];
-  let hr = d.getUTCHours();
-  const min = String(d.getUTCMinutes()).padStart(2, "0");
-  const ampm = hr >= 12 ? "PM" : "AM";
-  hr = hr % 12 || 12;
-  return `${{day}} ${{mon}}, ${{String(hr).padStart(2,"0")}}:${{min}} ${{ampm}} BST`;
+function getRandPick(m){{
+const isT1=Math.random()<0.5,tKey=isT1?"team_1":"team_2",tName=isT1?m.team1:m.team2;
+const pool=[...(MKT.shared_sections||[]),...((MKT.team_specific_sections&&MKT.team_specific_sections[tKey])||[])];
+if(!pool.length)return "Match Winner";
+const sec=pool[Math.floor(Math.random()*pool.length)];
+const opt=sec.options[Math.floor(Math.random()*sec.options.length)];
+return `${{tName}} • ${{sec.name}}: ${{opt}}`;
 }}
 
-function formatCountdown(diffMs) {{
-  if (diffMs <= 0) return "শুরু হয়েছে";
-  const mins = Math.floor(diffMs / 60000);
-  const days = Math.floor(mins / 1440);
-  const hrs = Math.floor((mins % 1440) / 60);
-  const remMins = mins % 60;
-  if (days > 0) return `${{days}} দিন ${{hrs}} ঘণ্টা`;
-  return `${{hrs}}ঘ ${{remMins}}মি`;
+function getExactPool(bkt,now){{
+const winMs=(M2.trigger_window_minutes||15)*60000;
+const targetMs=bkt.trigger_hours*3600000;
+return MATCHES.filter(m=>{{
+const diff=m.startTs-now;
+return diff>0 && Math.abs(diff-targetMs)<=winMs;
+}});
 }}
 
-function shuffle(arr) {{
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {{
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }}
-  return a;
+function ensureBatch(bkt,pool){{
+const mIds=pool.map(x=>x.id).sort().join(",");
+const sig=`${{bkt.id}}|${{mIds}}`;
+let found=savedBatches.find(x=>x.sig===sig);
+if(found)return found;
+const counts=M2.card_counts||[5,6,7];
+const totalCards=counts[Math.floor(Math.random()*counts.length)];
+const seq=(M2.fold_sequence_desc||[5,4,3,2,5,4,3]).slice(0,totalCards);
+const cards=seq.map(fSize=>{{
+const sz=Math.min(fSize,pool.length);
+const chosen=shuf(pool).slice(0,sz);
+return {{type:foldName(sz),legs:chosen.map(m=>({{id:m.id,title:m.title,series:m.series,startTs:m.startTs,pick:getRandPick(m)}}))}};
+}});
+const batch={{sig:sig,bktId:bkt.id,bktLabel:bkt.label,createdAt:fmtT(Date.now()),cards:cards}};
+savedBatches.unshift(batch);
+if(savedBatches.length>40)savedBatches=savedBatches.slice(0,40);
+localStorage.setItem("c_m2_batches",JSON.stringify(savedBatches));
+return batch;
 }}
 
-function runAutoTriggers() {{
-  const now = Date.now();
-  const validMatches = RAW_MATCHES.filter(m => m.start_ts > now);
-  const triggers = M2.time_triggers || [];
-  const markets = M1.markets || [];
-  const foldSeq = M2.fold_sequence || [5, 4, 3, 2, 5, 4, 3];
-  let updated = false;
-
-  triggers.forEach(tr => {{
-    const targetMs = tr.hours * 3600 * 1000;
-    const tolMs = (tr.tolerance_minutes || 15) * 60 * 1000;
-    const eligible = validMatches.filter(m => Math.abs((m.start_ts - now) - targetMs) <= tolMs);
-
-    if (eligible.length >= tr.min_matches) {{
-      const matchIdsKey = eligible.map(x => x.id).sort().join("|");
-      const batchKey = `${{tr.id}}_${{matchIdsKey}}`;
-      const exists = savedBatches.some(b => b.batchKey === batchKey);
-      if (!exists) {{
-        const totalCards = Math.min(7, Math.max(5, [5, 6, 7][Math.floor(Math.random() * 3)]));
-        const cards = [];
-        for (let c = 0; c < totalCards; c++) {{
-          const desiredFold = foldSeq[c % foldSeq.length];
-          const foldSize = Math.min(desiredFold, eligible.length);
-          const pickedMatches = shuffle(eligible).slice(0, foldSize);
-          const items = pickedMatches.map(pm => {{
-            const teamChoice = Math.random() < 0.5 ? pm.team1 : pm.team2;
-            const mkt = markets[Math.floor(Math.random() * markets.length)] || {{category: "1X2", options: ["W1"]}};
-            const opt = mkt.options[Math.floor(Math.random() * mkt.options.length)];
-            return {{
-              matchTitle: `${{pm.team1}} v ${{pm.team2}}`,
-              sub: `${{pm.tournament}} • ${{formatBST(pm.start_ts)}}`,
-              pick: `${{teamChoice}} • ${{mkt.category}}: ${{opt}}`
-            }};
-          }});
-          const foldLabel = foldSize === 2 ? "Double" : foldSize === 3 ? "Treble" : `${{foldSize}}-fold accumulator`;
-          cards.push({{ title: foldLabel, items }});
-        }}
-        savedBatches.unshift({{
-          batchKey,
-          triggerId: tr.id,
-          triggerLabel: tr.label,
-          createdAt: formatBST(now),
-          cards
-        }});
-        updated = true;
-      }}
-    }}
-  }});
-
-  if (updated) {{
-    localStorage.setItem("cricket_saved_batches_v2", JSON.stringify(savedBatches));
-  }}
+function autoCheckAllTriggers(now){{
+const bkts=M2.time_buckets||[];
+bkts.forEach(bkt=>{{
+const pool=getExactPool(bkt,now);
+if(pool.length>=bkt.min_matches){{
+ensureBatch(bkt,pool);
+}}
+}});
 }}
 
-function renderTimeTabs() {{
-  const container = document.getElementById("timeTabs");
-  const triggers = M2.time_triggers || [];
-  container.innerHTML = triggers.map(tr => `
-    <button class="t-btn ${{activeTriggerId === tr.id ? 'active' : ''}}" onclick="selectTrigger('${{tr.id}}')">${{tr.label}}</button>
-  `).join("");
-  document.getElementById("savedBatchBtn").textContent = `সেভড ব্যাচ (${{savedBatches.length}})`;
+function renderCardsHtml(cards){{
+return `<div class="swipe-row">`+cards.map((c,i)=>`
+<div class="s-card">
+<div class="s-hdr"><span class="s-type">${{c.type}}</span><span class="s-cnt">কার্ড ${{i+1}}/${{cards.length}}</span></div>
+${{c.legs.map(l=>`<div class="s-leg"><div class="s-mt">${{l.title}}</div><div class="s-sub">${{l.series}} • ${{fmtT(l.startTs)}}</div><div class="s-pick">${{l.pick}}</div></div>`).join("")}}
+</div>`).join("")+`</div>`;
 }}
 
-function selectTrigger(id) {{
-  activeTriggerId = id;
-  renderTimeTabs();
-  renderCurrentSlips();
+function renderM2(now){{
+const box=document.getElementById("m2Area");
+if(!M2.enabled){{box.style.display="none";return;}}
+autoCheckAllTriggers(now);
+const bkts=M2.time_buckets||[];
+const tabsHtml=bkts.map(b=>`<button class="t-btn ${{(!showHist&&curBkt===b.id)?"act":""}}" onclick="selBkt('${{b.id}}')">${{b.label}}</button>`).join("");
+const histBtnHtml=`<button class="hist-btn ${{showHist?"act":""}}" onclick="togHist()">সেভড ব্যাচ (${{savedBatches.length}})</button>`;
+let bodyHtml="";
+if(showHist){{
+if(!savedBatches.length)bodyHtml=`<div class="empty">এখনো কোনো সেভড ব্যাচ নেই।</div>`;
+else bodyHtml=savedBatches.map((bt,idx)=>`<div class="batch-blk"><div class="batch-hdr"><span>${{bt.bktLabel}} • ${{bt.createdAt}}</span><button class="del-btn" onclick="delBatch(${{idx}})">মুছুন</button></div>${{renderCardsHtml(bt.cards)}}</div>`).join("");
+}}else{{
+const bkt=bkts.find(x=>x.id===curBkt)||bkts[0];
+const pool=getExactPool(bkt,now);
+if(pool.length>=bkt.min_matches){{
+const batch=ensureBatch(bkt,pool);
+bodyHtml=renderCardsHtml(batch.cards);
+}}else{{
+const latestForBkt=savedBatches.find(x=>x.bktId===bkt.id);
+if(latestForBkt){{
+bodyHtml=`<div style="font-size:11px;color:#0369a1;font-weight:700;margin-bottom:6px">সর্বশেষ ট্রিগার হওয়া ব্যাচ (${{latestForBkt.createdAt}}):</div>`+renderCardsHtml(latestForBkt.cards);
+}}else{{
+bodyHtml=`<div class="empty">ঠিক ${{bkt.trigger_hours}} ঘণ্টা আগে ট্রিগার হওয়া (সর্বনিম্ন ${{bkt.min_matches}}টি ম্যাচ) কোনো ব্যাচ এখনো তৈরি হয়নি।</div>`;
+}}
+}}
+}}
+box.innerHTML=`<div class="m2-top"><div class="t-tabs">${{tabsHtml}}</div>${{histBtnHtml}}</div>${{bodyHtml}}`;
 }}
 
-function renderCurrentSlips() {{
-  const container = document.getElementById("slipContainer");
-  const tr = (M2.time_triggers || []).find(x => x.id === activeTriggerId) || {{hours: 4, min_matches: 3}};
-  const batch = savedBatches.find(b => b.triggerId === activeTriggerId);
-  if (!batch) {{
-    container.innerHTML = `<div class="empty-msg">ঠিক ${{tr.hours}} ঘণ্টা আগে ট্রিগার হওয়া (সর্বনিম্ন ${{tr.min_matches}}টি ম্যাচ) কোনো ব্যাচ এখনো তৈরি হয়নি।</div>`;
-    return;
-  }}
-  container.innerHTML = `<div class="swipe-track">` + batch.cards.map((card, idx) => `
-    <div class="slip-card">
-      <div class="slip-head">
-        <span>${{card.title}}</span>
-        <span class="slip-tag">কার্ড ${{idx + 1}}/${{batch.cards.length}}</span>
-      </div>
-      ${{card.items.map(it => `
-        <div class="slip-item">
-          <div class="slip-match">${{it.matchTitle}}</div>
-          <div class="slip-sub">${{it.sub}}</div>
-          <div class="slip-pick">${{it.pick}}</div>
-        </div>
-      `).join("")}}
-    </div>
-  `).join("") + `</div>`;
+function selBkt(id){{curBkt=id;showHist=false;render();}}
+function togHist(){{showHist=!showHist;render();}}
+function delBatch(i){{savedBatches.splice(i,1);localStorage.setItem("c_m2_batches",JSON.stringify(savedBatches));render();}}
+function togFav(id){{favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("c_favs",JSON.stringify([...favs]));render();}}
+function togFavMode(){{onlyFav=!onlyFav;document.getElementById("favBtn").classList.toggle("act",onlyFav);render();}}
+function togPnl(id){{openP.has(id)?openP.delete(id):openP.add(id);render();}}
+function setTT(id,t){{tTab[id]=t;render();}}
+function togPill(k){{picks[k]?delete picks[k]:picks[k]=true;localStorage.setItem("c_picks",JSON.stringify(picks));render();}}
+
+function renderSecs(mid,tk,secs){{
+return secs.map(s=>{{
+const gc=s.cols===3?"g3":"g2";
+const ps=s.options.map(o=>{{const k=`${{mid}}|${{tk}}|${{s.name}}|${{o}}`;return `<div class="pill ${{picks[k]?"sel":""}}" onclick="togPill('${{k.replace(/'/g,"\'")}}')">${{o}}</div>`}}).join("");
+return `<div class="msec"><div class="mttl">${{s.name}}</div><div class="${{gc}}">${{ps}}</div></div>`;
+}}).join("");
 }}
 
-function toggleSavedDrawer() {{
-  const drawer = document.getElementById("savedDrawer");
-  drawer.classList.toggle("open");
-  if (!drawer.classList.contains("open")) return;
-  if (savedBatches.length === 0) {{
-    drawer.innerHTML = `<div class="empty-msg">এখনো কোনো সেভড ব্যাচ জমা হয়নি।</div>`;
-    return;
-  }}
-  drawer.innerHTML = savedBatches.map(b => `
-    <div class="batch-box">
-      <div class="batch-title">
-        <span>${{b.triggerLabel}} ব্যাচ (${{b.cards.length}}টি কার্ড)</span>
-        <span>${{b.createdAt}}</span>
-      </div>
-      <div class="swipe-track">
-        ${{b.cards.map((card, idx) => `
-          <div class="slip-card">
-            <div class="slip-head">
-              <span>${{card.title}}</span>
-              <span class="slip-tag">কার্ড ${{idx + 1}}/${{b.cards.length}}</span>
-            </div>
-            ${{card.items.map(it => `
-              <div class="slip-item">
-                <div class="slip-match">${{it.matchTitle}}</div>
-                <div class="slip-sub">${{it.sub}}</div>
-                <div class="slip-pick">${{it.pick}}</div>
-              </div>
-            `).join("")}}
-          </div>
-        `).join("")}}
-      </div>
-    </div>
-  `).join("");
+function render(){{
+const now=Date.now();
+renderM2(now);
+const act=MATCHES.filter(m=>m.startTs>now && (!onlyFav||favs.has(m.id)));
+document.getElementById("cnt").innerText=act.length;
+const el=document.getElementById("list");
+if(!act.length){{el.innerHTML='<div class="empty">কোনো ম্যাচ নেই।</div>';return;}}
+el.innerHTML=act.map(m=>{{
+const isS=favs.has(m.id),isO=openP.has(m.id),ct=tTab[m.id]||"team_1";
+const pnl=isO?`<div class="mpnl open"><div class="ttabs"><button class="ttab ${{ct==="team_1"?"act":""}}" onclick="setTT('${{m.id}}','team_1')">Team 1: ${{m.team1}}</button><button class="ttab ${{ct==="team_2"?"act":""}}" onclick="setTT('${{m.id}}','team_2')">Team 2: ${{m.team2}}</button></div>${{renderSecs(m.id,ct,MKT.shared_sections||[])}}${{renderSecs(m.id,ct,(MKT.team_specific_sections&&MKT.team_specific_sections[ct])||[])}}</div>`:"";
+return `<div class="card"><div class="top-r"><span class="ser">${{m.series}}</span><div><span class="src">${{m.source}}</span><button class="star ${{isS?"on":""}}" onclick="togFav('${{m.id}}')">${{isS?"★":"☆"}}</button></div></div><div class="ttl">${{m.title}}</div><div class="tm">${{fmtT(m.startTs)}} • ${{fmtC(m.startTs-now)}}</div><div class="ftr"><a class="lnk" href="${{m.link}}" target="_blank">বিস্তারিত →</a><button class="mbtn" onclick="togPnl('${{m.id}}')">${{isO?"বন্ধ করুন ▲":"ম্যাচ অপশন ▼"}}</button></div>${{pnl}}</div>`;
+}}).join("");
 }}
-
-function toggleFav(id) {{
-  if (favs.includes(id)) favs = favs.filter(x => x !== id);
-  else favs.push(id);
-  localStorage.setItem("cricket_favs", JSON.stringify(favs));
-  renderMatches();
-}}
-
-function toggleFavFilter() {{
-  favOnly = !favOnly;
-  document.getElementById("favFilterBtn").classList.toggle("active", favOnly);
-  renderMatches();
-}}
-
-function toggleMarkets(idx) {{
-  document.getElementById(`mkt_${{idx}}`).classList.toggle("open");
-}}
-
-function switchTeamTab(idx, teamNum) {{
-  document.getElementById(`tt1_${{idx}}`).classList.toggle("active", teamNum === 1);
-  document.getElementById(`tt2_${{idx}}`).classList.toggle("active", teamNum === 2);
-  document.getElementById(`tp1_${{idx}}`).style.display = teamNum === 1 ? "block" : "none";
-  document.getElementById(`tp2_${{idx}}`).style.display = teamNum === 2 ? "block" : "none";
-}}
-
-function renderMarketsHTML(m, idx, teamNum) {{
-  const markets = M1.markets || [];
-  return markets.map(mkt => `
-    <div class="mkt-group">
-      <div class="mkt-title">${{mkt.category}}</div>
-      <div class="mkt-opts">
-        ${{mkt.options.map(opt => `<button class="mkt-btn" onclick="this.classList.toggle('sel')">${{opt}}</button>`).join("")}}
-      </div>
-    </div>
-  `).join("");
-}}
-
-function renderMatches() {{
-  const now = Date.now();
-  let list = RAW_MATCHES.filter(m => m.start_ts > now);
-  document.getElementById("matchCountTitle").textContent = `আগামী 7 দিনের ম্যাচ (${{list.length}})`;
-  if (favOnly) list = list.filter(m => favs.includes(m.id));
-  const container = document.getElementById("matchList");
-  if (list.length === 0) {{
-    container.innerHTML = `<div class="empty-msg">কোনো আসন্ন ম্যাচ পাওয়া যায়নি।</div>`;
-    return;
-  }}
-  container.innerHTML = list.map((m, idx) => {{
-    const isFav = favs.includes(m.id);
-    return `
-      <div class="match-card">
-        <div class="mc-top">
-          <span>${{m.tournament}}</span>
-          <span>${{m.source}} <button class="star-btn ${{isFav ? 'fav' : ''}}" onclick="toggleFav('${{m.id}}')">${{isFav ? '★' : '☆'}}</button></span>
-        </div>
-        <div class="mc-teams">${{m.team1}} v ${{m.team2}}</div>
-        <div class="mc-time">${{formatBST(m.start_ts)}} • বাকি: ${{formatCountdown(m.start_ts - now)}}</div>
-        <div class="mc-actions">
-          <a class="mc-link" href="${{m.url}}" target="_blank">বিস্তারিত দেখুন →</a>
-          <button class="opt-toggle" onclick="toggleMarkets(${{idx}})">ম্যাচ অপশন ▼</button>
-        </div>
-        <div class="markets-panel" id="mkt_${{idx}}">
-          <div class="team-tabs">
-            <button class="team-tab active" id="tt1_${{idx}}" onclick="switchTeamTab(${{idx}}, 1)">${{m.team1}}</button>
-            <button class="team-tab" id="tt2_${{idx}}" onclick="switchTeamTab(${{idx}}, 2)">${{m.team2}}</button>
-          </div>
-          <div id="tp1_${{idx}}">${{renderMarketsHTML(m, idx, 1)}}</div>
-          <div id="tp2_${{idx}}" style="display:none;">${{renderMarketsHTML(m, idx, 2)}}</div>
-        </div>
-      </div>
-    `;
-  }}).join("");
-}}
-
-runAutoTriggers();
-renderTimeTabs();
-renderCurrentSlips();
-renderMatches();
-setInterval(() => {{
-  runAutoTriggers();
-  renderTimeTabs();
-  renderCurrentSlips();
-  renderMatches();
-}}, 60000);
+render();
+setInterval(()=>{{if(!openP.size){{const now=Date.now();document.querySelectorAll(".tm").forEach((el,i)=>{{const act=MATCHES.filter(m=>m.startTs>now && (!onlyFav||favs.has(m.id)));if(act[i])el.innerText=`${{fmtT(act[i].startTs)}} • ${{fmtC(act[i].startTs-now)}}`;}});}}}},1000);
 </script>
 </body>
 </html>"""
-
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(html)
 
 def main():
-    filters = load_filters()
-    m1 = filters.get("mission_1", {})
-    aliases = m1.get("tournament_aliases", {})
-    days_ahead = m1.get("days_ahead", 7)
-
-    now_utc = datetime.now(timezone.utc)
-    max_utc = now_utc + timedelta(days=days_ahead)
-
-    espn = fetch_espn_matches(aliases, now_utc, max_utc)
-    cb = fetch_cricbuzz_matches(aliases, now_utc, max_utc)
-    all_matches = deduplicate_and_sort(espn + cb)
-
-    html_output = build_html(all_matches, filters)
-    with open("index.html", "w", encoding="utf-8") as f:
-        f.write(html_output)
-    print(f"Generated index.html with {len(all_matches)} matches.")
-
+    cfg = load_filters()
+    now_ms = int(time.time() * 1000)
+    max_ms = now_ms + int(cfg.get("rule_1_upcoming_days", 7)) * 86400000
+    matches, seen = [], set()
+    src = cfg.get("rule_2_sources", {})
+    if src.get("espn_daily_scoreboard", True): fetch_espn(matches, seen, now_ms, max_ms, cfg)
+    urls = []
+    if src.get("cricbuzz_schedule_pages", True):
+        urls += ["https://www.cricbuzz.com/cricket-schedule/upcoming-series/" + x for x in ["all","international","domestic","league","women"]]
+    if src.get("cricbuzz_upcoming_list", True):
+        urls.append("https://www.cricbuzz.com/cricket-match/live-scores/upcoming-matches")
+    if urls: fetch_cb(urls, matches, seen, now_ms, max_ms, cfg)
+    if cfg.get("rule_5_sort_by_start_time", True):
+        matches.sort(key=lambda x: x.get("startTs") or float("inf"))
+    build_html(matches, cfg)
 
 if __name__ == "__main__":
     main()
