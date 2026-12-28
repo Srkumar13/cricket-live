@@ -3,203 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cricket Live Schedule & Auto Slips</title>
+<title>Upcoming Cricket Matches</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: #f8fafc; color: #0f172a; padding: 12px; max-width: 600px; margin: 0 auto; }
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .header h1 { font-size: 16px; font-weight: 700; }
-  .header-right { display: flex; gap: 6px; align-items: center; font-size: 11px; }
-  .fav-btn { background: #fff; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-  .fav-btn.active { background: #fef08a; border-color: #eab308; }
-  .badge-time { background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 6px; font-weight: 600; }
-  .slip-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
-  .tabs { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-  .time-tabs { display: flex; gap: 6px; }
-  .tab-btn { background: #f1f5f9; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .tab-btn.active { background: #0f172a; color: #fff; }
-  .saved-btn { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .saved-btn.active { background: #0284c7; color: #fff; }
-  .swipe-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .swipe-container::-webkit-scrollbar { display: none; }
-  .fold-card { flex: 0 0 92%; scroll-snap-align: start; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; background: #fff; }
-  .fold-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; margin-bottom: 8px; }
-  .fold-title { font-size: 13px; font-weight: 700; }
-  .fold-count { background: #e0f2fe; color: #0369a1; font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
-  .pick-item { background: #f8fafc; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; }
-  .pick-match { font-size: 12px; font-weight: 700; }
-  .pick-sub { font-size: 10px; color: #64748b; margin-bottom: 4px; }
-  .pick-badge { display: inline-block; background: #0f172a; color: #fff; font-size: 10px; padding: 3px 6px; border-radius: 4px; font-weight: 600; }
-  .empty-msg { text-align: center; color: #64748b; font-size: 12px; padding: 16px 0; }
-  .match-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-  .m-top { display: flex; justify-content: space-between; font-size: 11px; color: #0284c7; font-weight: 600; margin-bottom: 4px; }
-  .star { cursor: pointer; font-size: 16px; color: #94a3b8; }
-  .star.fav { color: #eab308; }
-  .m-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-  .m-time { font-size: 12px; color: #d97706; font-weight: 600; margin-bottom: 8px; }
-  .m-actions { display: flex; justify-content: space-between; align-items: center; }
-  .m-link { font-size: 12px; color: #2563eb; text-decoration: none; font-weight: 600; }
-  .opt-toggle { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
-  .markets-panel { display: none; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 8px; }
-  .team-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
-  .t-tab { flex: 1; padding: 5px; font-size: 11px; font-weight: 700; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; cursor: pointer; }
-  .t-tab.active { background: #0f172a; color: #fff; }
+  body { background: #ffffff; color: #111827; padding: 14px; max-width: 760px; margin: 0 auto; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+  .title { font-size: 18px; font-weight: 700; }
+  .badges { display: flex; align-items: center; gap: 6px; }
+  .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid #e5e7eb; background: #f9fafb; cursor: pointer; }
+  .badge.active { background: #111827; color: #fff; border-color: #111827; }
+  .badge.time { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; cursor: default; }
+  .m2-box { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-bottom: 16px; background: #f8fafc; }
+  .m2-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .time-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .t-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .t-btn.active { background: #111827; color: #fff; border-color: #111827; }
+  .saved-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid #bae6fd; background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .swipe-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+  .swipe-track::-webkit-scrollbar { height: 5px; }
+  .swipe-track::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  .slip-card { flex: 0 0 88%; scroll-snap-align: start; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; }
+  .slip-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+  .slip-tag { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+  .slip-item { padding: 6px 0; border-bottom: 1px dashed #f1f5f9; }
+  .slip-item:last-child { border-bottom: none; }
+  .slip-match { font-size: 13px; font-weight: 600; }
+  .slip-sub { font-size: 11px; color: #64748b; margin: 2px 0 4px; }
+  .slip-pick { display: inline-block; background: #111827; color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 5px; }
+  .empty-msg { text-align: center; font-size: 13px; color: #64748b; padding: 16px 8px; }
+  .match-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
+  .mc-top { display: flex; justify-content: space-between; font-size: 12px; color: #6b7280; margin-bottom: 4px; }
+  .star-btn { background: none; border: none; font-size: 18px; cursor: pointer; color: #9ca3af; line-height: 1; }
+  .star-btn.fav { color: #f59e0b; }
+  .mc-teams { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .mc-time { font-size: 12px; color: #d97706; font-weight: 600; margin-bottom: 8px; }
+  .mc-actions { display: flex; justify-content: space-between; align-items: center; }
+  .mc-link { font-size: 12px; color: #2563eb; text-decoration: none; font-weight: 600; }
+  .opt-toggle { font-size: 12px; padding: 5px 10px; border-radius: 6px; border: 1px solid #d1d5db; background: #f9fafb; cursor: pointer; font-weight: 600; }
+  .markets-panel { display: none; margin-top: 10px; border-top: 1px solid #f3f4f6; padding-top: 10px; }
+  .markets-panel.open { display: block; }
+  .team-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .team-tab { flex: 1; padding: 6px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .team-tab.active { background: #111827; color: #fff; border-color: #111827; }
   .mkt-group { margin-bottom: 8px; }
-  .mkt-name { font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; }
-  .mkt-btns { display: flex; flex-wrap: wrap; gap: 4px; }
-  .mkt-btn { font-size: 10px; padding: 4px 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 4px; }
-  .batch-header { font-size: 11px; font-weight: 700; color: #0369a1; background: #f0f9ff; padding: 6px 8px; border-radius: 6px; margin: 8px 0; }
+  .mkt-title { font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 4px; }
+  .mkt-opts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mkt-btn { font-size: 11px; padding: 4px 10px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; }
+  .mkt-btn.sel { background: #111827; color: #fff; border-color: #111827; }
+  .saved-drawer { display: none; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+  .saved-drawer.open { display: block; }
+  .batch-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+  .batch-title { font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; display: flex; justify-content: space-between; }
 </style>
 </head>
 <body>
-<div class="header">
-  <h1>আগামী 7 দিনের ম্যাচ (<span id="mCount">0</span>)</h1>
-  <div class="header-right">
-    <button class="fav-btn" id="favFilterBtn" onclick="toggleFavFilter()">★ ফেভারিট</button>
-    <span class="badge-time">● 28 Dec, 09:02 AM BST</span>
-  </div>
-</div>
-
-<div class="slip-box">
-  <div class="tabs">
-    <div class="time-tabs">
-      <button class="tab-btn active" onclick="selectTab(4, this)">4 Hours</button>
-      <button class="tab-btn" onclick="selectTab(6, this)">6 Hours</button>
-      <button class="tab-btn" onclick="selectTab(12, this)">12 Hours</button>
-      <button class="tab-btn" onclick="selectTab(24, this)">24 Hours</button>
+  <div class="topbar">
+    <div class="title" id="matchCountTitle">আগামী 7 দিনের ম্যাচ (0)</div>
+    <div class="badges">
+      <button class="badge" id="favFilterBtn" onclick="toggleFavFilter()">★ ফেভারিট</button>
+      <span class="badge time">• 28 Dec, 11:10 PM BST</span>
     </div>
-    <button class="saved-btn" id="savedBtn" onclick="showSavedBatches()">সেভড ব্যাচ (<span id="savedCount">0</span>)</button>
   </div>
-  <div id="slipDisplay"></div>
-</div>
 
-<div id="matchList"></div>
+  <div class="m2-box">
+    <div class="m2-header">
+      <div class="time-tabs" id="timeTabs"></div>
+      <button class="saved-btn" id="savedBatchBtn" onclick="toggleSavedDrawer()">সেভড ব্যাচ (0)</button>
+    </div>
+    <div id="slipContainer"></div>
+    <div class="saved-drawer" id="savedDrawer"></div>
+  </div>
+
+  <div id="matchList"></div>
 
 <script>
-const MATCHES = [];
-const FILTERS = {"mission_1": {"upcoming_days": 7, "sources": ["ESPN daily scoreboard", "Cricbuzz schedule/upcoming"], "auto_remove_started": true, "remove_duplicates": true, "sort_by_start_time": true, "timezone_offset": 6, "timezone_label": "BST", "simplify_tournament_names": true, "enable_favorites": true, "markets": {"1X2": ["W1", "X", "W2"], "Team To Win The Toss": ["Yes", "No"], "Total": ["Over", "Under"], "Total Runs 1/2": ["Over", "Under"], "Team 1/2 Total Runs (3Way)": ["Over", "Exact", "Under"], "Both Teams Will Score N Runs Each": ["Or More Runs Each - Yes", "No"], "Total Runs": ["Over", "Under"], "1st Over Total Runs": ["Over", "Under"], "1st Over Total Runs (3Way)": ["Over", "Exact", "Under"], "Total Runs In Over": ["Over", "Under"], "Runs In Over (3Way)": ["Over", "Exact", "Under"], "Team 1/2 Total Runs In Over": ["Over", "Under"], "Team 1/2 Runs In Over (3Way)": ["Over", "Exact", "Under"], "Will A 4 Be Hit In Over": ["Yes", "No"], "Will A 6 Be Hit In Over": ["Yes", "No"], "Will A Wicket Fall In Over": ["Yes", "No"], "Will There Be A Boundary In Over": ["Yes", "No"], "Even/Odd Total Runs": ["Even", "Odd"], "Total Fours": ["Over", "Under"], "Total Sixes": ["Over", "Under"], "Player Total Runs": ["Over", "Under"], "1st Ball Of Match": ["Dot", "1 Run", "2 Runs", "3 Runs", "4 Runs", "6 Runs", "Wicket", "Extra"]}}, "mission_2": {"exact_trigger_hours": [4, 6, 12, 24], "trigger_window_minutes": 15, "min_matches": {"4": 3, "6": 5, "12": 5, "24": 5}, "fold_sequences": [[5, 4, 3, 2, 5, 4, 3], [5, 4, 3, 2, 5, 4], [5, 4, 3, 2, 5]], "no_duplicate_match_in_fold": true, "persistent_saved_batches": true, "auto_generate": true}};
-let activeHour = 4;
-let showingSaved = false;
-let favOnly = false;
+const RAW_MATCHES = [];
+const FILTERS = {"version": "2.0", "mission_1": {"days_ahead": 7, "timezone_offset_hours": 6, "timezone_label": "BST", "sources": ["ESPNcricinfo", "Cricbuzz"], "auto_remove_started": true, "deduplicate": true, "sort_by_time": true, "favorites_enabled": true, "tournament_aliases": {"Big Bash League": "BBL", "Indian Street Premier League": "ISPL", "Bangladesh Cricket Board": "BCB T20", "Super Smash": "Super Smash", "SA20": "SA20", "International League T20": "ILT20", "Vijay Hazare Trophy": "Vijay Hazare Trophy", "President's Cup Grade-I": "President's Cup", "Jay Trophy Men's Elite Cup": "Jay Trophy"}, "markets": [{"category": "1X2", "options": ["W1", "X", "W2"]}, {"category": "Team To Win The Toss", "options": ["Yes", "No"]}, {"category": "Total", "options": ["Over", "Under"]}, {"category": "Total Runs 1/2", "options": ["Over", "Under"]}, {"category": "Total Runs (3Way)", "options": ["Over", "Exact", "Under"]}, {"category": "First 2 Overs Over", "options": ["Over", "Under"]}, {"category": "First 6 Overs Over", "options": ["Over", "Under"]}, {"category": "First 10 Overs Range", "options": ["0-45", "46-60", "61+"]}, {"category": "First 15 Overs Over", "options": ["Over", "Under"]}, {"category": "First 20 Overs Over", "options": ["Over", "Under"]}, {"category": "Total Runs Even/Odd", "options": ["Even", "Odd"]}, {"category": "Will There Be A Boundary In Over: Over (1)", "options": ["Yes", "No"]}, {"category": "Will A 6 Be Hit In Over: Over (1)", "options": ["Yes", "No"]}, {"category": "Will A Wicket Fall In Over: Over (1)", "options": ["Yes", "No"]}, {"category": "Both Teams Will Score N Runs Each", "options": ["Or More Runs Each - Yes", "No"]}, {"category": "Totals in Overs, Comparison", "options": ["Higher", "Equal", "Lower"]}, {"category": "Highest Opening Partnership", "options": ["Team 1", "Tie", "Team 2"]}, {"category": "Most Fours", "options": ["Team 1", "Tie", "Team 2"]}, {"category": "Most Sixes", "options": ["Team 1", "Tie", "Team 2"]}, {"category": "Most Run Outs", "options": ["Team 1", "Tie", "Team 2"]}, {"category": "Player To Score Most Runs", "options": ["Top Batter 1", "Top Batter 2"]}, {"category": "Bowler To Take Most Wickets", "options": ["Top Bowler 1", "Top Bowler 2"]}]}, "mission_2": {"time_triggers": [{"id": "4h", "label": "4 Hours", "hours": 4, "min_matches": 3, "tolerance_minutes": 15}, {"id": "6h", "label": "6 Hours", "hours": 6, "min_matches": 5, "tolerance_minutes": 15}, {"id": "12h", "label": "12 Hours", "hours": 12, "min_matches": 5, "tolerance_minutes": 15}, {"id": "24h", "label": "24 Hours", "hours": 24, "min_matches": 5, "tolerance_minutes": 15}], "fold_sequence": [5, 4, 3, 2, 5, 4, 3], "min_cards": 5, "max_cards": 7, "no_duplicate_match_per_card": true, "persistent_batches": true, "auto_trigger": true}};
+const M1 = FILTERS.mission_1 || {};
+const M2 = FILTERS.mission_2 || {};
+
 let favs = JSON.parse(localStorage.getItem("cricket_favs") || "[]");
-let savedBatches = JSON.parse(localStorage.getItem("cricket_exact_batches") || "[]");
+let favOnly = false;
+let activeTriggerId = "4h";
+let savedBatches = JSON.parse(localStorage.getItem("cricket_saved_batches_v2") || "[]");
 
-function getFoldName(n) {
-  if (n === 5) return "5-fold accumulator";
-  if (n === 4) return "4-fold accumulator";
-  if (n === 3) return "Treble";
-  if (n === 2) return "Double";
-  return "Single";
+function formatBST(ts) {
+  const d = new Date(ts + 6 * 3600 * 1000);
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  const mon = months[d.getUTCMonth()];
+  let hr = d.getUTCHours();
+  const min = String(d.getUTCMinutes()).padStart(2, "0");
+  const ampm = hr >= 12 ? "PM" : "AM";
+  hr = hr % 12 || 12;
+  return `${day} ${mon}, ${String(hr).padStart(2,"0")}:${min} ${ampm} BST`;
 }
 
-function pickRandomMarket(match) {
-  const mkts = Object.entries(FILTERS.mission_1.markets);
-  const [mName, opts] = mkts[Math.floor(Math.random() * mkts.length)];
-  const opt = opts[Math.floor(Math.random() * opts.length)];
-  const team = Math.random() > 0.5 ? match.team1 : match.team2;
-  const label = mName.replace("Team 1/2", team).replace("1/2", team);
-  return `${team} • ${label}: ${opt}`;
+function formatCountdown(diffMs) {
+  if (diffMs <= 0) return "শুরু হয়েছে";
+  const mins = Math.floor(diffMs / 60000);
+  const days = Math.floor(mins / 1440);
+  const hrs = Math.floor((mins % 1440) / 60);
+  const remMins = mins % 60;
+  if (days > 0) return `${days} দিন ${hrs} ঘণ্টা`;
+  return `${hrs}ঘ ${remMins}মি`;
 }
 
-function checkExactTriggers() {
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function runAutoTriggers() {
   const now = Date.now();
-  const winMs = (FILTERS.mission_2.trigger_window_minutes || 15) * 60 * 1000;
+  const validMatches = RAW_MATCHES.filter(m => m.start_ts > now);
+  const triggers = M2.time_triggers || [];
+  const markets = M1.markets || [];
+  const foldSeq = M2.fold_sequence || [5, 4, 3, 2, 5, 4, 3];
   let updated = false;
 
-  FILTERS.mission_2.exact_trigger_hours.forEach(hr => {
-    const targetMs = hr * 3600 * 1000;
-    const exactMatches = MATCHES.filter(m => {
-      const diff = m.start_ts - now;
-      return diff > 0 && Math.abs(diff - targetMs) <= winMs;
-    });
+  triggers.forEach(tr => {
+    const targetMs = tr.hours * 3600 * 1000;
+    const tolMs = (tr.tolerance_minutes || 15) * 60 * 1000;
+    const eligible = validMatches.filter(m => Math.abs((m.start_ts - now) - targetMs) <= tolMs);
 
-    const minReq = FILTERS.mission_2.min_matches[String(hr)] || 5;
-    if (exactMatches.length >= minReq) {
-      const matchSig = exactMatches.map(m => m.id).sort().join("_");
-      const batchId = `${hr}h_${matchSig}`;
-      if (!savedBatches.some(b => b.id === batchId)) {
-        const seqs = FILTERS.mission_2.fold_sequences;
-        const chosenSeq = seqs[Math.floor(Math.random() * seqs.length)];
+    if (eligible.length >= tr.min_matches) {
+      const matchIdsKey = eligible.map(x => x.id).sort().join("|");
+      const batchKey = `${tr.id}_${matchIdsKey}`;
+      const exists = savedBatches.some(b => b.batchKey === batchKey);
+      if (!exists) {
+        const totalCards = Math.min(7, Math.max(5, [5, 6, 7][Math.floor(Math.random() * 3)]));
         const cards = [];
-        chosenSeq.forEach(foldSize => {
-          if (exactMatches.length >= foldSize) {
-            const shuffled = [...exactMatches].sort(() => Math.random() - 0.5).slice(0, foldSize);
-            cards.push({
-              foldName: getFoldName(foldSize),
-              picks: shuffled.map(m => ({
-                title: m.title,
-                sub: `${m.tournament} • ${m.start_str}`,
-                pick: pickRandomMarket(m)
-              }))
-            });
-          }
-        });
-        if (cards.length > 0) {
-          savedBatches.unshift({
-            id: batchId,
-            hour: hr,
-            createdAt: new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
-            cards: cards
+        for (let c = 0; c < totalCards; c++) {
+          const desiredFold = foldSeq[c % foldSeq.length];
+          const foldSize = Math.min(desiredFold, eligible.length);
+          const pickedMatches = shuffle(eligible).slice(0, foldSize);
+          const items = pickedMatches.map(pm => {
+            const teamChoice = Math.random() < 0.5 ? pm.team1 : pm.team2;
+            const mkt = markets[Math.floor(Math.random() * markets.length)] || {category: "1X2", options: ["W1"]};
+            const opt = mkt.options[Math.floor(Math.random() * mkt.options.length)];
+            return {
+              matchTitle: `${pm.team1} v ${pm.team2}`,
+              sub: `${pm.tournament} • ${formatBST(pm.start_ts)}`,
+              pick: `${teamChoice} • ${mkt.category}: ${opt}`
+            };
           });
-          updated = true;
+          const foldLabel = foldSize === 2 ? "Double" : foldSize === 3 ? "Treble" : `${foldSize}-fold accumulator`;
+          cards.push({ title: foldLabel, items });
         }
+        savedBatches.unshift({
+          batchKey,
+          triggerId: tr.id,
+          triggerLabel: tr.label,
+          createdAt: formatBST(now),
+          cards
+        });
+        updated = true;
       }
     }
   });
 
   if (updated) {
-    localStorage.setItem("cricket_exact_batches", JSON.stringify(savedBatches));
+    localStorage.setItem("cricket_saved_batches_v2", JSON.stringify(savedBatches));
   }
-  document.getElementById("savedCount").innerText = savedBatches.length;
 }
 
-function renderCardsHTML(cards) {
-  return `<div class="swipe-container">` + cards.map((c, idx) => `
-    <div class="fold-card">
-      <div class="fold-header">
-        <span class="fold-title">${c.foldName}</span>
-        <span class="fold-count">কার্ড ${idx + 1}/${cards.length}</span>
+function renderTimeTabs() {
+  const container = document.getElementById("timeTabs");
+  const triggers = M2.time_triggers || [];
+  container.innerHTML = triggers.map(tr => `
+    <button class="t-btn ${activeTriggerId === tr.id ? 'active' : ''}" onclick="selectTrigger('${tr.id}')">${tr.label}</button>
+  `).join("");
+  document.getElementById("savedBatchBtn").textContent = `সেভড ব্যাচ (${savedBatches.length})`;
+}
+
+function selectTrigger(id) {
+  activeTriggerId = id;
+  renderTimeTabs();
+  renderCurrentSlips();
+}
+
+function renderCurrentSlips() {
+  const container = document.getElementById("slipContainer");
+  const tr = (M2.time_triggers || []).find(x => x.id === activeTriggerId) || {hours: 4, min_matches: 3};
+  const batch = savedBatches.find(b => b.triggerId === activeTriggerId);
+  if (!batch) {
+    container.innerHTML = `<div class="empty-msg">ঠিক ${tr.hours} ঘণ্টা আগে ট্রিগার হওয়া (সর্বনিম্ন ${tr.min_matches}টি ম্যাচ) কোনো ব্যাচ এখনো তৈরি হয়নি।</div>`;
+    return;
+  }
+  container.innerHTML = `<div class="swipe-track">` + batch.cards.map((card, idx) => `
+    <div class="slip-card">
+      <div class="slip-head">
+        <span>${card.title}</span>
+        <span class="slip-tag">কার্ড ${idx + 1}/${batch.cards.length}</span>
       </div>
-      ${c.picks.map(p => `
-        <div class="pick-item">
-          <div class="pick-match">${p.title}</div>
-          <div class="pick-sub">${p.sub}</div>
-          <span class="pick-badge">${p.pick}</span>
+      ${card.items.map(it => `
+        <div class="slip-item">
+          <div class="slip-match">${it.matchTitle}</div>
+          <div class="slip-sub">${it.sub}</div>
+          <div class="slip-pick">${it.pick}</div>
         </div>
       `).join("")}
     </div>
   `).join("") + `</div>`;
 }
 
-function selectTab(hr, btn) {
-  activeHour = hr;
-  showingSaved = false;
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("savedBtn").classList.remove("active");
-  if (btn) btn.classList.add("active");
-
-  const hrBatches = savedBatches.filter(b => b.hour === hr);
-  const display = document.getElementById("slipDisplay");
-  if (hrBatches.length === 0) {
-    const minReq = FILTERS.mission_2.min_matches[String(hr)];
-    display.innerHTML = `<div class="empty-msg">ঠিক ${hr} ঘণ্টা আগে ট্রিগার হওয়া (সর্বনিম্ন ${minReq}টি ম্যাচ) কোনো ব্যাচ এখনো তৈরি হয়নি।</div>`;
-  } else {
-    display.innerHTML = renderCardsHTML(hrBatches[0].cards);
-  }
-}
-
-function showSavedBatches() {
-  showingSaved = true;
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("savedBtn").classList.add("active");
-  const display = document.getElementById("slipDisplay");
+function toggleSavedDrawer() {
+  const drawer = document.getElementById("savedDrawer");
+  drawer.classList.toggle("open");
+  if (!drawer.classList.contains("open")) return;
   if (savedBatches.length === 0) {
-    display.innerHTML = `<div class="empty-msg">এখনো কোনো সেভড ব্যাচ জমা হয়নি।</div>`;
+    drawer.innerHTML = `<div class="empty-msg">এখনো কোনো সেভড ব্যাচ জমা হয়নি।</div>`;
     return;
   }
-  display.innerHTML = savedBatches.map(b => `
-    <div class="batch-header">${b.hour} Hours ট্রিগার ব্যাচ • সেভ সময়: ${b.createdAt}</div>
-    ${renderCardsHTML(b.cards)}
+  drawer.innerHTML = savedBatches.map(b => `
+    <div class="batch-box">
+      <div class="batch-title">
+        <span>${b.triggerLabel} ব্যাচ (${b.cards.length}টি কার্ড)</span>
+        <span>${b.createdAt}</span>
+      </div>
+      <div class="swipe-track">
+        ${b.cards.map((card, idx) => `
+          <div class="slip-card">
+            <div class="slip-head">
+              <span>${card.title}</span>
+              <span class="slip-tag">কার্ড ${idx + 1}/${b.cards.length}</span>
+            </div>
+            ${card.items.map(it => `
+              <div class="slip-item">
+                <div class="slip-match">${it.matchTitle}</div>
+                <div class="slip-sub">${it.sub}</div>
+                <div class="slip-pick">${it.pick}</div>
+              </div>
+            `).join("")}
+          </div>
+        `).join("")}
+      </div>
+    </div>
   `).join("");
 }
 
@@ -217,69 +261,73 @@ function toggleFavFilter() {
 }
 
 function toggleMarkets(idx) {
-  const el = document.getElementById("mkt_" + idx);
-  el.style.display = el.style.display === "block" ? "none" : "block";
+  document.getElementById(`mkt_${idx}`).classList.toggle("open");
 }
 
-function switchTeam(idx, teamIdx, btn) {
-  const card = document.getElementById("mkt_" + idx);
-  card.querySelectorAll(".t-tab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  card.querySelector(".team-1-mkts").style.display = teamIdx === 1 ? "block" : "none";
-  card.querySelector(".team-2-mkts").style.display = teamIdx === 2 ? "block" : "none";
+function switchTeamTab(idx, teamNum) {
+  document.getElementById(`tt1_${idx}`).classList.toggle("active", teamNum === 1);
+  document.getElementById(`tt2_${idx}`).classList.toggle("active", teamNum === 2);
+  document.getElementById(`tp1_${idx}`).style.display = teamNum === 1 ? "block" : "none";
+  document.getElementById(`tp2_${idx}`).style.display = teamNum === 2 ? "block" : "none";
 }
 
-function renderMarketList(teamName) {
-  return Object.entries(FILTERS.mission_1.markets).map(([mName, opts]) => `
+function renderMarketsHTML(m, idx, teamNum) {
+  const markets = M1.markets || [];
+  return markets.map(mkt => `
     <div class="mkt-group">
-      <div class="mkt-name">${mName.replace("Team 1/2", teamName).replace("1/2", teamName)}</div>
-      <div class="mkt-btns">${opts.map(o => `<span class="mkt-btn">${o}</span>`).join("")}</div>
+      <div class="mkt-title">${mkt.category}</div>
+      <div class="mkt-opts">
+        ${mkt.options.map(opt => `<button class="mkt-btn" onclick="this.classList.toggle('sel')">${opt}</button>`).join("")}
+      </div>
     </div>
   `).join("");
-}
-
-function formatCountdown(ms) {
-  if (ms <= 0) return "শুরু হয়েছে";
-  const mins = Math.floor(ms / 60000);
-  const hrs = Math.floor(mins / 60);
-  const days = Math.floor(hrs / 24);
-  if (days > 0) return `${days} দিন ${hrs % 24} ঘণ্টা`;
-  return `${hrs}ঘ ${mins % 60}মি`;
 }
 
 function renderMatches() {
   const now = Date.now();
-  const list = MATCHES.filter(m => m.start_ts > now && (!favOnly || favs.includes(m.id)));
-  document.getElementById("mCount").innerText = list.length;
-  document.getElementById("matchList").innerHTML = list.map((m, idx) => `
-    <div class="match-card">
-      <div class="m-top">
-        <span>${m.tournament}</span>
-        <span>${m.source} <span class="star ${favs.includes(m.id) ? "fav" : ""}" onclick="toggleFav('${m.id}')">★</span></span>
-      </div>
-      <div class="m-title">${m.title}</div>
-      <div class="m-time">${m.start_str} • বাকি: ${formatCountdown(m.start_ts - now)}</div>
-      <div class="m-actions">
-        <a class="m-link" href="${m.link}" target="_blank">বিস্তারিত →</a>
-        <button class="opt-toggle" onclick="toggleMarkets(${idx})">ম্যাচ অপশন ▼</button>
-      </div>
-      <div class="markets-panel" id="mkt_${idx}">
-        <div class="team-tabs">
-          <button class="t-tab active" onclick="switchTeam(${idx}, 1, this)">${m.team1}</button>
-          <button class="t-tab" onclick="switchTeam(${idx}, 2, this)">${m.team2}</button>
+  let list = RAW_MATCHES.filter(m => m.start_ts > now);
+  document.getElementById("matchCountTitle").textContent = `আগামী 7 দিনের ম্যাচ (${list.length})`;
+  if (favOnly) list = list.filter(m => favs.includes(m.id));
+  const container = document.getElementById("matchList");
+  if (list.length === 0) {
+    container.innerHTML = `<div class="empty-msg">কোনো আসন্ন ম্যাচ পাওয়া যায়নি।</div>`;
+    return;
+  }
+  container.innerHTML = list.map((m, idx) => {
+    const isFav = favs.includes(m.id);
+    return `
+      <div class="match-card">
+        <div class="mc-top">
+          <span>${m.tournament}</span>
+          <span>${m.source} <button class="star-btn ${isFav ? 'fav' : ''}" onclick="toggleFav('${m.id}')">${isFav ? '★' : '☆'}</button></span>
         </div>
-        <div class="team-1-mkts">${renderMarketList(m.team1)}</div>
-        <div class="team-2-mkts" style="display:none;">${renderMarketList(m.team2)}</div>
+        <div class="mc-teams">${m.team1} v ${m.team2}</div>
+        <div class="mc-time">${formatBST(m.start_ts)} • বাকি: ${formatCountdown(m.start_ts - now)}</div>
+        <div class="mc-actions">
+          <a class="mc-link" href="${m.url}" target="_blank">বিস্তারিত দেখুন →</a>
+          <button class="opt-toggle" onclick="toggleMarkets(${idx})">ম্যাচ অপশন ▼</button>
+        </div>
+        <div class="markets-panel" id="mkt_${idx}">
+          <div class="team-tabs">
+            <button class="team-tab active" id="tt1_${idx}" onclick="switchTeamTab(${idx}, 1)">${m.team1}</button>
+            <button class="team-tab" id="tt2_${idx}" onclick="switchTeamTab(${idx}, 2)">${m.team2}</button>
+          </div>
+          <div id="tp1_${idx}">${renderMarketsHTML(m, idx, 1)}</div>
+          <div id="tp2_${idx}" style="display:none;">${renderMarketsHTML(m, idx, 2)}</div>
+        </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
-checkExactTriggers();
-selectTab(4, document.querySelector(".tab-btn"));
+runAutoTriggers();
+renderTimeTabs();
+renderCurrentSlips();
 renderMatches();
 setInterval(() => {
-  checkExactTriggers();
+  runAutoTriggers();
+  renderTimeTabs();
+  renderCurrentSlips();
   renderMatches();
 }, 60000);
 </script>
