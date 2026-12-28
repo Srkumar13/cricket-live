@@ -212,20 +212,19 @@ const opt=sec.options[Math.floor(Math.random()*sec.options.length)];
 return `${{tName}} • ${{sec.name}}: ${{opt}}`;
 }}
 
-function getExactPool(bkt,now){{
-const winMs=(M2.trigger_window_minutes||15)*60000;
-const targetMs=bkt.trigger_hours*3600000;
-return MATCHES.filter(m=>{{
-const diff=m.startTs-now;
-return diff>0 && Math.abs(diff-targetMs)<=winMs;
-}});
-}}
-
-function ensureBatch(bkt,pool){{
-const mIds=pool.map(x=>x.id).sort().join(",");
-const sig=`${{bkt.id}}|${{mIds}}`;
-let found=savedBatches.find(x=>x.sig===sig);
-if(found)return found;
+function checkAndCreateTriggers(now){{
+const bkts=M2.time_buckets||[];
+const winMs=(M2.trigger_window_minutes||10)*60000;
+let changed=false;
+bkts.forEach(b=>{{
+const targetMs=b.hours*3600000;
+const triggered=MATCHES.filter(m=>m.startTs>now && Math.abs((m.startTs-now)-targetMs)<=winMs);
+if(!triggered.length)return;
+const trigSlot=Math.round(triggered[0].startTs/60000);
+const sig=`${{b.id}}|${{trigSlot}}`;
+if(savedBatches.some(x=>x.sig===sig))return;
+const pool=MATCHES.filter(m=>m.startTs>now && (m.startTs-now)<=(targetMs+winMs));
+if(pool.length<b.min_matches)return;
 const counts=M2.card_counts||[5,6,7];
 const totalCards=counts[Math.floor(Math.random()*counts.length)];
 const seq=(M2.fold_sequence_desc||[5,4,3,2,5,4,3]).slice(0,totalCards);
@@ -234,21 +233,13 @@ const sz=Math.min(fSize,pool.length);
 const chosen=shuf(pool).slice(0,sz);
 return {{type:foldName(sz),legs:chosen.map(m=>({{id:m.id,title:m.title,series:m.series,startTs:m.startTs,pick:getRandPick(m)}}))}};
 }});
-const batch={{sig:sig,bktId:bkt.id,bktLabel:bkt.label,createdAt:fmtT(Date.now()),cards:cards}};
-savedBatches.unshift(batch);
-if(savedBatches.length>40)savedBatches=savedBatches.slice(0,40);
-localStorage.setItem("c_m2_batches",JSON.stringify(savedBatches));
-return batch;
-}}
-
-function autoCheckAllTriggers(now){{
-const bkts=M2.time_buckets||[];
-bkts.forEach(bkt=>{{
-const pool=getExactPool(bkt,now);
-if(pool.length>=bkt.min_matches){{
-ensureBatch(bkt,pool);
-}}
+savedBatches.unshift({{sig:sig,bktId:b.id,bktLabel:b.label,createdAt:fmtT(now),cards:cards}});
+changed=true;
 }});
+if(changed){{
+if(savedBatches.length>50)savedBatches=savedBatches.slice(0,50);
+localStorage.setItem("c_m2_batches",JSON.stringify(savedBatches));
+}}
 }}
 
 function renderCardsHtml(cards){{
@@ -262,7 +253,7 @@ ${{c.legs.map(l=>`<div class="s-leg"><div class="s-mt">${{l.title}}</div><div cl
 function renderM2(now){{
 const box=document.getElementById("m2Area");
 if(!M2.enabled){{box.style.display="none";return;}}
-autoCheckAllTriggers(now);
+checkAndCreateTriggers(now);
 const bkts=M2.time_buckets||[];
 const tabsHtml=bkts.map(b=>`<button class="t-btn ${{(!showHist&&curBkt===b.id)?"act":""}}" onclick="selBkt('${{b.id}}')">${{b.label}}</button>`).join("");
 const histBtnHtml=`<button class="hist-btn ${{showHist?"act":""}}" onclick="togHist()">সেভড ব্যাচ (${{savedBatches.length}})</button>`;
@@ -272,17 +263,11 @@ if(!savedBatches.length)bodyHtml=`<div class="empty">এখনো কোনো �
 else bodyHtml=savedBatches.map((bt,idx)=>`<div class="batch-blk"><div class="batch-hdr"><span>${{bt.bktLabel}} • ${{bt.createdAt}}</span><button class="del-btn" onclick="delBatch(${{idx}})">মুছুন</button></div>${{renderCardsHtml(bt.cards)}}</div>`).join("");
 }}else{{
 const bkt=bkts.find(x=>x.id===curBkt)||bkts[0];
-const pool=getExactPool(bkt,now);
-if(pool.length>=bkt.min_matches){{
-const batch=ensureBatch(bkt,pool);
-bodyHtml=renderCardsHtml(batch.cards);
+const latest=savedBatches.find(x=>x.bktId===bkt.id);
+if(!latest){{
+bodyHtml=`<div class="empty">ঠিক ${{bkt.hours}} ঘণ্টা আগে ট্রিগার হওয়া (সর্বনিম্ন ${{bkt.min_matches}}টি ম্যাচ) কোনো ব্যাচ এখনো তৈরি হয়নি।</div>`;
 }}else{{
-const latestForBkt=savedBatches.find(x=>x.bktId===bkt.id);
-if(latestForBkt){{
-bodyHtml=`<div style="font-size:11px;color:#0369a1;font-weight:700;margin-bottom:6px">সর্বশেষ ট্রিগার হওয়া ব্যাচ (${{latestForBkt.createdAt}}):</div>`+renderCardsHtml(latestForBkt.cards);
-}}else{{
-bodyHtml=`<div class="empty">ঠিক ${{bkt.trigger_hours}} ঘণ্টা আগে ট্রিগার হওয়া (সর্বনিম্ন ${{bkt.min_matches}}টি ম্যাচ) কোনো ব্যাচ এখনো তৈরি হয়নি।</div>`;
-}}
+bodyHtml=`<div style="font-size:10px;color:#0369a1;font-weight:700;margin-bottom:6px">সর্বশেষ ট্রিগার: ${{latest.createdAt}}</div>`+renderCardsHtml(latest.cards);
 }}
 }}
 box.innerHTML=`<div class="m2-top"><div class="t-tabs">${{tabsHtml}}</div>${{histBtnHtml}}</div>${{bodyHtml}}`;
@@ -300,7 +285,7 @@ function togPill(k){{picks[k]?delete picks[k]:picks[k]=true;localStorage.setItem
 function renderSecs(mid,tk,secs){{
 return secs.map(s=>{{
 const gc=s.cols===3?"g3":"g2";
-const ps=s.options.map(o=>{{const k=`${{mid}}|${{tk}}|${{s.name}}|${{o}}`;return `<div class="pill ${{picks[k]?"sel":""}}" onclick="togPill('${{k.replace(/'/g,"\'")}}')">${{o}}</div>`}}).join("");
+const ps=s.options.map(o=>{{const k=`${{mid}}|${{tk}}|${{s.name}}|${{o}}`;return `<div class="pill ${{picks[k]?"sel":""}}" onclick="togPill('${{k.replace(/'/g,"\\'")}}')">${{o}}</div>`}}).join("");
 return `<div class="msec"><div class="mttl">${{s.name}}</div><div class="${{gc}}">${{ps}}</div></div>`;
 }}).join("");
 }}
@@ -319,7 +304,13 @@ return `<div class="card"><div class="top-r"><span class="ser">${{m.series}}</sp
 }}).join("");
 }}
 render();
-setInterval(()=>{{if(!openP.size){{const now=Date.now();document.querySelectorAll(".tm").forEach((el,i)=>{{const act=MATCHES.filter(m=>m.startTs>now && (!onlyFav||favs.has(m.id)));if(act[i])el.innerText=`${{fmtT(act[i].startTs)}} • ${{fmtC(act[i].startTs-now)}}`;}});}}}},1000);
+setInterval(()=>{{
+const now=Date.now();
+const prevLen=savedBatches.length;
+checkAndCreateTriggers(now);
+if(savedBatches.length!==prevLen){{render();return;}}
+if(!openP.size){{document.querySelectorAll(".tm").forEach((el,i)=>{{const act=MATCHES.filter(m=>m.startTs>now && (!onlyFav||favs.has(m.id)));if(act[i])el.innerText=`${{fmtT(act[i].startTs)}} • ${{fmtC(act[i].startTs-now)}}`;}});}}
+}},1000);
 </script>
 </body>
 </html>"""
