@@ -153,11 +153,11 @@ def get_rand_pick_py(mkt):
 def write_batches_md(batches, tz_h, tz_l):
     lines = [f"# Saved Auto Batches ({len(batches)})", ""]
     if not batches:
-        lines.append("_No saved batches yet._")
+        lines.append("No saved batches yet.")
     else:
-        for b_idx, bt in enumerate(batches, 1):
-            cards = bt.get("cards") or []
-            lines.append(f"## {b_idx}. {bt.get('bktLabel', '')} • Triggered: {bt.get('createdAt', '')} ({len(cards)} Cards)")
+        for idx, b in enumerate(batches, 1):
+            cards = b.get("cards") or []
+            lines.append(f"## {idx}. {b.get('bktLabel', '')} • Triggered: {b.get('createdAt', '')} ({len(cards)} Cards)")
             lines.append("")
             for c_idx, c in enumerate(cards, 1):
                 lines.append(f"### Card {c_idx}/{len(cards)} — {c.get('type', '')}")
@@ -165,7 +165,7 @@ def write_batches_md(batches, tz_h, tz_l):
                 lines.append("| :--- | :--- | :--- | :--- |")
                 for l in c.get("legs") or []:
                     st_str = fmt_t_py(l["startTs"], tz_h, tz_l) if l.get("startTs") else ""
-                    lines.append(f"| **{l.get('title', '')}** | {l.get('series', '')} `[{l.get('format', 'Cricket')}]` | {st_str} | `{l.get('pick', '')}` |")
+                    lines.append(f"| **{l.get('title', '')}** | {l.get('series', '')} [{l.get('format', 'Cricket')}] | {st_str} | `{l.get('pick', '')}` |")
                 lines.append("")
             lines.append("---")
             lines.append("")
@@ -177,8 +177,8 @@ def write_batches_md(batches, tz_h, tz_l):
 
 def process_auto_slips_py(matches, cfg, now_ms):
     m2 = cfg.get("mission_2_auto_slips") or {}
-    if not m2.get("enabled"):
-        return []
+    tz_h = cfg.get("rule_6_timezone_offset_hours", 6)
+    tz_l = cfg.get("rule_6_timezone_label", "BST")
     try:
         with open("saved_batches.json", "r", encoding="utf-8") as f:
             batches = json.load(f)
@@ -186,29 +186,29 @@ def process_auto_slips_py(matches, cfg, now_ms):
     except Exception:
         batches = []
 
-    tz_h = cfg.get("rule_6_timezone_offset_hours", 6)
-    tz_l = cfg.get("rule_6_timezone_label", "BST")
+    if not m2.get("enabled"):
+        write_batches_md(batches, tz_h, tz_l)
+        return batches
+
     mkt = cfg.get("rule_10_match_markets") or {}
     bkts = m2.get("time_buckets") or []
     counts = m2.get("card_counts") or [5, 6, 7]
     seq_base = m2.get("fold_sequence_desc") or [5, 4, 3, 2, 5, 4, 3]
     existing_sigs = {b.get("sig") for b in batches if b.get("sig")}
-    win_ms = 6 * 60 * 1000
+    win_ms = 30 * 60 * 1000
 
     for bkt in bkts:
         target_ms = bkt["max_hours"] * 3600000
         trig_matches = [
             m for m in matches
-            if m.get("startTs") and m["startTs"] > now_ms and -win_ms <= ((m["startTs"] - now_ms) - target_ms) <= win_ms
+            if m.get("startTs") and abs((m["startTs"] - now_ms) - target_ms) <= win_ms
         ]
         if not trig_matches:
             continue
 
+        trig_matches.sort(key=lambda x: abs((x["startTs"] - now_ms) - target_ms))
         exact_trig_ts = trig_matches[0]["startTs"] - target_ms
-        pool = [
-            m for m in matches
-            if m.get("startTs") and m["startTs"] > exact_trig_ts and (m["startTs"] - exact_trig_ts) <= target_ms
-        ]
+        pool = [m for m in matches if m.get("startTs") and 0 < (m["startTs"] - exact_trig_ts) <= target_ms]
         if len(pool) < bkt.get("min_matches", 3):
             continue
 
@@ -417,7 +417,7 @@ const box=document.getElementById("m2Area");
 if(!M2.enabled){{box.style.display="none";return;}}
 checkExactTriggers(now);
 const bkts=M2.time_buckets||[];
-const tabsHtml=bkts.map(b=>`<button class="t-btn ${{(!showHist&&curBkt===b.id)?"act":""}}" onclick="selBkt(\'${{b.id}}\')">${{b.label}}</button>`).join("");
+const tabsHtml=bkts.map(b=>`<button class="t-btn ${{(!showHist&&curBkt===b.id)?"act":""}}" onclick="selBkt('${{b.id}}')">${{b.label}}</button>`).join("");
 const histBtnHtml=`<button class="hist-btn ${{showHist?"act":""}}" onclick="togHist()">Saved Batches (${{savedBatches.length}})</button>`;
 let bodyHtml="";
 if(showHist){{
@@ -448,8 +448,8 @@ function togPill(k){{picks[k]?delete picks[k]:picks[k]=true;localStorage.setItem
 function renderSecs(mid,secs){{
 return secs.map(s=>{{
 const gc=s.cols===3?"g3":"g2",sk=`${{mid}}|${{s.name}}`,isC=colS.has(sk);
-const ps=s.options.map(o=>{{const k=`${{mid}}|${{s.name}}|${{o}}`;return `<div class="pill ${{picks[k]?"sel":""}}" onclick="togPill(\'${{k.replace(/\'/g,"\\\'")}}\')">${{o}}</div>`}}).join("");
-return `<div class="msec ${{isC?"collapsed":""}}"><div class="mhdr" onclick="togSec(\'${{sk.replace(/\'/g,"\\\'")}}\')"><span class="mttl">${{s.name}}</span><span class="marr">▲</span></div><div class="mbody"><div class="${{gc}}">${{ps}}</div></div></div>`;
+const ps=s.options.map(o=>{{const k=`${{mid}}|${{s.name}}|${{o}}`;return `<div class="pill ${{picks[k]?"sel":""}}" onclick="togPill('${{k.replace(/'/g,"\'")}}')">${{o}}</div>`}}).join("");
+return `<div class="msec ${{isC?"collapsed":""}}"><div class="mhdr" onclick="togSec('${{sk.replace(/'/g,"\'")}}')"><span class="mttl">${{s.name}}</span><span class="marr">▲</span></div><div class="mbody"><div class="${{gc}}">${{ps}}</div></div></div>`;
 }}).join("");
 }}
 
@@ -466,9 +466,9 @@ const showMkt=MKT.show_match_options_button!==false;
 el.innerHTML=act.map(m=>{{
 const isS=favs.has(m.id),isO=openP.has(m.id);
 const allSecs=[...(MKT.shared_sections||[]),...((MKT.team_specific_sections&&MKT.team_specific_sections.team_1)||[]),...((MKT.team_specific_sections&&MKT.team_specific_sections.team_2)||[])];
-const mBtnHtml=showMkt?`<button class="mbtn" onclick="togPnl(\'${{m.id}}\')">${{isO?"Close ▲":"Match Options ▼"}}</button>`:"";
+const mBtnHtml=showMkt?`<button class="mbtn" onclick="togPnl('${{m.id}}')">${{isO?"Close ▲":"Match Options ▼"}}</button>`:"";
 const pnl=(showMkt&&isO)?`<div class="mpnl open">${{renderSecs(m.id,allSecs)}}</div>`:"";
-return `<div class="card"><div class="top-r"><span class="ser">${{m.series}}</span><div><span class="fmt ${{m.format}}">${{m.format}}</span><button class="star ${{isS?"on":""}}" onclick="togFav(\'${{m.id}}\')">${{isS?"★":"☆"}}</button></div></div><div class="ttl">${{m.title}}</div><div class="tm">${{fmtT(m.startTs)}} • ${{fmtC(m.startTs-now)}}</div><div class="ftr"><a class="lnk" href="${{m.link}}" target="_blank">Details →</a>${{mBtnHtml}}</div>${{pnl}}</div>`;
+return `<div class="card"><div class="top-r"><span class="ser">${{m.series}}</span><div><span class="fmt ${{m.format}}">${{m.format}}</span><button class="star ${{isS?"on":""}}" onclick="togFav('${{m.id}}')">${{isS?"★":"☆"}}</button></div></div><div class="ttl">${{m.title}}</div><div class="tm">${{fmtT(m.startTs)}} • ${{fmtC(m.startTs-now)}}</div><div class="ftr"><a class="lnk" href="${{m.link}}" target="_blank">Details →</a>${{mBtnHtml}}</div>${{pnl}}</div>`;
 }}).join("");
 }}
 render();
