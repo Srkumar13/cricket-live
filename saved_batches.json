@@ -1,5 +1,256 @@
 [
   {
+    "sig": "12h|29976765|29976780|29976840|29976975|29977200|29977290|29977440",
+    "bktId": "12h",
+    "bktLabel": "12 Hours",
+    "createdAt": "30 Dec, 10:00 AM BST",
+    "cards": [
+      {
+        "type": "5-fold accumulator",
+        "legs": [
+          {
+            "id": "africa_india_south_83270",
+            "title": "South Africa Women v India Women",
+            "series": "India Women tour of South Africa 2026/27",
+            "format": "T20",
+            "startTs": 1798646400000,
+            "pick": "Team To Win The Toss: Team 1"
+          },
+          {
+            "id": "central_districts_northern_83268",
+            "title": "Northern Districts v Central Districts",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798605900000,
+            "pick": "Team 2, Will A Wicket Fall In Over: Over (6). A Wicket Be Taken - No"
+          },
+          {
+            "id": "khan_laboratories_pakistan_research_television_83268",
+            "title": "Khan Research Laboratories v Pakistan Television",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798606800000,
+            "pick": "Total: Over"
+          },
+          {
+            "id": "indonesia_philippines_83269",
+            "title": "Indonesia Women v Philippines Women",
+            "series": "Philippines Women tour of Indonesia 2026/27",
+            "format": "T20",
+            "startTs": 1798610400000,
+            "pick": "Team 1 Total Runs (3Way): First 15 Overs Or Fewer"
+          },
+          {
+            "id": "ghani_it_markhor_solutions_83268",
+            "title": "Ghani v Markhor IT Solutions",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798606800000,
+            "pick": "Team 2 To Have A Boundary In Over: Over (1) - No"
+          }
+        ]
+      },
+      {
+        "type": "4-fold accumulator",
+        "legs": [
+          {
+            "id": "khan_laboratories_pakistan_research_television_83268",
+            "title": "Khan Research Laboratories v Pakistan Television",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798606800000,
+            "pick": "Total: Under"
+          },
+          {
+            "id": "falcon_hyderabad_kolkata_of_risers_tiigers_83270",
+            "title": "Falcon Risers Hyderabad v Tiigers Of Kolkata",
+            "series": "ISPL",
+            "format": "T10",
+            "startTs": 1798637400000,
+            "pick": "Total 2: Under"
+          },
+          {
+            "id": "africa_india_south_83270",
+            "title": "South Africa Women v India Women",
+            "series": "India Women tour of South Africa 2026/27",
+            "format": "T20",
+            "startTs": 1798646400000,
+            "pick": "Over, Total Runs Team 2: 5 - Over. Under"
+          },
+          {
+            "id": "rings_seven_walton_83270",
+            "title": "Seven Rings v Walton",
+            "series": "BCB D3 Trophy",
+            "format": "T20",
+            "startTs": 1798632000000,
+            "pick": "Will There Be A Boundary In Over: Over (1) - No"
+          }
+        ]
+      },
+      {
+        "type": "Treble",
+        "legs": [
+          {
+            "id": "khan_laboratories_pakistan_research_television_83268",
+            "title": "Khan Research Laboratories v Pakistan Television",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798606800000,
+            "pick": "Team 2 Total Runs (3Way): First 10 Overs -"
+          },
+          {
+            "id": "falcon_hyderabad_kolkata_of_risers_tiigers_83270",
+            "title": "Falcon Risers Hyderabad v Tiigers Of Kolkata",
+            "series": "ISPL",
+            "format": "T10",
+            "startTs": 1798637400000,
+            "pick": "The Toss/ The Match: Team 2/Team 1"
+          },
+          {
+            "id": "perth_scorchers_sydney_thunder_83269",
+            "title": "Perth Scorchers v Sydney Thunder",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798618500000,
+            "pick": "Total Runs 2: First 8 Overs Over"
+          }
+        ]
+      },
+      {
+        "type": "Double",
+        "legs": [
+          {
+            "id": "indonesia_philippines_83269",
+            "title": "Indonesia Women v Philippines Women",
+            "series": "Philippines Women tour of Indonesia 2026/27",
+            "format": "T20",
+            "startTs": 1798610400000,
+            "pick": "Team 1 Total Runs (3Way): First 15 Overs -"
+          },
+          {
+            "id": "rings_seven_walton_83270",
+            "title": "Seven Rings v Walton",
+            "series": "BCB D3 Trophy",
+            "format": "T20",
+            "startTs": 1798632000000,
+            "pick": "Team 2, Will A Wicket Fall In Over: Over (4). A Wicket Be Taken - Yes"
+          }
+        ]
+      },
+      {
+        "type": "5-fold accumulator",
+        "legs": [
+          {
+            "id": "academy_bank_hyderabad_kingsmen_of_pakistan_state_83268",
+            "title": "Hyderabad Kingsmen Academy v State Bank of Pakistan",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798606800000,
+            "pick": "Total Runs 1: First 2 Overs Under"
+          },
+          {
+            "id": "africa_india_south_83270",
+            "title": "South Africa Women v India Women",
+            "series": "India Women tour of South Africa 2026/27",
+            "format": "T20",
+            "startTs": 1798646400000,
+            "pick": "Will A 6 Be Hit In Over: In Over (1) - No"
+          },
+          {
+            "id": "company_development_gas_limited_northern_oil_pipelines_sui_83268",
+            "title": "Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798606800000,
+            "pick": "Total Runs 2: First 6 Overs Over"
+          },
+          {
+            "id": "khan_laboratories_pakistan_research_television_83268",
+            "title": "Khan Research Laboratories v Pakistan Television",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798606800000,
+            "pick": "Team 2 To Have A Boundary In Over: Over (1) - No"
+          },
+          {
+            "id": "perth_scorchers_sydney_thunder_83269",
+            "title": "Perth Scorchers v Sydney Thunder",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798618500000,
+            "pick": "Both Teams Will Score N Runs Each: Or More Runs Each - Yes"
+          }
+        ]
+      },
+      {
+        "type": "4-fold accumulator",
+        "legs": [
+          {
+            "id": "company_development_gas_limited_northern_oil_pipelines_sui_83268",
+            "title": "Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798606800000,
+            "pick": "The Toss/ The Match: Team 1/Team 1"
+          },
+          {
+            "id": "ghani_it_markhor_solutions_83268",
+            "title": "Ghani v Markhor IT Solutions",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798606800000,
+            "pick": "Total Runs 1: First 10 Overs Under"
+          },
+          {
+            "id": "perth_scorchers_sydney_thunder_83269",
+            "title": "Perth Scorchers v Sydney Thunder",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798618500000,
+            "pick": "Team 1, Will A Wicket Fall In Over: Over (6). A Wicket Be Taken - Yes"
+          },
+          {
+            "id": "falcon_hyderabad_kolkata_of_risers_tiigers_83270",
+            "title": "Falcon Risers Hyderabad v Tiigers Of Kolkata",
+            "series": "ISPL",
+            "format": "T10",
+            "startTs": 1798637400000,
+            "pick": "Total 1: Under"
+          }
+        ]
+      },
+      {
+        "type": "Treble",
+        "legs": [
+          {
+            "id": "falcon_hyderabad_kolkata_of_risers_tiigers_83270",
+            "title": "Falcon Risers Hyderabad v Tiigers Of Kolkata",
+            "series": "ISPL",
+            "format": "T10",
+            "startTs": 1798637400000,
+            "pick": "Team 2 To Have A Boundary In Over: Over (1) - No"
+          },
+          {
+            "id": "khan_laboratories_pakistan_research_television_83268",
+            "title": "Khan Research Laboratories v Pakistan Television",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798606800000,
+            "pick": "Total Runs 2: First 4 Overs Under"
+          },
+          {
+            "id": "central_districts_northern_83268",
+            "title": "Northern Districts v Central Districts",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798605900000,
+            "pick": "Total Runs 2: First 4 Overs Under"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "sig": "6h|29976645|29976680|29976765|29976780|29976840|29976975",
     "bktId": "6h",
     "bktLabel": "6 Hours",

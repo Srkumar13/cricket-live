@@ -1,6 +1,64 @@
-# Saved Auto Batches (6)
+# Saved Auto Batches (7)
 
-## 1. 6 Hours • Triggered: 30 Dec, 08:15 AM BST (7 Cards)
+## 1. 12 Hours • Triggered: 30 Dec, 10:00 AM BST (7 Cards)
+
+### Card 1/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **South Africa Women v India Women** | India Women tour of South Africa 2026/27 [T20] | 30 Dec, 10:00 PM BST | `Team To Win The Toss: Team 1` |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 [T20] | 30 Dec, 10:45 AM BST | `Team 2, Will A Wicket Fall In Over: Over (6). A Wicket Be Taken - No` |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup [ODI] | 30 Dec, 11:00 AM BST | `Total: Over` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 [T20] | 30 Dec, 12:00 PM BST | `Team 1 Total Runs (3Way): First 15 Overs Or Fewer` |
+| **Ghani v Markhor IT Solutions** | President's Cup [ODI] | 30 Dec, 11:00 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+
+### Card 2/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup [ODI] | 30 Dec, 11:00 AM BST | `Total: Under` |
+| **Falcon Risers Hyderabad v Tiigers Of Kolkata** | ISPL [T10] | 30 Dec, 07:30 PM BST | `Total 2: Under` |
+| **South Africa Women v India Women** | India Women tour of South Africa 2026/27 [T20] | 30 Dec, 10:00 PM BST | `Over, Total Runs Team 2: 5 - Over. Under` |
+| **Seven Rings v Walton** | BCB D3 Trophy [T20] | 30 Dec, 06:00 PM BST | `Will There Be A Boundary In Over: Over (1) - No` |
+
+### Card 3/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup [ODI] | 30 Dec, 11:00 AM BST | `Team 2 Total Runs (3Way): First 10 Overs -` |
+| **Falcon Risers Hyderabad v Tiigers Of Kolkata** | ISPL [T10] | 30 Dec, 07:30 PM BST | `The Toss/ The Match: Team 2/Team 1` |
+| **Perth Scorchers v Sydney Thunder** | Big Bash League [T20] | 30 Dec, 02:15 PM BST | `Total Runs 2: First 8 Overs Over` |
+
+### Card 4/7 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 [T20] | 30 Dec, 12:00 PM BST | `Team 1 Total Runs (3Way): First 15 Overs -` |
+| **Seven Rings v Walton** | BCB D3 Trophy [T20] | 30 Dec, 06:00 PM BST | `Team 2, Will A Wicket Fall In Over: Over (4). A Wicket Be Taken - Yes` |
+
+### Card 5/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Hyderabad Kingsmen Academy v State Bank of Pakistan** | President's Cup [ODI] | 30 Dec, 11:00 AM BST | `Total Runs 1: First 2 Overs Under` |
+| **South Africa Women v India Women** | India Women tour of South Africa 2026/27 [T20] | 30 Dec, 10:00 PM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 30 Dec, 11:00 AM BST | `Total Runs 2: First 6 Overs Over` |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup [ODI] | 30 Dec, 11:00 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Perth Scorchers v Sydney Thunder** | Big Bash League [T20] | 30 Dec, 02:15 PM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - Yes` |
+
+### Card 6/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 30 Dec, 11:00 AM BST | `The Toss/ The Match: Team 1/Team 1` |
+| **Ghani v Markhor IT Solutions** | President's Cup [ODI] | 30 Dec, 11:00 AM BST | `Total Runs 1: First 10 Overs Under` |
+| **Perth Scorchers v Sydney Thunder** | Big Bash League [T20] | 30 Dec, 02:15 PM BST | `Team 1, Will A Wicket Fall In Over: Over (6). A Wicket Be Taken - Yes` |
+| **Falcon Risers Hyderabad v Tiigers Of Kolkata** | ISPL [T10] | 30 Dec, 07:30 PM BST | `Total 1: Under` |
+
+### Card 7/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Falcon Risers Hyderabad v Tiigers Of Kolkata** | ISPL [T10] | 30 Dec, 07:30 PM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup [ODI] | 30 Dec, 11:00 AM BST | `Total Runs 2: First 4 Overs Under` |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 [T20] | 30 Dec, 10:45 AM BST | `Total Runs 2: First 4 Overs Under` |
+
+---
+
+## 2. 6 Hours • Triggered: 30 Dec, 08:15 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -58,7 +116,7 @@
 
 ---
 
-## 2. 4 Hours • Triggered: 30 Dec, 08:00 AM BST (7 Cards)
+## 3. 4 Hours • Triggered: 30 Dec, 08:00 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -116,7 +174,7 @@
 
 ---
 
-## 3. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+## 4. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -174,7 +232,7 @@
 
 ---
 
-## 4. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+## 5. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -225,7 +283,7 @@
 
 ---
 
-## 5. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+## 6. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -276,7 +334,7 @@
 
 ---
 
-## 6. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+## 7. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
