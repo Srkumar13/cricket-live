@@ -1,0 +1,219 @@
+# Saved Auto Batches (4)
+
+## 1. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+
+### Card 1/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Seven Rings v Walton** | BCB D3 Trophy `[T20]` | 30 Dec, 06:00 PM BST | `Will There Be A Boundary In Over: Over (1) - No` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 2, Will A Wicket Fall In Over: Over (2). A Wicket Be Taken - Yes` |
+| **South Africa Women v India Women** | India Women tour of South Africa 2026/27 `[Cricket]` | 30 Dec, 10:00 PM BST | `Total Runs 2: First 2 Overs Under` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 12:00 PM BST | `Team 1 Total Runs (3Way): First 6 Overs Or More` |
+| **Perth Scorchers v Sydney Thunder** | Big Bash League `[T20]` | 30 Dec, 02:15 PM BST | `Team To Win The Toss: Team 2` |
+
+### Card 2/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Team 1, Will A Wicket Fall In Over: Over (1). A Wicket Be Taken - Yes` |
+| **Canterbury v Auckland** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 08:45 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total Runs 2: First 4 Overs Over` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 2, Will A Wicket Fall In Over: Over (4). A Wicket Be Taken - No` |
+
+### Card 3/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Over, Total Runs Team 2: 3 - Over. Over` |
+| **South Africa Women v India Women** | India Women tour of South Africa 2026/27 `[Cricket]` | 30 Dec, 10:00 PM BST | `Team 2, Will A Wicket Fall In Over: Over (6). A Wicket Be Taken - No` |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 1, Will A Wicket Fall In Over: Over (4). A Wicket Be Taken - No` |
+
+### Card 4/7 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **South Africa Women v India Women** | India Women tour of South Africa 2026/27 `[Cricket]` | 30 Dec, 10:00 PM BST | `Team Wins: W1` |
+| **Hyderabad Kingsmen Academy v State Bank of Pakistan** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 1 Total Runs (3Way): First 10 Overs Or More` |
+
+### Card 5/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Ghani v Markhor IT Solutions** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `The Toss/ The Match: Team 2/Team 2` |
+| **Seven Rings v Walton** | BCB D3 Trophy `[T20]` | 30 Dec, 06:00 PM BST | `Total Runs 2: First 10 Overs Under` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - Yes` |
+| **Canterbury v Auckland** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 08:45 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - No` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 12:00 PM BST | `Team To Win The Toss: Team 2` |
+
+### Card 6/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Canterbury v Auckland** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 08:45 AM BST | `Over, Total Runs Team 2: 5 - Over. Under` |
+| **Ghani v Markhor IT Solutions** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total Runs 1: First 10 Overs Over` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total Runs 1: First 2 Overs Over` |
+| **South Africa Women v India Women** | India Women tour of South Africa 2026/27 `[Cricket]` | 30 Dec, 10:00 PM BST | `Over, Total Runs Team 2: 5 - Over. Over` |
+
+### Card 7/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Total 2: Over` |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - Yes` |
+
+---
+
+## 2. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+
+### Card 1/6 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `The Toss/ The Match: Team 1/Team 1` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 12:00 PM BST | `Team 2, Will A Wicket Fall In Over: Over (1). A Wicket Be Taken - Yes` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Total 1: Over` |
+| **Seven Rings v Walton** | BCB D3 Trophy `[T20]` | 30 Dec, 06:00 PM BST | `Over, Total Runs Team 1: 5 - Over. Over` |
+
+### Card 2/6 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Will There Be A Boundary In Over: Over (1) - Yes` |
+| **Seven Rings v Walton** | BCB D3 Trophy `[T20]` | 30 Dec, 06:00 PM BST | `The Toss/ The Match: Team 1/Team 1` |
+| **Perth Scorchers v Sydney Thunder** | Big Bash League `[T20]` | 30 Dec, 02:15 PM BST | `Team 2 Total Runs (3Way): First 15 Overs -` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 12:00 PM BST | `Total 2: Under` |
+
+### Card 3/6 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Total 1: Under` |
+| **Ghani v Markhor IT Solutions** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - No` |
+| **Perth Scorchers v Sydney Thunder** | Big Bash League `[T20]` | 30 Dec, 02:15 PM BST | `Will There Be A Boundary In Over: Over (1) - Yes` |
+
+### Card 4/6 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Seven Rings v Walton** | BCB D3 Trophy `[T20]` | 30 Dec, 06:00 PM BST | `Total 1: Under` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 12:00 PM BST | `Total 1: Under` |
+
+### Card 5/6 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Total 2: Over` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 12:00 PM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Total: Over` |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 1 Total Runs (3Way): First 6 Overs Or More` |
+| **Seven Rings v Walton** | BCB D3 Trophy `[T20]` | 30 Dec, 06:00 PM BST | `Team 1 Total Runs (3Way): First 6 Overs -` |
+
+### Card 6/6 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Perth Scorchers v Sydney Thunder** | Big Bash League `[T20]` | 30 Dec, 02:15 PM BST | `Team 1 Total Runs (3Way): First 10 Overs -` |
+| **Hyderabad Kingsmen Academy v State Bank of Pakistan** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team Wins: W2` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Total Runs 1: First 10 Overs Over` |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Team 1, Will A Wicket Fall In Over: Over (2). A Wicket Be Taken - Yes` |
+
+---
+
+## 3. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+
+### Card 1/6 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Team 2 Total Runs (3Way): First 6 Overs Or More` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `The Toss/ The Match: Team 2/Team 2` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 12:00 PM BST | `Will A 6 Be Hit In Over: In Over (1) - Yes` |
+| **Otago v Wellington** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 09:20 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - Yes` |
+
+### Card 2/6 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - Yes` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total 1: Under` |
+| **Hyderabad Kingsmen Academy v State Bank of Pakistan** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total 1: Under` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Total: Under` |
+
+### Card 3/6 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Canterbury v Auckland** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 08:45 AM BST | `Total 1: Over` |
+| **Ghani v Markhor IT Solutions** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total Runs 2: First 4 Overs Over` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total Runs 1: First 10 Overs Over` |
+
+### Card 4/6 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 2 Total Runs (3Way): First 15 Overs -` |
+
+### Card 5/6 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 12:00 PM BST | `Team 1, Will A Wicket Fall In Over: Over (6). A Wicket Be Taken - Yes` |
+| **Ghani v Markhor IT Solutions** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 1, Will A Wicket Fall In Over: Over (5). A Wicket Be Taken - No` |
+| **Otago v Wellington** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 09:20 AM BST | `Will A 6 Be Hit In Over: In Over (1) - Yes` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Over, Total Runs Team 1: 3 - Over. Under` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Team Wins: W2` |
+
+### Card 6/6 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 12:00 PM BST | `Team 1, Will A Wicket Fall In Over: Over (4). A Wicket Be Taken - No` |
+| **Canterbury v Auckland** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 08:45 AM BST | `Total Runs 1: First 3 Overs Under` |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Team Wins: W1` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `The Toss/ The Match: Team 2/Team 2` |
+
+---
+
+## 4. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+
+### Card 1/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Total Runs 2: First 6 Overs Over` |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Total 1: Over` |
+| **Canterbury v Auckland** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 08:45 AM BST | `Total 2: Under` |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total Runs 1: First 8 Overs Over` |
+| **Otago v Wellington** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 09:20 AM BST | `Team 2 Total Runs (3Way): First 15 Overs Or Fewer` |
+
+### Card 2/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 2, Will A Wicket Fall In Over: Over (2). A Wicket Be Taken - Yes` |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Otago v Wellington** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 09:20 AM BST | `Team To Win The Toss: Team 1` |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `1X2: W2` |
+
+### Card 3/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team 2 Total Runs (3Way): First 10 Overs -` |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total: Under` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Total 2: Under` |
+
+### Card 4/7 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Ghani v Markhor IT Solutions** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total 1: Over` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Team 2, Will A Wicket Fall In Over: Over (1). A Wicket Be Taken - Yes` |
+
+### Card 5/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Oil & Gas Development Company Limited v Sui Northern Gas Pipelines Limited** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `The Toss/ The Match: Team 2/Team 1` |
+| **Khan Research Laboratories v Pakistan Television** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Team To Win The Toss: Team 2` |
+| **Otago v Wellington** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 09:20 AM BST | `Over, Total Runs Team 1: 3 - Over. Under` |
+| **Ghani v Markhor IT Solutions** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Total Runs 1: First 3 Overs Under` |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Total 2: Under` |
+
+### Card 6/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Hyderabad Kingsmen Academy v State Bank of Pakistan** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Over, Total Runs Team 1: 1 - Over. Under` |
+| **Canterbury v Auckland** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 08:45 AM BST | `Total 1: Under` |
+| **Otago v Wellington** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 09:20 AM BST | `Total 1: Under` |
+| **Northern Districts v Central Districts** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 10:45 AM BST | `Team To Win The Toss: Team 1` |
+
+### Card 7/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Otago v Wellington** | New Zealand Domestic Twenty20 `[T20]` | 30 Dec, 09:20 AM BST | `Total Runs 2: First 6 Overs Under` |
+| **Indonesia Women v Philippines Women** | Philippines Women tour of Indonesia 2026/27 `[T20]` | 30 Dec, 07:30 AM BST | `Team To Win The Toss: Team 2` |
+| **Ghani v Markhor IT Solutions** | President's Cup `[ODI]` | 30 Dec, 11:00 AM BST | `Over, Total Runs Team 2: 5 - Over. Under` |
+
+---
