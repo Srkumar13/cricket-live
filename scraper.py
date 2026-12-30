@@ -150,6 +150,31 @@ def get_rand_pick_py(mkt):
     opt = random.choice(sec.get("options") or ["W1"])
     return f"{sec['name']}: {opt}"
 
+def write_batches_md(batches, tz_h, tz_l):
+    lines = [f"# Saved Auto Batches ({len(batches)})", ""]
+    if not batches:
+        lines.append("_No saved batches yet._")
+    else:
+        for b_idx, bt in enumerate(batches, 1):
+            cards = bt.get("cards") or []
+            lines.append(f"## {b_idx}. {bt.get('bktLabel', '')} • Triggered: {bt.get('createdAt', '')} ({len(cards)} Cards)")
+            lines.append("")
+            for c_idx, c in enumerate(cards, 1):
+                lines.append(f"### Card {c_idx}/{len(cards)} — {c.get('type', '')}")
+                lines.append("| Match | Series & Format | Start Time | Pick |")
+                lines.append("| :--- | :--- | :--- | :--- |")
+                for l in c.get("legs") or []:
+                    st_str = fmt_t_py(l["startTs"], tz_h, tz_l) if l.get("startTs") else ""
+                    lines.append(f"| **{l.get('title', '')}** | {l.get('series', '')} `[{l.get('format', 'Cricket')}]` | {st_str} | `{l.get('pick', '')}` |")
+                lines.append("")
+            lines.append("---")
+            lines.append("")
+    try:
+        with open("saved_batches.md", "w", encoding="utf-8") as f:
+            f.write("\n".join(lines))
+    except Exception:
+        pass
+
 def process_auto_slips_py(matches, cfg, now_ms):
     m2 = cfg.get("mission_2_auto_slips") or {}
     if not m2.get("enabled"):
@@ -222,6 +247,7 @@ def process_auto_slips_py(matches, cfg, now_ms):
             json.dump(batches, f, ensure_ascii=False, indent=2)
     except Exception:
         pass
+    write_batches_md(batches, tz_h, tz_l)
     return batches
 
 def build_html(matches, cfg, py_batches):
