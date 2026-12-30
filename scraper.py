@@ -168,12 +168,25 @@ def process_auto_slips_py(matches, cfg, now_ms):
     counts = m2.get("card_counts") or [5, 6, 7]
     seq_base = m2.get("fold_sequence_desc") or [5, 4, 3, 2, 5, 4, 3]
     existing_sigs = {b.get("sig") for b in batches if b.get("sig")}
+    win_ms = 6 * 60 * 1000
 
     for bkt in bkts:
         target_ms = bkt["max_hours"] * 3600000
-        pool = [m for m in matches if m.get("startTs") and 0 < (m["startTs"] - now_ms) <= target_ms]
+        trig_matches = [
+            m for m in matches
+            if m.get("startTs") and m["startTs"] > now_ms and -win_ms <= ((m["startTs"] - now_ms) - target_ms) <= win_ms
+        ]
+        if not trig_matches:
+            continue
+
+        exact_trig_ts = trig_matches[0]["startTs"] - target_ms
+        pool = [
+            m for m in matches
+            if m.get("startTs") and m["startTs"] > exact_trig_ts and (m["startTs"] - exact_trig_ts) <= target_ms
+        ]
         if len(pool) < bkt.get("min_matches", 3):
             continue
+
         trig_ts_set = sorted({int(m["startTs"] // 60000) for m in pool})
         sig = f"{bkt['id']}|{'|'.join(map(str, trig_ts_set))}"
         if sig in existing_sigs:
@@ -199,7 +212,7 @@ def process_auto_slips_py(matches, cfg, now_ms):
             "sig": sig,
             "bktId": bkt["id"],
             "bktLabel": bkt["label"],
-            "createdAt": fmt_t_py(now_ms, tz_h, tz_l),
+            "createdAt": fmt_t_py(exact_trig_ts, tz_h, tz_l),
             "cards": cards
         })
         existing_sigs.add(sig)
