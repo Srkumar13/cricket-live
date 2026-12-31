@@ -440,14 +440,19 @@ map.set(tKey,{{key:tKey,team:tName,bktMap:new Map(),totalCards:0}});
 }}
 const tObj=map.get(tKey);
 if(!tObj.bktMap.has(bt.bktId)){{
-tObj.bktMap.set(bt.bktId,{{bktId:bt.bktId,bktLabel:bt.bktLabel,ord:bktOrder(bt.bktId),cards:[]}});
+tObj.bktMap.set(bt.bktId,{{bktId:bt.bktId,bktLabel:bt.bktLabel,ord:bktOrder(bt.bktId),cards:[],seenSigs:new Set()}});
 }}
-tObj.bktMap.get(bt.bktId).cards.push({{
+const bGrp=tObj.bktMap.get(bt.bktId);
+const teamLegs=legs.filter(x=>extractTeamsJs(x.title).some(tn=>tn.toLowerCase()===tKey));
+const cardSig=teamLegs.map(x=>`${{x.title}}|${{x.startTs}}|${{x.pick}}`).join("||");
+if(bGrp.seenSigs.has(cardSig))return;
+bGrp.seenSigs.add(cardSig);
+bGrp.cards.push({{
 bktId:bt.bktId,
 bktLabel:bt.bktLabel,
 createdAt:bt.createdAt,
-cardType:c.type,
-legs:legs,
+cardType:foldName(teamLegs.length),
+legs:teamLegs,
 bIdx:bIdx,
 cIdx:cIdx
 }});
