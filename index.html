@@ -26,6 +26,8 @@ h1{font-size:15px;margin:0}.sync{font-size:11px;color:#16a34a;font-weight:600}
 .s-leg{border-bottom:1px dashed #e2e8f0;padding-bottom:6px;margin-bottom:6px}.s-leg:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
 .s-mt{font-size:12px;font-weight:700;color:#0f172a}.s-sub{font-size:10px;color:#64748b;margin:2px 0}
 .s-pick{display:inline-block;font-size:11px;font-weight:700;background:#111827;color:#fff;padding:3px 7px;border-radius:4px;margin-top:2px}
+.clean-picks{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.clean-picks .s-pick{margin-top:0;width:fit-content}
 .batch-blk{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px;margin-bottom:10px}
 .batch-hdr{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#0369a1;margin-bottom:6px}
 .del-btn{font-size:10px;color:#dc2626;background:none;border:none;font-weight:700;cursor:pointer}
@@ -61,7 +63,7 @@ h1{font-size:15px;margin:0}.sync{font-size:11px;color:#16a34a;font-weight:600}
 <h1>Upcoming 7 Days Matches (<span id="cnt">0</span>)</h1>
 <div style="display:flex;align-items:center;gap:6px">
 <button id="favBtn" class="fbtn" onclick="togFavMode()">★ Favorites</button>
-<span id="liveClk" class="sync">● 01 Jan, 12:00 AM BST</span>
+<span id="liveClk" class="sync">● 01 Jan, 12:19 AM BST</span>
 </div>
 </div>
 <div id="m2Area" class="m2-box"></div>
@@ -218,10 +220,26 @@ ${c.legs.map(l=>`<div class="s-leg"><div class="s-mt">${l.title}</div><div class
 
 function renderMergedTeamHtml(tObj){
 const bktsHtml=tObj.buckets.map(bGrp=>{
-const cardsHtml=`<div class="stack-col">`+bGrp.cards.map((it,i)=>`
+const matchMap=new Map();
+bGrp.cards.forEach(it=>{
+(it.legs||[]).forEach(l=>{
+const mKey=`${l.title.toLowerCase()}|${Math.floor(l.startTs/60000)}`;
+if(!matchMap.has(mKey)){
+matchMap.set(mKey,{title:l.title,series:l.series,format:l.format||"Cricket",startTs:l.startTs,picks:[],seenPicks:new Set()});
+}
+const mObj=matchMap.get(mKey);
+const pKey=l.pick.toLowerCase();
+if(!mObj.seenPicks.has(pKey)){
+mObj.seenPicks.add(pKey);
+mObj.picks.push(l.pick);
+}
+});
+});
+const cardsHtml=`<div class="stack-col">`+[...matchMap.values()].map(mObj=>`
 <div class="s-card">
-<div class="s-hdr"><span class="s-type">${it.cardType}</span><div><span class="grp-tag">${it.bktLabel}</span> <span class="s-cnt">${i+1}/${bGrp.cards.length}</span></div></div>
-${it.legs.map(l=>`<div class="s-leg"><div class="s-mt">${l.title}</div><div class="s-sub">${l.series} [${l.format||"Cricket"}] • ${fmtT(l.startTs)}</div><div class="s-pick">${l.pick}</div></div>`).join("")}
+<div class="s-mt">${mObj.title}</div>
+<div class="s-sub">${mObj.series} [${mObj.format}] • ${fmtT(mObj.startTs)}</div>
+<div class="clean-picks">${mObj.picks.map(p=>`<div class="s-pick">${p}</div>`).join("")}</div>
 </div>`).join("")+`</div>`;
 return `<div class="bkt-sub"><div class="bkt-sub-hdr"><span class="grp-tag">${bGrp.bktLabel}</span><span class="s-cnt">${bGrp.cards.length} Cards</span></div>${cardsHtml}</div>`;
 }).join("");
