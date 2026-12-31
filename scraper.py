@@ -289,6 +289,9 @@ h1{{font-size:15px;margin:0}}.sync{{font-size:11px;color:#16a34a;font-weight:600
 .batch-blk{{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px;margin-bottom:10px}}
 .batch-hdr{{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#0369a1;margin-bottom:6px}}
 .del-btn{{font-size:10px;color:#dc2626;background:none;border:none;font-weight:700;cursor:pointer}}
+.grp-bar{{display:flex;gap:6px;margin-bottom:8px;align-items:center;flex-wrap:wrap}}
+.grp-sel{{padding:5px 8px;font-size:11px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#111827;flex:1;min-width:160px}}
+.grp-tag{{font-size:10px;font-weight:700;background:#fef3c7;color:#b45309;padding:2px 6px;border-radius:4px;border:1px solid #fde68a}}
 .card{{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:11px;margin-bottom:9px}}
 .top-r{{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}}
 .ser{{font-size:11px;font-weight:600;color:#0369a1}}
@@ -324,7 +327,7 @@ h1{{font-size:15px;margin:0}}.sync{{font-size:11px;color:#16a34a;font-weight:600
 <script>
 const MATCHES={m_json},MKT={mkt_json},M2={m2_json},PY_BATCHES={py_b_json},TZ={tz_h}*3600000,TZL="{tz_l}";
 let favs=new Set(JSON.parse(localStorage.getItem("c_favs")||"[]")),onlyFav=false,openP=new Set(),colS=new Set(),picks=JSON.parse(localStorage.getItem("c_picks")||"{{}}");
-let curBkt=(M2.time_buckets&&M2.time_buckets[0])?M2.time_buckets[0].id:"4h",showHist=false;
+let curBkt=(M2.time_buckets&&M2.time_buckets[0])?M2.time_buckets[0].id:"4h",histMode="batches",selMatchKey="ALL";
 let savedBatches=JSON.parse(localStorage.getItem("c_m2_batches")||"[]");
 let delSigs=new Set(JSON.parse(localStorage.getItem("c_m2_del_sigs")||"[]"));
 
@@ -404,6 +407,47 @@ changed=true;
 return changed;
 }}
 
+function bktOrder(bktId){{
+const idx=(M2.time_buckets||[]).findIndex(x=>x.id===bktId);
+if(idx!==-1)return idx;
+const n=parseInt(bktId,10);
+return isNaN(n)?999:n;
+}}
+
+function getMergedByMatch(){{
+const map=new Map();
+savedBatches.forEach((bt,bIdx)=>{{
+(bt.cards||[]).forEach((c,cIdx)=>{{
+const legs=c.legs||[];
+const seenInCard=new Set();
+legs.forEach(l=>{{
+const mKey=`${{l.title}}|${{l.startTs}}`;
+if(seenInCard.has(mKey))return;
+seenInCard.add(mKey);
+if(!map.has(mKey)){{
+map.set(mKey,{{key:mKey,title:l.title,series:l.series,format:l.format,startTs:l.startTs,items:[]}});
+}}
+map.get(mKey).items.push({{
+bktId:bt.bktId,
+bktLabel:bt.bktLabel,
+createdAt:bt.createdAt,
+cardType:c.type,
+cardNum:`Card ${{cIdx+1}}/${{bt.cards.length}}`,
+legs:legs,
+ord:bktOrder(bt.bktId),
+bIdx:bIdx,
+cIdx:cIdx
+}});
+}});
+}});
+}});
+const list=[...map.values()].sort((a,b)=>a.startTs-b.startTs);
+list.forEach(g=>{{
+g.items.sort((a,b)=>(a.ord-b.ord)||(a.bIdx-b.bIdx)||(a.cIdx-b.cIdx));
+}});
+return list;
+}}
+
 function renderCardsHtml(cards){{
 return `<div class="swipe-row">`+cards.map((c,i)=>`
 <div class="s-card">
@@ -412,17 +456,37 @@ ${{c.legs.map(l=>`<div class="s-leg"><div class="s-mt">${{l.title}}</div><div cl
 </div>`).join("")+`</div>`;
 }}
 
+function renderMergedGroupHtml(g){{
+const cardsHtml=`<div class="swipe-row">`+g.items.map((it,i)=>`
+<div class="s-card">
+<div class="s-hdr"><span class="s-type">${{it.cardType}}</span><div><span class="grp-tag">${{it.bktLabel}}</span> <span class="s-cnt">${{i+1}}/${{g.items.length}}</span></div></div>
+${{it.legs.map(l=>`<div class="s-leg"><div class="s-mt">${{l.title}}</div><div class="s-sub">${{l.series}} [${{l.format||"Cricket"}}] • ${{fmtT(l.startTs)}}</div><div class="s-pick">${{l.pick}}</div></div>`).join("")}}
+</div>`).join("")+`</div>`;
+return `<div class="batch-blk"><div class="batch-hdr"><span>${{g.title}} • ${{fmtT(g.startTs)}}</span><span>${{g.items.length}} Cards</span></div>${{cardsHtml}}</div>`;
+}}
+
 function renderM2(now){{
 const box=document.getElementById("m2Area");
 if(!M2.enabled){{box.style.display="none";return;}}
 checkExactTriggers(now);
 const bkts=M2.time_buckets||[];
-const tabsHtml=bkts.map(b=>`<button class="t-btn ${{(!showHist&&curBkt===b.id)?"act":""}}" onclick="selBkt('${{b.id}}')">${{b.label}}</button>`).join("");
-const histBtnHtml=`<button class="hist-btn ${{showHist?"act":""}}" onclick="togHist()">Saved Batches (${{savedBatches.length}})</button>`;
+const tabsHtml=bkts.map(b=>`<button class="t-btn ${{(histMode==="none"&&curBkt===b.id)?"act":""}}" onclick="selBkt('${{b.id}}')">${{b.label}}</button>`).join("");
+const histBtnHtml=`<button class="hist-btn ${{histMode==="batches"?"act":""}}" onclick="setHistMode('batches')">Saved Batches (${{savedBatches.length}})</button>`;
+const mergeBtnHtml=`<button class="hist-btn ${{histMode==="merged"?"act":""}}" onclick="setHistMode('merged')">Team Cards</button>`;
 let bodyHtml="";
-if(showHist){{
+if(histMode==="batches"){{
 if(!savedBatches.length)bodyHtml=`<div class="empty">No saved batches yet.</div>`;
 else bodyHtml=savedBatches.map((bt,idx)=>`<div class="batch-blk"><div class="batch-hdr"><span>${{bt.bktLabel}} • ${{bt.createdAt}}</span><button class="del-btn" onclick="delBatch(${{idx}})">Delete</button></div>${{renderCardsHtml(bt.cards)}}</div>`).join("");
+}}else if(histMode==="merged"){{
+const groups=getMergedByMatch();
+if(!groups.length){{
+bodyHtml=`<div class="empty">No saved cards to combine yet.</div>`;
+}}else{{
+if(selMatchKey!=="ALL" && !groups.some(g=>g.key===selMatchKey))selMatchKey="ALL";
+const optsHtml=`<option value="ALL" ${{selMatchKey==="ALL"?"selected":""}}>All Matches (${{groups.length}})</option>`+groups.map(g=>`<option value="${{g.key.replace(/"/g,"&quot;")}}" ${{selMatchKey===g.key?"selected":""}}>${{g.title}} (${{g.items.length}} Cards)</option>`).join("");
+const shown=selMatchKey==="ALL"?groups:groups.filter(g=>g.key===selMatchKey);
+bodyHtml=`<div class="grp-bar"><select class="grp-sel" onchange="setSelMatch(this.value)">${{optsHtml}}</select></div>`+shown.map(g=>renderMergedGroupHtml(g)).join("");
+}}
 }}else{{
 const bkt=bkts.find(x=>x.id===curBkt)||bkts[0];
 const bktBatches=savedBatches.filter(x=>x.bktId===bkt.id);
@@ -433,11 +497,12 @@ const latest=bktBatches[0];
 bodyHtml=`<div class="batch-hdr"><span>Triggered: ${{latest.createdAt}}</span><span>${{latest.cards.length}} Cards</span></div>${{renderCardsHtml(latest.cards)}}`;
 }}
 }}
-box.innerHTML=`<div class="m2-top"><div class="t-tabs">${{tabsHtml}}</div>${{histBtnHtml}}</div>${{bodyHtml}}`;
+box.innerHTML=`<div class="m2-top"><div class="t-tabs">${{tabsHtml}}</div><div style="display:flex;gap:5px;flex-wrap:wrap">${{histBtnHtml}}${{mergeBtnHtml}}</div></div>${{bodyHtml}}`;
 }}
 
-function selBkt(id){{curBkt=id;showHist=false;render();}}
-function togHist(){{showHist=!showHist;render();}}
+function selBkt(id){{curBkt=id;histMode="none";render();}}
+function setHistMode(mode){{histMode=(histMode===mode)?"none":mode;render();}}
+function setSelMatch(k){{selMatchKey=k;render();}}
 function delBatch(i){{const rm=savedBatches.splice(i,1);if(rm&&rm[0]&&rm[0].sig){{delSigs.add(rm[0].sig);localStorage.setItem("c_m2_del_sigs",JSON.stringify([...delSigs]));}}localStorage.setItem("c_m2_batches",JSON.stringify(savedBatches));render();}}
 function togFav(id){{favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("c_favs",JSON.stringify([...favs]));render();}}
 function togFavMode(){{onlyFav=!onlyFav;document.getElementById("favBtn").classList.toggle("act",onlyFav);render();}}
