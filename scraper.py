@@ -516,29 +516,35 @@ bGrp.cards.forEach(it=>{{
 const mKey=`${{l.title.toLowerCase()}}|${{Math.floor(l.startTs/60000)}}`;
 if(!matchMap.has(mKey)){{
 const tms=extractTeamsJs(l.title);
-matchMap.set(mKey,{{title:l.title,series:l.series,format:l.format||"Cricket",startTs:l.startTs,t1:tms[0]||"Team 1",t2:tms[1]||"Team 2",leftPicks:[],rightPicks:[],sharedPicks:[],seenPicks:new Set()}});
+matchMap.set(mKey,{{title:l.title,series:l.series,format:l.format||"Cricket",startTs:l.startTs,t1:tms[0]||"Team 1",t2:tms[1]||"Team 2",leftMap:new Map(),rightMap:new Map(),sharedMap:new Map()}});
 }}
 const mObj=matchMap.get(mKey);
 const pKey=l.pick.toLowerCase();
-if(!mObj.seenPicks.has(pKey)){{
-mObj.seenPicks.add(pKey);
 const side=getPickSide(l.pick,mObj.t1,mObj.t2);
-if(side===1)mObj.leftPicks.push(l.pick);
-else if(side===2)mObj.rightPicks.push(l.pick);
-else mObj.sharedPicks.push(l.pick);
+const targetMap=side===1?mObj.leftMap:(side===2?mObj.rightMap:mObj.sharedMap);
+if(targetMap.has(pKey)){{
+targetMap.get(pKey).count+=1;
+}}else{{
+targetMap.set(pKey,{{text:l.pick,count:1}});
 }}
 }});
 }});
-const cardsHtml=`<div class="stack-col">`+[...matchMap.values()].map(mObj=>`
+const fmtPick=obj=>`<div class="s-pick">${{obj.text}}${{obj.count>1?` (${{obj.count}}x)`:""}}</div>`;
+const cardsHtml=`<div class="stack-col">`+[...matchMap.values()].map(mObj=>{{
+const leftArr=[...mObj.leftMap.values()];
+const rightArr=[...mObj.rightMap.values()];
+const sharedArr=[...mObj.sharedMap.values()];
+return `
 <div class="s-card">
 <div class="s-mt">${{mObj.title}}</div>
 <div class="s-sub">${{mObj.series}} [${{mObj.format}}] • ${{fmtT(mObj.startTs)}}</div>
 <div class="split-grid">
-<div class="split-col left"><div class="split-lbl">1 • ${{mObj.t1}}</div>${{mObj.leftPicks.length?mObj.leftPicks.map(p=>`<div class="s-pick">${{p}}</div>`).join(""):'<div class="s-sub">—</div>'}}</div>
-<div class="split-col right"><div class="split-lbl">2 • ${{mObj.t2}}</div>${{mObj.rightPicks.length?mObj.rightPicks.map(p=>`<div class="s-pick">${{p}}</div>`).join(""):'<div class="s-sub">—</div>'}}</div>
+<div class="split-col left"><div class="split-lbl">1 • ${{mObj.t1}}</div>${{leftArr.length?leftArr.map(fmtPick).join(""):'<div class="s-sub">—</div>'}}</div>
+<div class="split-col right"><div class="split-lbl">2 • ${{mObj.t2}}</div>${{rightArr.length?rightArr.map(fmtPick).join(""):'<div class="s-sub">—</div>'}}</div>
 </div>
-${{mObj.sharedPicks.length?`<div class="shared-row">${{mObj.sharedPicks.map(p=>`<div class="s-pick">${{p}}</div>`).join("")}}</div>`:""}}
-</div>`).join("")+`</div>`;
+${{sharedArr.length?`<div class="shared-row">${{sharedArr.map(fmtPick).join("")}}</div>`:""}}
+</div>`;
+}}).join("")+`</div>`;
 return `<div class="bkt-sub"><div class="bkt-sub-hdr"><span class="grp-tag">${{bGrp.bktLabel}}</span><span class="s-cnt">${{bGrp.cards.length}} Cards</span></div>${{cardsHtml}}</div>`;
 }}).join("");
 return `<div class="batch-blk"><div class="batch-hdr"><span>${{tObj.team}}</span><span>Total ${{tObj.totalCards}} Cards</span></div>${{bktsHtml}}</div>`;
