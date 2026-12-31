@@ -296,6 +296,8 @@ h1{{font-size:15px;margin:0}}.sync{{font-size:11px;color:#16a34a;font-weight:600
 .split-col.right{{padding-left:2px}}
 .split-lbl{{font-size:10px;font-weight:700;color:#475569;margin-bottom:2px}}
 .split-col .s-pick{{margin-top:0;width:fit-content;max-width:100%;word-break:break-word}}
+.shared-row{{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;padding-top:6px;border-top:1px dashed #e2e8f0}}
+.shared-row .s-pick{{margin-top:0;background:#334155}}
 .batch-blk{{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px;margin-bottom:10px}}
 .batch-hdr{{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#0369a1;margin-bottom:6px}}
 .del-btn{{font-size:10px;color:#dc2626;background:none;border:none;font-weight:700;cursor:pointer}}
@@ -446,11 +448,11 @@ const l1=String(t1||"").toLowerCase();
 const l2=String(t2||"").toLowerCase();
 if(l1 && low.includes(l1) && (!l2 || !low.includes(l2)))return 1;
 if(l2 && low.includes(l2) && (!l1 || !low.includes(l1)))return 2;
-if(/\/(?:team\s*1|w1)\b/i.test(p))return 1;
-if(/\/(?:team\s*2|w2)\b/i.test(p))return 2;
-if(/\b(?:team\s*1|w1|total\s*1|total\s*runs\s*1|1st\s*team)\b/i.test(p))return 1;
-if(/\b(?:team\s*2|w2|total\s*2|total\s*runs\s*2|2nd\s*team)\b/i.test(p))return 2;
-return 1;
+if(p.indexOf("/Team 1")!==-1 || p.indexOf("/W1")!==-1)return 1;
+if(p.indexOf("/Team 2")!==-1 || p.indexOf("/W2")!==-1)return 2;
+if(low.indexOf("team 1")!==-1 || low.indexOf("total 1")!==-1 || low.indexOf("total runs 1")!==-1 || low.indexOf(": w1")!==-1)return 1;
+if(low.indexOf("team 2")!==-1 || low.indexOf("total 2")!==-1 || low.indexOf("total runs 2")!==-1 || low.indexOf(": w2")!==-1)return 2;
+return 0;
 }}
 
 function getMergedByTeam(){{
@@ -514,7 +516,7 @@ bGrp.cards.forEach(it=>{{
 const mKey=`${{l.title.toLowerCase()}}|${{Math.floor(l.startTs/60000)}}`;
 if(!matchMap.has(mKey)){{
 const tms=extractTeamsJs(l.title);
-matchMap.set(mKey,{{title:l.title,series:l.series,format:l.format||"Cricket",startTs:l.startTs,t1:tms[0]||"Team 1",t2:tms[1]||"Team 2",leftPicks:[],rightPicks:[],seenPicks:new Set()}});
+matchMap.set(mKey,{{title:l.title,series:l.series,format:l.format||"Cricket",startTs:l.startTs,t1:tms[0]||"Team 1",t2:tms[1]||"Team 2",leftPicks:[],rightPicks:[],sharedPicks:[],seenPicks:new Set()}});
 }}
 const mObj=matchMap.get(mKey);
 const pKey=l.pick.toLowerCase();
@@ -522,7 +524,8 @@ if(!mObj.seenPicks.has(pKey)){{
 mObj.seenPicks.add(pKey);
 const side=getPickSide(l.pick,mObj.t1,mObj.t2);
 if(side===1)mObj.leftPicks.push(l.pick);
-else mObj.rightPicks.push(l.pick);
+else if(side===2)mObj.rightPicks.push(l.pick);
+else mObj.sharedPicks.push(l.pick);
 }}
 }});
 }});
@@ -534,6 +537,7 @@ const cardsHtml=`<div class="stack-col">`+[...matchMap.values()].map(mObj=>`
 <div class="split-col left"><div class="split-lbl">1 • ${{mObj.t1}}</div>${{mObj.leftPicks.length?mObj.leftPicks.map(p=>`<div class="s-pick">${{p}}</div>`).join(""):'<div class="s-sub">—</div>'}}</div>
 <div class="split-col right"><div class="split-lbl">2 • ${{mObj.t2}}</div>${{mObj.rightPicks.length?mObj.rightPicks.map(p=>`<div class="s-pick">${{p}}</div>`).join(""):'<div class="s-sub">—</div>'}}</div>
 </div>
+${{mObj.sharedPicks.length?`<div class="shared-row">${{mObj.sharedPicks.map(p=>`<div class="s-pick">${{p}}</div>`).join("")}}</div>`:""}}
 </div>`).join("")+`</div>`;
 return `<div class="bkt-sub"><div class="bkt-sub-hdr"><span class="grp-tag">${{bGrp.bktLabel}}</span><span class="s-cnt">${{bGrp.cards.length}} Cards</span></div>${{cardsHtml}}</div>`;
 }}).join("");
