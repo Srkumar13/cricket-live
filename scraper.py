@@ -292,6 +292,8 @@ h1{{font-size:15px;margin:0}}.sync{{font-size:11px;color:#16a34a;font-weight:600
 .grp-bar{{display:flex;gap:6px;margin-bottom:8px;align-items:center;flex-wrap:wrap}}
 .grp-sel{{padding:5px 8px;font-size:11px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#111827;flex:1;min-width:160px}}
 .grp-tag{{font-size:10px;font-weight:700;background:#fef3c7;color:#b45309;padding:2px 6px;border-radius:4px;border:1px solid #fde68a}}
+.bkt-sub{{border-top:1px dashed #cbd5e1;padding-top:7px;margin-top:7px}}.bkt-sub:first-of-type{{border-top:none;padding-top:0;margin-top:0}}
+.bkt-sub-hdr{{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}}
 .card{{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:11px;margin-bottom:9px}}
 .top-r{{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}}
 .ser{{font-size:11px;font-weight:600;color:#0369a1}}
@@ -414,36 +416,49 @@ const n=parseInt(bktId,10);
 return isNaN(n)?999:n;
 }}
 
-function getMergedByMatch(){{
+function extractTeamsJs(title){{
+const clean=String(title||"").replace(/\(.*?\)/g,"").trim();
+const parts=clean.split(/\s+(?:vs|v)\s+/i);
+if(parts.length>=2)return [parts[0].trim(),parts[1].trim()];
+return clean?[clean]:[];
+}}
+
+function getMergedByTeam(){{
 const map=new Map();
 savedBatches.forEach((bt,bIdx)=>{{
 (bt.cards||[]).forEach((c,cIdx)=>{{
 const legs=c.legs||[];
-const seenInCard=new Set();
+const seenTeamsInCard=new Set();
 legs.forEach(l=>{{
-const mKey=`${{l.title}}|${{l.startTs}}`;
-if(seenInCard.has(mKey))return;
-seenInCard.add(mKey);
-if(!map.has(mKey)){{
-map.set(mKey,{{key:mKey,title:l.title,series:l.series,format:l.format,startTs:l.startTs,items:[]}});
+const teams=extractTeamsJs(l.title);
+teams.forEach(tName=>{{
+const tKey=tName.toLowerCase();
+if(!tKey || seenTeamsInCard.has(tKey))return;
+seenTeamsInCard.add(tKey);
+if(!map.has(tKey)){{
+map.set(tKey,{{key:tKey,team:tName,bktMap:new Map(),totalCards:0}});
 }}
-map.get(mKey).items.push({{
+const tObj=map.get(tKey);
+if(!tObj.bktMap.has(bt.bktId)){{
+tObj.bktMap.set(bt.bktId,{{bktId:bt.bktId,bktLabel:bt.bktLabel,ord:bktOrder(bt.bktId),cards:[]}});
+}}
+tObj.bktMap.get(bt.bktId).cards.push({{
 bktId:bt.bktId,
 bktLabel:bt.bktLabel,
 createdAt:bt.createdAt,
 cardType:c.type,
-cardNum:`Card ${{cIdx+1}}/${{bt.cards.length}}`,
 legs:legs,
-ord:bktOrder(bt.bktId),
 bIdx:bIdx,
 cIdx:cIdx
 }});
+tObj.totalCards+=1;
 }});
 }});
 }});
-const list=[...map.values()].sort((a,b)=>a.startTs-b.startTs);
-list.forEach(g=>{{
-g.items.sort((a,b)=>(a.ord-b.ord)||(a.bIdx-b.bIdx)||(a.cIdx-b.cIdx));
+}});
+const list=[...map.values()].sort((a,b)=>a.team.localeCompare(b.team));
+list.forEach(tObj=>{{
+tObj.buckets=[...tObj.bktMap.values()].sort((a,b)=>a.ord-b.ord);
 }});
 return list;
 }}
@@ -456,13 +471,16 @@ ${{c.legs.map(l=>`<div class="s-leg"><div class="s-mt">${{l.title}}</div><div cl
 </div>`).join("")+`</div>`;
 }}
 
-function renderMergedGroupHtml(g){{
-const cardsHtml=`<div class="swipe-row">`+g.items.map((it,i)=>`
+function renderMergedTeamHtml(tObj){{
+const bktsHtml=tObj.buckets.map(bGrp=>{{
+const cardsHtml=`<div class="swipe-row">`+bGrp.cards.map((it,i)=>`
 <div class="s-card">
-<div class="s-hdr"><span class="s-type">${{it.cardType}}</span><div><span class="grp-tag">${{it.bktLabel}}</span> <span class="s-cnt">${{i+1}}/${{g.items.length}}</span></div></div>
+<div class="s-hdr"><span class="s-type">${{it.cardType}}</span><div><span class="grp-tag">${{it.bktLabel}}</span> <span class="s-cnt">${{i+1}}/${{bGrp.cards.length}}</span></div></div>
 ${{it.legs.map(l=>`<div class="s-leg"><div class="s-mt">${{l.title}}</div><div class="s-sub">${{l.series}} [${{l.format||"Cricket"}}] • ${{fmtT(l.startTs)}}</div><div class="s-pick">${{l.pick}}</div></div>`).join("")}}
 </div>`).join("")+`</div>`;
-return `<div class="batch-blk"><div class="batch-hdr"><span>${{g.title}} • ${{fmtT(g.startTs)}}</span><span>${{g.items.length}} Cards</span></div>${{cardsHtml}}</div>`;
+return `<div class="bkt-sub"><div class="bkt-sub-hdr"><span class="grp-tag">${{bGrp.bktLabel}}</span><span class="s-cnt">${{bGrp.cards.length}} Cards</span></div>${{cardsHtml}}</div>`;
+}}).join("");
+return `<div class="batch-blk"><div class="batch-hdr"><span>${{tObj.team}}</span><span>Total ${{tObj.totalCards}} Cards</span></div>${{bktsHtml}}</div>`;
 }}
 
 function renderM2(now){{
@@ -478,14 +496,14 @@ if(histMode==="batches"){{
 if(!savedBatches.length)bodyHtml=`<div class="empty">No saved batches yet.</div>`;
 else bodyHtml=savedBatches.map((bt,idx)=>`<div class="batch-blk"><div class="batch-hdr"><span>${{bt.bktLabel}} • ${{bt.createdAt}}</span><button class="del-btn" onclick="delBatch(${{idx}})">Delete</button></div>${{renderCardsHtml(bt.cards)}}</div>`).join("");
 }}else if(histMode==="merged"){{
-const groups=getMergedByMatch();
+const groups=getMergedByTeam();
 if(!groups.length){{
 bodyHtml=`<div class="empty">No saved cards to combine yet.</div>`;
 }}else{{
 if(selMatchKey!=="ALL" && !groups.some(g=>g.key===selMatchKey))selMatchKey="ALL";
-const optsHtml=`<option value="ALL" ${{selMatchKey==="ALL"?"selected":""}}>All Matches (${{groups.length}})</option>`+groups.map(g=>`<option value="${{g.key.replace(/"/g,"&quot;")}}" ${{selMatchKey===g.key?"selected":""}}>${{g.title}} (${{g.items.length}} Cards)</option>`).join("");
+const optsHtml=`<option value="ALL" ${{selMatchKey==="ALL"?"selected":""}}>All Teams (${{groups.length}})</option>`+groups.map(g=>`<option value="${{g.key.replace(/"/g,"&quot;")}}" ${{selMatchKey===g.key?"selected":""}}>${{g.team}} (${{g.totalCards}} Cards)</option>`).join("");
 const shown=selMatchKey==="ALL"?groups:groups.filter(g=>g.key===selMatchKey);
-bodyHtml=`<div class="grp-bar"><select class="grp-sel" onchange="setSelMatch(this.value)">${{optsHtml}}</select></div>`+shown.map(g=>renderMergedGroupHtml(g)).join("");
+bodyHtml=`<div class="grp-bar"><select class="grp-sel" onchange="setSelMatch(this.value)">${{optsHtml}}</select></div>`+shown.map(g=>renderMergedTeamHtml(g)).join("");
 }}
 }}else{{
 const bkt=bkts.find(x=>x.id===curBkt)||bkts[0];
