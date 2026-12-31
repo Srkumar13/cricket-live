@@ -444,7 +444,7 @@ tObj.bktMap.set(bt.bktId,{{bktId:bt.bktId,bktLabel:bt.bktLabel,ord:bktOrder(bt.b
 }}
 const bGrp=tObj.bktMap.get(bt.bktId);
 const teamLegs=legs.filter(x=>extractTeamsJs(x.title).some(tn=>tn.toLowerCase()===tKey));
-const cardSig=teamLegs.map(x=>`${{x.title}}|${{x.startTs}}|${{x.pick}}`).join("||");
+const cardSig=teamLegs.map(x=>`${{x.title.toLowerCase()}}|${{Math.floor(x.startTs/60000)}}|${{x.pick.toLowerCase()}}`).join("||");
 if(bGrp.seenSigs.has(cardSig))return;
 bGrp.seenSigs.add(cardSig);
 bGrp.cards.push({{
