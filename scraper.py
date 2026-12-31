@@ -195,7 +195,7 @@ def process_auto_slips_py(matches, cfg, now_ms):
     counts = m2.get("card_counts") or [5, 6, 7]
     seq_base = m2.get("fold_sequence_desc") or [5, 4, 3, 2, 5, 4, 3]
     existing_sigs = {b.get("sig") for b in batches if b.get("sig")}
-    win_ms = 30 * 60 * 1000
+    win_ms = 120 * 60 * 1000
 
     for bkt in bkts:
         target_ms = bkt["max_hours"] * 3600000
@@ -290,14 +290,6 @@ h1{{font-size:15px;margin:0}}.sync{{font-size:11px;color:#16a34a;font-weight:600
 .s-pick{{display:inline-block;font-size:11px;font-weight:700;background:#111827;color:#fff;padding:3px 7px;border-radius:4px;margin-top:2px}}
 .clean-picks{{display:flex;flex-direction:column;gap:5px;margin-top:6px}}
 .clean-picks .s-pick{{margin-top:0;width:fit-content}}
-.split-grid{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid #e2e8f0}}
-.split-col{{display:flex;flex-direction:column;gap:5px}}
-.split-col.left{{border-right:1px solid #e2e8f0;padding-right:6px}}
-.split-col.right{{padding-left:2px}}
-.split-lbl{{font-size:10px;font-weight:700;color:#475569;margin-bottom:2px}}
-.split-col .s-pick{{margin-top:0;width:fit-content;max-width:100%;word-break:break-word}}
-.shared-row{{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;padding-top:6px;border-top:1px dashed #e2e8f0}}
-.shared-row .s-pick{{margin-top:0;background:#334155}}
 .batch-blk{{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px;margin-bottom:10px}}
 .batch-hdr{{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#0369a1;margin-bottom:6px}}
 .del-btn{{font-size:10px;color:#dc2626;background:none;border:none;font-weight:700;cursor:pointer}}
@@ -400,7 +392,7 @@ return batch;
 
 function checkExactTriggers(now){{
 const bkts=M2.time_buckets||[];
-const tol=(M2.trigger_tolerance_seconds||2)*1000;
+const tol=Math.max((M2.trigger_tolerance_seconds||2)*1000, 30*60*1000);
 let changed=false;
 bkts.forEach(bkt=>{{
 const targetMs=bkt.max_hours*3600000;
@@ -433,26 +425,6 @@ const clean=String(title||"").replace(/\(.*?\)/g,"").trim();
 const parts=clean.split(/\s+(?:vs|v)\s+/i);
 if(parts.length>=2)return [parts[0].trim(),parts[1].trim()];
 return clean?[clean]:[];
-}}
-
-const T1_SEC_SET=new Set(((MKT.team_specific_sections&&MKT.team_specific_sections.team_1)||[]).map(s=>String(s.name||"").trim().toLowerCase()));
-const T2_SEC_SET=new Set(((MKT.team_specific_sections&&MKT.team_specific_sections.team_2)||[]).map(s=>String(s.name||"").trim().toLowerCase()));
-
-function getPickSide(pickText,t1,t2){{
-const p=String(pickText||"");
-const secName=p.split(":")[0].trim().toLowerCase();
-if(T1_SEC_SET.has(secName))return 1;
-if(T2_SEC_SET.has(secName))return 2;
-const low=p.toLowerCase();
-const l1=String(t1||"").toLowerCase();
-const l2=String(t2||"").toLowerCase();
-if(l1 && low.includes(l1) && (!l2 || !low.includes(l2)))return 1;
-if(l2 && low.includes(l2) && (!l1 || !low.includes(l1)))return 2;
-if(p.indexOf("/Team 1")!==-1 || p.indexOf("/W1")!==-1)return 1;
-if(p.indexOf("/Team 2")!==-1 || p.indexOf("/W2")!==-1)return 2;
-if(low.indexOf("team 1")!==-1 || low.indexOf("total 1")!==-1 || low.indexOf("total runs 1")!==-1 || low.indexOf(": w1")!==-1)return 1;
-if(low.indexOf("team 2")!==-1 || low.indexOf("total 2")!==-1 || low.indexOf("total runs 2")!==-1 || low.indexOf(": w2")!==-1)return 2;
-return 0;
 }}
 
 function getMergedByTeam(){{
@@ -515,36 +487,25 @@ bGrp.cards.forEach(it=>{{
 (it.legs||[]).forEach(l=>{{
 const mKey=`${{l.title.toLowerCase()}}|${{Math.floor(l.startTs/60000)}}`;
 if(!matchMap.has(mKey)){{
-const tms=extractTeamsJs(l.title);
-matchMap.set(mKey,{{title:l.title,series:l.series,format:l.format||"Cricket",startTs:l.startTs,t1:tms[0]||"Team 1",t2:tms[1]||"Team 2",leftMap:new Map(),rightMap:new Map(),sharedMap:new Map()}});
+matchMap.set(mKey,{{title:l.title,series:l.series,format:l.format||"Cricket",startTs:l.startTs,picks:[],pickMap:new Map()}});
 }}
 const mObj=matchMap.get(mKey);
 const pKey=l.pick.toLowerCase();
-const side=getPickSide(l.pick,mObj.t1,mObj.t2);
-const targetMap=side===1?mObj.leftMap:(side===2?mObj.rightMap:mObj.sharedMap);
-if(targetMap.has(pKey)){{
-targetMap.get(pKey).count+=1;
+if(!mObj.pickMap.has(pKey)){{
+const pObj={{text:l.pick,count:1}};
+mObj.pickMap.set(pKey,pObj);
+mObj.picks.push(pObj);
 }}else{{
-targetMap.set(pKey,{{text:l.pick,count:1}});
+mObj.pickMap.get(pKey).count+=1;
 }}
 }});
 }});
-const fmtPick=obj=>`<div class="s-pick">${{obj.text}}${{obj.count>1?` (${{obj.count}}x)`:""}}</div>`;
-const cardsHtml=`<div class="stack-col">`+[...matchMap.values()].map(mObj=>{{
-const leftArr=[...mObj.leftMap.values()];
-const rightArr=[...mObj.rightMap.values()];
-const sharedArr=[...mObj.sharedMap.values()];
-return `
+const cardsHtml=`<div class="stack-col">`+[...matchMap.values()].map(mObj=>`
 <div class="s-card">
 <div class="s-mt">${{mObj.title}}</div>
 <div class="s-sub">${{mObj.series}} [${{mObj.format}}] • ${{fmtT(mObj.startTs)}}</div>
-<div class="split-grid">
-<div class="split-col left"><div class="split-lbl">1 • ${{mObj.t1}}</div>${{leftArr.length?leftArr.map(fmtPick).join(""):'<div class="s-sub">—</div>'}}</div>
-<div class="split-col right"><div class="split-lbl">2 • ${{mObj.t2}}</div>${{rightArr.length?rightArr.map(fmtPick).join(""):'<div class="s-sub">—</div>'}}</div>
-</div>
-${{sharedArr.length?`<div class="shared-row">${{sharedArr.map(fmtPick).join("")}}</div>`:""}}
-</div>`;
-}}).join("")+`</div>`;
+<div class="clean-picks">${{mObj.picks.map(p=>`<div class="s-pick">${{p.text}}${{p.count>1?` (${{p.count}}x)`:""}}</div>`).join("")}}</div>
+</div>`).join("")+`</div>`;
 return `<div class="bkt-sub"><div class="bkt-sub-hdr"><span class="grp-tag">${{bGrp.bktLabel}}</span><span class="s-cnt">${{bGrp.cards.length}} Cards</span></div>${{cardsHtml}}</div>`;
 }}).join("");
 return `<div class="batch-blk"><div class="batch-hdr"><span>${{tObj.team}}</span><span>Total ${{tObj.totalCards}} Cards</span></div>${{bktsHtml}}</div>`;
