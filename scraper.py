@@ -433,16 +433,24 @@ if(parts.length>=2)return [parts[0].trim(),parts[1].trim()];
 return clean?[clean]:[];
 }}
 
+const T1_SEC_SET=new Set(((MKT.team_specific_sections&&MKT.team_specific_sections.team_1)||[]).map(s=>String(s.name||"").trim().toLowerCase()));
+const T2_SEC_SET=new Set(((MKT.team_specific_sections&&MKT.team_specific_sections.team_2)||[]).map(s=>String(s.name||"").trim().toLowerCase()));
+
 function getPickSide(pickText,t1,t2){{
 const p=String(pickText||"");
+const secName=p.split(":")[0].trim().toLowerCase();
+if(T1_SEC_SET.has(secName))return 1;
+if(T2_SEC_SET.has(secName))return 2;
 const low=p.toLowerCase();
 const l1=String(t1||"").toLowerCase();
 const l2=String(t2||"").toLowerCase();
 if(l1 && low.includes(l1) && (!l2 || !low.includes(l2)))return 1;
 if(l2 && low.includes(l2) && (!l1 || !low.includes(l1)))return 2;
-if(/\/team\s*1\b/i.test(p) || /\b(team\s*1|w1|total\s*1|total\s*runs\s*1|1st\s*team)\b/i.test(p))return 1;
-if(/\/team\s*2\b/i.test(p) || /\b(team\s*2|w2|total\s*2|total\s*runs\s*2|2nd\s*team)\b/i.test(p))return 2;
-return 2;
+if(/\/(?:team\s*1|w1)\b/i.test(p))return 1;
+if(/\/(?:team\s*2|w2)\b/i.test(p))return 2;
+if(/\b(?:team\s*1|w1|total\s*1|total\s*runs\s*1|1st\s*team)\b/i.test(p))return 1;
+if(/\b(?:team\s*2|w2|total\s*2|total\s*runs\s*2|2nd\s*team)\b/i.test(p))return 2;
+return 1;
 }}
 
 function getMergedByTeam(){{
