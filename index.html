@@ -19,6 +19,8 @@ h1{font-size:15px;margin:0}.sync{font-size:11px;color:#16a34a;font-weight:600}
 .swipe-row{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}
 .swipe-row::-webkit-scrollbar{height:4px}.swipe-row::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
 .s-card{flex:0 0 88%;max-width:88%;scroll-snap-align:start;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px}
+.stack-col{display:flex;flex-direction:column;gap:8px}
+.stack-col .s-card{flex:none;max-width:100%;width:100%}
 .s-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:8px}
 .s-type{font-size:12px;font-weight:800;color:#111827}.s-cnt{font-size:10px;font-weight:700;background:#e0f2fe;color:#0369a1;padding:2px 6px;border-radius:4px}
 .s-leg{border-bottom:1px dashed #e2e8f0;padding-bottom:6px;margin-bottom:6px}.s-leg:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
@@ -59,7 +61,7 @@ h1{font-size:15px;margin:0}.sync{font-size:11px;color:#16a34a;font-weight:600}
 <h1>Upcoming 7 Days Matches (<span id="cnt">0</span>)</h1>
 <div style="display:flex;align-items:center;gap:6px">
 <button id="favBtn" class="fbtn" onclick="togFavMode()">★ Favorites</button>
-<span id="liveClk" class="sync">● 31 Dec, 11:53 PM BST</span>
+<span id="liveClk" class="sync">● 01 Jan, 12:00 AM BST</span>
 </div>
 </div>
 <div id="m2Area" class="m2-box"></div>
@@ -216,7 +218,7 @@ ${c.legs.map(l=>`<div class="s-leg"><div class="s-mt">${l.title}</div><div class
 
 function renderMergedTeamHtml(tObj){
 const bktsHtml=tObj.buckets.map(bGrp=>{
-const cardsHtml=`<div class="swipe-row">`+bGrp.cards.map((it,i)=>`
+const cardsHtml=`<div class="stack-col">`+bGrp.cards.map((it,i)=>`
 <div class="s-card">
 <div class="s-hdr"><span class="s-type">${it.cardType}</span><div><span class="grp-tag">${it.bktLabel}</span> <span class="s-cnt">${i+1}/${bGrp.cards.length}</span></div></div>
 ${it.legs.map(l=>`<div class="s-leg"><div class="s-mt">${l.title}</div><div class="s-sub">${l.series} [${l.format||"Cricket"}] • ${fmtT(l.startTs)}</div><div class="s-pick">${l.pick}</div></div>`).join("")}
