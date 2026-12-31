@@ -59,7 +59,7 @@ h1{font-size:15px;margin:0}.sync{font-size:11px;color:#16a34a;font-weight:600}
 <h1>Upcoming 7 Days Matches (<span id="cnt">0</span>)</h1>
 <div style="display:flex;align-items:center;gap:6px">
 <button id="favBtn" class="fbtn" onclick="togFavMode()">★ Favorites</button>
-<span id="liveClk" class="sync">● 31 Dec, 11:46 PM BST</span>
+<span id="liveClk" class="sync">● 31 Dec, 11:53 PM BST</span>
 </div>
 </div>
 <div id="m2Area" class="m2-box"></div>
@@ -182,7 +182,7 @@ tObj.bktMap.set(bt.bktId,{bktId:bt.bktId,bktLabel:bt.bktLabel,ord:bktOrder(bt.bk
 }
 const bGrp=tObj.bktMap.get(bt.bktId);
 const teamLegs=legs.filter(x=>extractTeamsJs(x.title).some(tn=>tn.toLowerCase()===tKey));
-const cardSig=teamLegs.map(x=>`${x.title}|${x.startTs}|${x.pick}`).join("||");
+const cardSig=teamLegs.map(x=>`${x.title.toLowerCase()}|${Math.floor(x.startTs/60000)}|${x.pick.toLowerCase()}`).join("||");
 if(bGrp.seenSigs.has(cardSig))return;
 bGrp.seenSigs.add(cardSig);
 bGrp.cards.push({
