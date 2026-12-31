@@ -69,7 +69,7 @@ h1{font-size:15px;margin:0}.sync{font-size:11px;color:#16a34a;font-weight:600}
 <h1>Upcoming 7 Days Matches (<span id="cnt">0</span>)</h1>
 <div style="display:flex;align-items:center;gap:6px">
 <button id="favBtn" class="fbtn" onclick="togFavMode()">★ Favorites</button>
-<span id="liveClk" class="sync">● 01 Jan, 01:17 AM BST</span>
+<span id="liveClk" class="sync">● 01 Jan, 01:24 AM BST</span>
 </div>
 </div>
 <div id="m2Area" class="m2-box"></div>
@@ -171,16 +171,24 @@ if(parts.length>=2)return [parts[0].trim(),parts[1].trim()];
 return clean?[clean]:[];
 }
 
+const T1_SEC_SET=new Set(((MKT.team_specific_sections&&MKT.team_specific_sections.team_1)||[]).map(s=>String(s.name||"").trim().toLowerCase()));
+const T2_SEC_SET=new Set(((MKT.team_specific_sections&&MKT.team_specific_sections.team_2)||[]).map(s=>String(s.name||"").trim().toLowerCase()));
+
 function getPickSide(pickText,t1,t2){
 const p=String(pickText||"");
+const secName=p.split(":")[0].trim().toLowerCase();
+if(T1_SEC_SET.has(secName))return 1;
+if(T2_SEC_SET.has(secName))return 2;
 const low=p.toLowerCase();
 const l1=String(t1||"").toLowerCase();
 const l2=String(t2||"").toLowerCase();
 if(l1 && low.includes(l1) && (!l2 || !low.includes(l2)))return 1;
 if(l2 && low.includes(l2) && (!l1 || !low.includes(l1)))return 2;
-if(/\/team\s*1/i.test(p) || /(team\s*1|w1|total\s*1|total\s*runs\s*1|1st\s*team)/i.test(p))return 1;
-if(/\/team\s*2/i.test(p) || /(team\s*2|w2|total\s*2|total\s*runs\s*2|2nd\s*team)/i.test(p))return 2;
-return 2;
+if(/\/(?:team\s*1|w1)/i.test(p))return 1;
+if(/\/(?:team\s*2|w2)/i.test(p))return 2;
+if(/(?:team\s*1|w1|total\s*1|total\s*runs\s*1|1st\s*team)/i.test(p))return 1;
+if(/(?:team\s*2|w2|total\s*2|total\s*runs\s*2|2nd\s*team)/i.test(p))return 2;
+return 1;
 }
 
 function getMergedByTeam(){
