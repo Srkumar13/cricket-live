@@ -1,6 +1,49 @@
-# Saved Auto Batches (9)
+# Saved Auto Batches (10)
 
-## 1. 12 Hours • Triggered: 01 Jan, 01:45 AM BST (7 Cards)
+## 1. 12 Hours • Triggered: 01 Jan, 02:15 AM BST (5 Cards)
+
+### Card 1/5 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Team 1 Total Runs (3Way): First 10 Overs -` |
+| **Madhesh Province v Nepal Police Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Total: Over` |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `The Toss/ The Match: Team 2/Team 1` |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `1X2: W1` |
+
+### Card 2/5 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Brisbane Heat v Hobart Hurricanes** | Big Bash League [T20] | 01 Jan, 02:15 PM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `Total Runs 2: First 5 Overs Over` |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total: Over` |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total 1: Over` |
+
+### Card 3/5 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Brisbane Heat v Hobart Hurricanes** | Big Bash League [T20] | 01 Jan, 02:15 PM BST | `Total Runs 2: First 2 Overs Under` |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total: Under` |
+
+### Card 4/5 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Khan Research Laboratories v State Bank of Pakistan** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - No` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Team 1 Total Runs (3Way): First 6 Overs Or Fewer` |
+
+### Card 5/5 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Brisbane Heat v Hobart Hurricanes** | Big Bash League [T20] | 01 Jan, 02:15 PM BST | `Will There Be A Boundary In Over: Over (1) - No` |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 2 Total Runs (3Way): First 10 Overs Or Fewer` |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team To Win The Toss: Team 1` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Team To Win The Toss: Team 2` |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `Team 2, Will A Wicket Fall In Over: Over (2). A Wicket Be Taken - Yes` |
+
+---
+
+## 2. 12 Hours • Triggered: 01 Jan, 01:45 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -58,7 +101,7 @@
 
 ---
 
-## 2. 12 Hours • Triggered: 31 Dec, 11:00 PM BST (7 Cards)
+## 3. 12 Hours • Triggered: 31 Dec, 11:00 PM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -116,7 +159,7 @@
 
 ---
 
-## 3. 12 Hours • Triggered: 30 Dec, 10:00 AM BST (7 Cards)
+## 4. 12 Hours • Triggered: 30 Dec, 10:00 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -174,7 +217,7 @@
 
 ---
 
-## 4. 6 Hours • Triggered: 30 Dec, 08:15 AM BST (7 Cards)
+## 5. 6 Hours • Triggered: 30 Dec, 08:15 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -232,7 +275,7 @@
 
 ---
 
-## 5. 4 Hours • Triggered: 30 Dec, 08:00 AM BST (7 Cards)
+## 6. 4 Hours • Triggered: 30 Dec, 08:00 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -290,7 +333,7 @@
 
 ---
 
-## 6. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+## 7. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -348,7 +391,7 @@
 
 ---
 
-## 7. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+## 8. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -399,7 +442,7 @@
 
 ---
 
-## 8. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+## 9. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -450,7 +493,7 @@
 
 ---
 
-## 9. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+## 10. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |

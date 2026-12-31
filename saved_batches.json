@@ -1,5 +1,190 @@
 [
   {
+    "sig": "12h|29979585|29979660|29979825|29979855",
+    "bktId": "12h",
+    "bktLabel": "12 Hours",
+    "createdAt": "01 Jan, 02:15 AM BST",
+    "cards": [
+      {
+        "type": "5-fold accumulator",
+        "legs": [
+          {
+            "id": "company_development_gas_it_limited_markhor_oil_solutions_83276",
+            "title": "Markhor IT Solutions v Oil & Gas Development Company Limited",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798779600000,
+            "pick": "Will A 6 Be Hit In Over: In Over (1) - No"
+          },
+          {
+            "id": "apf_club_lumbini_nepal_province_83276",
+            "title": "Lumbini Province v Nepal APF Club",
+            "series": "Jay Trophy",
+            "format": "Test",
+            "startTs": 1798775100000,
+            "pick": "Team 1 Total Runs (3Way): First 10 Overs -"
+          },
+          {
+            "id": "club_madhesh_nepal_police_province_83276",
+            "title": "Madhesh Province v Nepal Police Club",
+            "series": "Jay Trophy",
+            "format": "Test",
+            "startTs": 1798775100000,
+            "pick": "Total: Over"
+          },
+          {
+            "id": "bank_citizens_walton_83277",
+            "title": "Citizens Bank v Walton",
+            "series": "BCB D3 Trophy",
+            "format": "T20",
+            "startTs": 1798789500000,
+            "pick": "The Toss/ The Match: Team 2/Team 1"
+          },
+          {
+            "id": "academy_ghani_hyderabad_kingsmen_83276",
+            "title": "Ghani v Hyderabad Kingsmen Academy",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798779600000,
+            "pick": "1X2: W1"
+          }
+        ]
+      },
+      {
+        "type": "4-fold accumulator",
+        "legs": [
+          {
+            "id": "brisbane_heat_hobart_hurricanes_83277",
+            "title": "Brisbane Heat v Hobart Hurricanes",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798791300000,
+            "pick": "Team 2 To Have A Boundary In Over: Over (1) - No"
+          },
+          {
+            "id": "bank_citizens_walton_83277",
+            "title": "Citizens Bank v Walton",
+            "series": "BCB D3 Trophy",
+            "format": "T20",
+            "startTs": 1798789500000,
+            "pick": "Total Runs 2: First 5 Overs Over"
+          },
+          {
+            "id": "gas_limited_northern_pakistan_pipelines_sui_television_83276",
+            "title": "Pakistan Television v Sui Northern Gas Pipelines Limited",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798779600000,
+            "pick": "Total: Over"
+          },
+          {
+            "id": "company_development_gas_it_limited_markhor_oil_solutions_83276",
+            "title": "Markhor IT Solutions v Oil & Gas Development Company Limited",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798779600000,
+            "pick": "Total 1: Over"
+          }
+        ]
+      },
+      {
+        "type": "Treble",
+        "legs": [
+          {
+            "id": "melbourne_renegades_sixers_sydney_83276",
+            "title": "Melbourne Renegades v Sydney Sixers",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798779600000,
+            "pick": "Team 2 To Have A Boundary In Over: Over (1) - No"
+          },
+          {
+            "id": "brisbane_heat_hobart_hurricanes_83277",
+            "title": "Brisbane Heat v Hobart Hurricanes",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798791300000,
+            "pick": "Total Runs 2: First 2 Overs Under"
+          },
+          {
+            "id": "academy_ghani_hyderabad_kingsmen_83276",
+            "title": "Ghani v Hyderabad Kingsmen Academy",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798779600000,
+            "pick": "Total: Under"
+          }
+        ]
+      },
+      {
+        "type": "Double",
+        "legs": [
+          {
+            "id": "bank_khan_laboratories_of_pakistan_research_state_83276",
+            "title": "Khan Research Laboratories v State Bank of Pakistan",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798779600000,
+            "pick": "Both Teams Will Score N Runs Each: Or More Runs Each - No"
+          },
+          {
+            "id": "apf_club_lumbini_nepal_province_83276",
+            "title": "Lumbini Province v Nepal APF Club",
+            "series": "Jay Trophy",
+            "format": "Test",
+            "startTs": 1798775100000,
+            "pick": "Team 1 Total Runs (3Way): First 6 Overs Or Fewer"
+          }
+        ]
+      },
+      {
+        "type": "5-fold accumulator",
+        "legs": [
+          {
+            "id": "brisbane_heat_hobart_hurricanes_83277",
+            "title": "Brisbane Heat v Hobart Hurricanes",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798791300000,
+            "pick": "Will There Be A Boundary In Over: Over (1) - No"
+          },
+          {
+            "id": "gas_limited_northern_pakistan_pipelines_sui_television_83276",
+            "title": "Pakistan Television v Sui Northern Gas Pipelines Limited",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798779600000,
+            "pick": "Team 2 Total Runs (3Way): First 10 Overs Or Fewer"
+          },
+          {
+            "id": "company_development_gas_it_limited_markhor_oil_solutions_83276",
+            "title": "Markhor IT Solutions v Oil & Gas Development Company Limited",
+            "series": "President's Cup",
+            "format": "ODI",
+            "startTs": 1798779600000,
+            "pick": "Team To Win The Toss: Team 1"
+          },
+          {
+            "id": "apf_club_lumbini_nepal_province_83276",
+            "title": "Lumbini Province v Nepal APF Club",
+            "series": "Jay Trophy",
+            "format": "Test",
+            "startTs": 1798775100000,
+            "pick": "Team To Win The Toss: Team 2"
+          },
+          {
+            "id": "bank_citizens_walton_83277",
+            "title": "Citizens Bank v Walton",
+            "series": "BCB D3 Trophy",
+            "format": "T20",
+            "startTs": 1798789500000,
+            "pick": "Team 2, Will A Wicket Fall In Over: Over (2). A Wicket Be Taken - Yes"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "sig": "12h|29979585|29979660|29979825",
     "bktId": "12h",
     "bktLabel": "12 Hours",
