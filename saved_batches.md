@@ -1,6 +1,216 @@
-# Saved Auto Batches (11)
+# Saved Auto Batches (15)
 
-## 1. 24 Hours • Triggered: 01 Jan, 05:00 AM BST (5 Cards)
+## 1. 24 Hours • Triggered: 01 Jan, 08:45 AM BST (6 Cards)
+
+### Card 1/6 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total 1: Under` |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `The Toss/ The Match: Team 2/Team 2` |
+| **Central Districts Women v Canterbury Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:00 AM BST | `The Toss/ The Match: Team 2/Team 2` |
+| **Northern Districts Women v Auckland Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:00 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Brisbane Heat v Hobart Hurricanes** | Big Bash League [T20] | 01 Jan, 02:15 PM BST | `Team 1, Will A Wicket Fall In Over: Over (2). A Wicket Be Taken - Yes` |
+
+### Card 2/6 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Central Districts v Canterbury** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - Yes` |
+| **Northern Districts v Auckland** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Total: Under` |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `The Toss/ The Match: Team 2/Team 1` |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `Team 2 Total Runs (3Way): First 15 Overs -` |
+
+### Card 3/6 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `Total: Over` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - Yes` |
+| **Brisbane Heat v Hobart Hurricanes** | Big Bash League [T20] | 01 Jan, 02:15 PM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+
+### Card 4/6 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Over, Total Runs Team 1: 6 - Over. Over` |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - No` |
+
+### Card 5/6 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 1 Total Runs (3Way): First 6 Overs Or Fewer` |
+| **Northern Districts v Auckland** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `The Toss/ The Match: Team 2/Team 1` |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team To Win The Toss: Team 2` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Total: Over` |
+| **Wellington Women v Otago Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:30 AM BST | `Total Runs 2: First 6 Overs Over` |
+
+### Card 6/6 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Wellington Women v Otago Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:30 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - Yes` |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Team 2 Total Runs (3Way): First 15 Overs Or Fewer` |
+| **Khan Research Laboratories v State Bank of Pakistan** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total 1: Over` |
+
+---
+
+## 2. 12 Hours • Triggered: 01 Jan, 06:45 AM BST (7 Cards)
+
+### Card 1/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Brisbane Heat v Hobart Hurricanes** | Big Bash League [T20] | 01 Jan, 02:15 PM BST | `Total: Over` |
+| **Blue Star v Seven Rings** | BCB D3 Trophy [T20] | 01 Jan, 06:45 PM BST | `Team 1 Total Runs (3Way): First 15 Overs Or More` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Total Runs 2: First 5 Overs Over` |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `1X2: W2` |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 1, Will A Wicket Fall In Over: Over (1). A Wicket Be Taken - Yes` |
+
+### Card 2/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `1X2: W1` |
+| **Brisbane Heat v Hobart Hurricanes** | Big Bash League [T20] | 01 Jan, 02:15 PM BST | `Team To Win The Toss: Team 1` |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Over, Total Runs Team 1: 1 - Over. Over` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Team Wins: W2` |
+
+### Card 3/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 2 Total Runs (3Way): First 10 Overs -` |
+| **Blue Star v Seven Rings** | BCB D3 Trophy [T20] | 01 Jan, 06:45 PM BST | `The Toss/ The Match: Team 2/Team 1` |
+| **Brisbane Heat v Hobart Hurricanes** | Big Bash League [T20] | 01 Jan, 02:15 PM BST | `Total 1: Over` |
+
+### Card 4/7 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Will There Be A Boundary In Over: Over (1) - Yes` |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Over, Total Runs Team 2: 4 - Over. Over` |
+
+### Card 5/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 1 Total Runs (3Way): First 10 Overs -` |
+| **Khan Research Laboratories v State Bank of Pakistan** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total 2: Under` |
+| **Madhesh Province v Nepal Police Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Total: Over` |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Will There Be A Boundary In Over: Over (1) - Yes` |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `Team 2, Will A Wicket Fall In Over: Over (2). A Wicket Be Taken - Yes` |
+
+### Card 6/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Brisbane Heat v Hobart Hurricanes** | Big Bash League [T20] | 01 Jan, 02:15 PM BST | `Team 2, Will A Wicket Fall In Over: Over (6). A Wicket Be Taken - No` |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - Yes` |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `Team 2 Total Runs (3Way): First 10 Overs Or Fewer` |
+
+### Card 7/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `1X2: W1` |
+| **Madhesh Province v Nepal Police Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - No` |
+
+---
+
+## 3. 6 Hours • Triggered: 01 Jan, 07:45 AM BST (7 Cards)
+
+### Card 1/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Madhesh Province v Nepal Police Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Team 1 Total Runs (3Way): First 10 Overs -` |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total 2: Over` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Total Runs 1: First 5 Overs Over` |
+| **Khan Research Laboratories v State Bank of Pakistan** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 2, Will A Wicket Fall In Over: Over (4). A Wicket Be Taken - Yes` |
+
+### Card 2/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `1X2: W2` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `1X2: W1` |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total 2: Under` |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Total: Over` |
+
+### Card 3/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `1X2: W1` |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `1X2: W1` |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 1 Total Runs (3Way): First 15 Overs -` |
+
+### Card 4/7 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Total Runs 2: First 8 Overs Over` |
+
+### Card 5/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Total Runs 2: First 8 Overs Under` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Total: Over` |
+| **Madhesh Province v Nepal Police Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Total: Over` |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 1, Will A Wicket Fall In Over: Over (1). A Wicket Be Taken - No` |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `1X2: W2` |
+
+### Card 6/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `1X2: W1` |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Total 2: Under` |
+| **Madhesh Province v Nepal Police Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Total 1: Over` |
+| **Khan Research Laboratories v State Bank of Pakistan** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total: Over` |
+
+### Card 7/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Team 1 Total Runs (3Way): First 10 Overs Or More` |
+| **Citizens Bank v Walton** | BCB D3 Trophy [T20] | 01 Jan, 01:45 PM BST | `Will A 6 Be Hit In Over: In Over (1) - Yes` |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Over, Total Runs Team 2: 5 - Over. Over` |
+
+---
+
+## 4. 4 Hours • Triggered: 01 Jan, 07:00 AM BST (5 Cards)
+
+### Card 1/5 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total Runs 1: First 6 Overs Under` |
+| **Khan Research Laboratories v State Bank of Pakistan** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 1, Will A Wicket Fall In Over: Over (2). A Wicket Be Taken - No` |
+| **Madhesh Province v Nepal Police Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Total 2: Over` |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Team Wins: W1` |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `The Toss/ The Match: Team 2/Team 1` |
+
+### Card 2/5 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Madhesh Province v Nepal Police Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Team 2, Will A Wicket Fall In Over: Over (3). A Wicket Be Taken - Yes` |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Total Runs 1: First 3 Overs Over` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `1X2: X` |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total 2: Under` |
+
+### Card 3/5 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Madhesh Province v Nepal Police Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Total 2: Under` |
+| **Khan Research Laboratories v State Bank of Pakistan** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 1, Will A Wicket Fall In Over: Over (2). A Wicket Be Taken - No` |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Over, Total Runs Team 1: 1 - Over. Over` |
+
+### Card 4/5 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Melbourne Renegades v Sydney Sixers** | Big Bash League [T20] | 01 Jan, 11:00 AM BST | `Will There Be A Boundary In Over: Over (1) - Yes` |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Will A 6 Be Hit In Over: In Over (1) - Yes` |
+
+### Card 5/5 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Ghani v Hyderabad Kingsmen Academy** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Khan Research Laboratories v State Bank of Pakistan** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Will A 6 Be Hit In Over: In Over (1) - No` |
+| **Pakistan Television v Sui Northern Gas Pipelines Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Total Runs 1: First 3 Overs Under` |
+| **Markhor IT Solutions v Oil & Gas Development Company Limited** | President's Cup [ODI] | 01 Jan, 11:00 AM BST | `Team 1 Total Runs (3Way): First 10 Overs Or Fewer` |
+| **Lumbini Province v Nepal APF Club** | Jay Trophy [Test] | 01 Jan, 09:45 AM BST | `Over, Total Runs Team 2: 1 - Over. Over` |
+
+---
+
+## 5. 24 Hours • Triggered: 01 Jan, 05:00 AM BST (5 Cards)
 
 ### Card 1/5 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -43,7 +253,7 @@
 
 ---
 
-## 2. 12 Hours • Triggered: 01 Jan, 02:15 AM BST (5 Cards)
+## 6. 12 Hours • Triggered: 01 Jan, 02:15 AM BST (5 Cards)
 
 ### Card 1/5 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -86,7 +296,7 @@
 
 ---
 
-## 3. 12 Hours • Triggered: 01 Jan, 01:45 AM BST (7 Cards)
+## 7. 12 Hours • Triggered: 01 Jan, 01:45 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -144,7 +354,7 @@
 
 ---
 
-## 4. 12 Hours • Triggered: 31 Dec, 11:00 PM BST (7 Cards)
+## 8. 12 Hours • Triggered: 31 Dec, 11:00 PM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -202,7 +412,7 @@
 
 ---
 
-## 5. 12 Hours • Triggered: 30 Dec, 10:00 AM BST (7 Cards)
+## 9. 12 Hours • Triggered: 30 Dec, 10:00 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -260,7 +470,7 @@
 
 ---
 
-## 6. 6 Hours • Triggered: 30 Dec, 08:15 AM BST (7 Cards)
+## 10. 6 Hours • Triggered: 30 Dec, 08:15 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -318,7 +528,7 @@
 
 ---
 
-## 7. 4 Hours • Triggered: 30 Dec, 08:00 AM BST (7 Cards)
+## 11. 4 Hours • Triggered: 30 Dec, 08:00 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -376,7 +586,7 @@
 
 ---
 
-## 8. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+## 12. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -434,7 +644,7 @@
 
 ---
 
-## 9. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+## 13. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -485,7 +695,7 @@
 
 ---
 
-## 10. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+## 14. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -536,7 +746,7 @@
 
 ---
 
-## 11. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+## 15. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
