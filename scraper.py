@@ -455,6 +455,15 @@ if(t2L && t2L!=="team 2" && low.indexOf(t2L)!==-1 && low.indexOf(t1L)===-1)retur
 return 0;
 }}
 
+function isMainTimeBatch(bt,legStartTs){{
+if(!bt || !bt.sig || !legStartTs)return true;
+const parts=String(bt.sig).split("|").slice(1).map(Number).filter(n=>!isNaN(n));
+if(!parts.length)return true;
+const maxMin=Math.max(...parts);
+const legMin=Math.floor(legStartTs/60000);
+return Math.abs(maxMin-legMin)<=15;
+}}
+
 function getMergedByTeam(){{
 const map=new Map();
 savedBatches.forEach((bt,bIdx)=>{{
@@ -462,6 +471,7 @@ savedBatches.forEach((bt,bIdx)=>{{
 const legs=c.legs||[];
 const seenTeamsInCard=new Set();
 legs.forEach(l=>{{
+if(!isMainTimeBatch(bt,l.startTs))return;
 const teams=extractTeamsJs(l.title);
 teams.forEach(tName=>{{
 const tKey=tName.toLowerCase();
@@ -475,7 +485,8 @@ if(!tObj.bktMap.has(bt.bktId)){{
 tObj.bktMap.set(bt.bktId,{{bktId:bt.bktId,bktLabel:bt.bktLabel,ord:bktOrder(bt.bktId),cards:[],seenSigs:new Set()}});
 }}
 const bGrp=tObj.bktMap.get(bt.bktId);
-const teamLegs=legs.filter(x=>extractTeamsJs(x.title).some(tn=>tn.toLowerCase()===tKey));
+const teamLegs=legs.filter(x=>isMainTimeBatch(bt,x.startTs) && extractTeamsJs(x.title).some(tn=>tn.toLowerCase()===tKey));
+if(!teamLegs.length)return;
 const cardSig=teamLegs.map(x=>`${{x.title.toLowerCase()}}|${{Math.floor(x.startTs/60000)}}|${{x.pick.toLowerCase()}}`).join("||");
 if(bGrp.seenSigs.has(cardSig))return;
 bGrp.seenSigs.add(cardSig);
