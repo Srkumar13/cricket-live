@@ -1,5 +1,190 @@
 [
   {
+    "sig": "12h|29980740|29980770|29980965|29980980",
+    "bktId": "12h",
+    "bktLabel": "12 Hours",
+    "createdAt": "01 Jan, 09:00 PM BST",
+    "cards": [
+      {
+        "type": "5-fold accumulator",
+        "legs": [
+          {
+            "id": "canterbury_central_districts_83280",
+            "title": "Central Districts v Canterbury",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "Will There Be A Boundary In Over: Over (1) - No"
+          },
+          {
+            "id": "otago_wellington_83279",
+            "title": "Wellington Women v Otago Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798846200000,
+            "pick": "Team 2 Total Runs (3Way): First 15 Overs Or Fewer"
+          },
+          {
+            "id": "mumbai_pradesh_uttar_83280",
+            "title": "Mumbai v Uttar Pradesh",
+            "series": "Vijay Hazare Trophy",
+            "format": "ODI",
+            "startTs": 1798858800000,
+            "pick": "Over, Total Runs Team 1: 5 - Over. Over"
+          },
+          {
+            "id": "chhattisgarh_vidarbha_83280",
+            "title": "Vidarbha v Chhattisgarh",
+            "series": "Vijay Hazare Trophy",
+            "format": "ODI",
+            "startTs": 1798858800000,
+            "pick": "Team 1 Total Runs (3Way): First 10 Overs -"
+          },
+          {
+            "id": "canterbury_central_districts_83279",
+            "title": "Central Districts Women v Canterbury Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "Will There Be A Boundary In Over: Over (1) - Yes"
+          }
+        ]
+      },
+      {
+        "type": "4-fold accumulator",
+        "legs": [
+          {
+            "id": "chhattisgarh_vidarbha_83280",
+            "title": "Vidarbha v Chhattisgarh",
+            "series": "Vijay Hazare Trophy",
+            "format": "ODI",
+            "startTs": 1798858800000,
+            "pick": "Total Runs 2: First 10 Overs Over"
+          },
+          {
+            "id": "otago_wellington_83279",
+            "title": "Wellington Women v Otago Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798846200000,
+            "pick": "Team 2 To Have A Boundary In Over: Over (1) - Yes"
+          },
+          {
+            "id": "canterbury_central_districts_83280",
+            "title": "Central Districts v Canterbury",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "Over, Total Runs Team 1: 2 - Over. Under"
+          },
+          {
+            "id": "auckland_districts_northern_83280",
+            "title": "Northern Districts v Auckland",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "Team 1 Total Runs (3Way): First 6 Overs Or More"
+          }
+        ]
+      },
+      {
+        "type": "Treble",
+        "legs": [
+          {
+            "id": "chhattisgarh_vidarbha_83280",
+            "title": "Vidarbha v Chhattisgarh",
+            "series": "Vijay Hazare Trophy",
+            "format": "ODI",
+            "startTs": 1798858800000,
+            "pick": "Team 2 To Have A Boundary In Over: Over (1) - No"
+          },
+          {
+            "id": "mumbai_pradesh_uttar_83280",
+            "title": "Mumbai v Uttar Pradesh",
+            "series": "Vijay Hazare Trophy",
+            "format": "ODI",
+            "startTs": 1798858800000,
+            "pick": "Total Runs 1: First 10 Overs Under"
+          },
+          {
+            "id": "otago_wellington_83279",
+            "title": "Wellington Women v Otago Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798846200000,
+            "pick": "Total 2: Over"
+          }
+        ]
+      },
+      {
+        "type": "Double",
+        "legs": [
+          {
+            "id": "auckland_districts_northern_83279",
+            "title": "Northern Districts Women v Auckland Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "Total 2: Under"
+          },
+          {
+            "id": "auckland_districts_northern_83280",
+            "title": "Northern Districts v Auckland",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "Team To Win The Toss: Team 1"
+          }
+        ]
+      },
+      {
+        "type": "5-fold accumulator",
+        "legs": [
+          {
+            "id": "auckland_districts_northern_83279",
+            "title": "Northern Districts Women v Auckland Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "Over, Total Runs Team 2: 5 - Over. Over"
+          },
+          {
+            "id": "auckland_districts_northern_83280",
+            "title": "Northern Districts v Auckland",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "Team 1, Will A Wicket Fall In Over: Over (2). A Wicket Be Taken - Yes"
+          },
+          {
+            "id": "canterbury_central_districts_83280",
+            "title": "Central Districts v Canterbury",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "1X2: W1"
+          },
+          {
+            "id": "canterbury_central_districts_83279",
+            "title": "Central Districts Women v Canterbury Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "Total 1: Over"
+          },
+          {
+            "id": "chhattisgarh_vidarbha_83280",
+            "title": "Vidarbha v Chhattisgarh",
+            "series": "Vijay Hazare Trophy",
+            "format": "ODI",
+            "startTs": 1798858800000,
+            "pick": "Will A 6 Be Hit In Over: In Over (1) - No"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "sig": "24h|29980125|29980740|29980770|29980965|29980995|29981010|29981295",
     "bktId": "24h",
     "bktLabel": "24 Hours",
