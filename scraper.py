@@ -195,7 +195,7 @@ def process_auto_slips_py(matches, cfg, now_ms):
     counts = m2.get("card_counts") or [5, 6, 7]
     seq_base = m2.get("fold_sequence_desc") or [5, 4, 3, 2, 5, 4, 3]
     existing_sigs = {b.get("sig") for b in batches if b.get("sig")}
-    win_ms = 120 * 60 * 1000
+    win_ms = 30 * 60 * 1000
 
     for bkt in bkts:
         target_ms = bkt["max_hours"] * 3600000
@@ -392,7 +392,7 @@ return batch;
 
 function checkExactTriggers(now){{
 const bkts=M2.time_buckets||[];
-const tol=Math.max((M2.trigger_tolerance_seconds||2)*1000, 30*60*1000);
+const tol=(M2.trigger_tolerance_seconds||2)*1000;
 let changed=false;
 bkts.forEach(bkt=>{{
 const targetMs=bkt.max_hours*3600000;
@@ -487,16 +487,13 @@ bGrp.cards.forEach(it=>{{
 (it.legs||[]).forEach(l=>{{
 const mKey=`${{l.title.toLowerCase()}}|${{Math.floor(l.startTs/60000)}}`;
 if(!matchMap.has(mKey)){{
-matchMap.set(mKey,{{title:l.title,series:l.series,format:l.format||"Cricket",startTs:l.startTs,picks:[],pickMap:new Map()}});
+matchMap.set(mKey,{{title:l.title,series:l.series,format:l.format||"Cricket",startTs:l.startTs,picks:[],seenPicks:new Set()}});
 }}
 const mObj=matchMap.get(mKey);
 const pKey=l.pick.toLowerCase();
-if(!mObj.pickMap.has(pKey)){{
-const pObj={{text:l.pick,count:1}};
-mObj.pickMap.set(pKey,pObj);
-mObj.picks.push(pObj);
-}}else{{
-mObj.pickMap.get(pKey).count+=1;
+if(!mObj.seenPicks.has(pKey)){{
+mObj.seenPicks.add(pKey);
+mObj.picks.push(l.pick);
 }}
 }});
 }});
@@ -504,7 +501,7 @@ const cardsHtml=`<div class="stack-col">`+[...matchMap.values()].map(mObj=>`
 <div class="s-card">
 <div class="s-mt">${{mObj.title}}</div>
 <div class="s-sub">${{mObj.series}} [${{mObj.format}}] • ${{fmtT(mObj.startTs)}}</div>
-<div class="clean-picks">${{mObj.picks.map(p=>`<div class="s-pick">${{p.text}}${{p.count>1?` (${{p.count}}x)`:""}}</div>`).join("")}}</div>
+<div class="clean-picks">${{mObj.picks.map(p=>`<div class="s-pick">${{p}}</div>`).join("")}}</div>
 </div>`).join("")+`</div>`;
 return `<div class="bkt-sub"><div class="bkt-sub-hdr"><span class="grp-tag">${{bGrp.bktLabel}}</span><span class="s-cnt">${{bGrp.cards.length}} Cards</span></div>${{cardsHtml}}</div>`;
 }}).join("");
