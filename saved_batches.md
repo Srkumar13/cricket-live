@@ -1,6 +1,49 @@
-# Saved Auto Batches (18)
+# Saved Auto Batches (19)
 
-## 1. 12 Hours • Triggered: 01 Jan, 09:15 PM BST (5 Cards)
+## 1. 4 Hours • Triggered: 02 Jan, 05:00 AM BST (5 Cards)
+
+### Card 1/5 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Central Districts v Canterbury** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Team 2, Will A Wicket Fall In Over: Over (3). A Wicket Be Taken - Yes` |
+| **Vidarbha v Chhattisgarh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:00 AM BST | `Will There Be A Boundary In Over: Over (1) - No` |
+| **Northern Districts v Auckland** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Team 1, Will A Wicket Fall In Over: Over (6). A Wicket Be Taken - Yes` |
+| **Wellington Women v Otago Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:30 AM BST | `1X2: W1` |
+| **Mumbai v Uttar Pradesh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:00 AM BST | `Team 2 Total Runs (3Way): First 10 Overs Or Fewer` |
+
+### Card 2/5 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Wellington Women v Otago Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:30 AM BST | `Team 1 Total Runs (3Way): First 6 Overs Or Fewer` |
+| **Vidarbha v Chhattisgarh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:00 AM BST | `Team 2 Total Runs (3Way): First 6 Overs -` |
+| **Northern Districts v Auckland** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Total Runs 2: First 5 Overs Under` |
+| **Mumbai v Uttar Pradesh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:00 AM BST | `Total 2: Under` |
+
+### Card 3/5 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Vidarbha v Chhattisgarh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:00 AM BST | `Over, Total Runs Team 1: 4 - Over. Over` |
+| **Central Districts v Canterbury** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Will A 6 Be Hit In Over: In Over (1) - Yes` |
+| **Wellington Women v Otago Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:30 AM BST | `Team To Win The Toss: Team 2` |
+
+### Card 4/5 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Mumbai v Uttar Pradesh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:00 AM BST | `Team 1 To Have A Boundary In Over: Over (1) - No` |
+| **Central Districts v Canterbury** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `The Toss/ The Match: Team 1/Team 1` |
+
+### Card 5/5 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Mumbai v Uttar Pradesh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:00 AM BST | `Team 2, Will A Wicket Fall In Over: Over (5). A Wicket Be Taken - No` |
+| **Northern Districts v Auckland** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Team 1 Total Runs (3Way): First 15 Overs Or More` |
+| **Central Districts v Canterbury** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Team 2, Will A Wicket Fall In Over: Over (5). A Wicket Be Taken - Yes` |
+| **Wellington Women v Otago Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:30 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - Yes` |
+| **Vidarbha v Chhattisgarh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:00 AM BST | `Total 2: Under` |
+
+---
+
+## 2. 12 Hours • Triggered: 01 Jan, 09:15 PM BST (5 Cards)
 
 ### Card 1/5 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -43,7 +86,7 @@
 
 ---
 
-## 2. 12 Hours • Triggered: 01 Jan, 09:00 PM BST (5 Cards)
+## 3. 12 Hours • Triggered: 01 Jan, 09:00 PM BST (5 Cards)
 
 ### Card 1/5 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -86,7 +129,7 @@
 
 ---
 
-## 3. 24 Hours • Triggered: 01 Jan, 02:15 PM BST (7 Cards)
+## 4. 24 Hours • Triggered: 01 Jan, 02:15 PM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -144,7 +187,7 @@
 
 ---
 
-## 4. 24 Hours • Triggered: 01 Jan, 08:45 AM BST (6 Cards)
+## 5. 24 Hours • Triggered: 01 Jan, 08:45 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -195,7 +238,7 @@
 
 ---
 
-## 5. 12 Hours • Triggered: 01 Jan, 06:45 AM BST (7 Cards)
+## 6. 12 Hours • Triggered: 01 Jan, 06:45 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -253,7 +296,7 @@
 
 ---
 
-## 6. 6 Hours • Triggered: 01 Jan, 07:45 AM BST (7 Cards)
+## 7. 6 Hours • Triggered: 01 Jan, 07:45 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -311,7 +354,7 @@
 
 ---
 
-## 7. 4 Hours • Triggered: 01 Jan, 07:00 AM BST (5 Cards)
+## 8. 4 Hours • Triggered: 01 Jan, 07:00 AM BST (5 Cards)
 
 ### Card 1/5 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -354,7 +397,7 @@
 
 ---
 
-## 8. 24 Hours • Triggered: 01 Jan, 05:00 AM BST (5 Cards)
+## 9. 24 Hours • Triggered: 01 Jan, 05:00 AM BST (5 Cards)
 
 ### Card 1/5 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -397,7 +440,7 @@
 
 ---
 
-## 9. 12 Hours • Triggered: 01 Jan, 02:15 AM BST (5 Cards)
+## 10. 12 Hours • Triggered: 01 Jan, 02:15 AM BST (5 Cards)
 
 ### Card 1/5 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -440,7 +483,7 @@
 
 ---
 
-## 10. 12 Hours • Triggered: 01 Jan, 01:45 AM BST (7 Cards)
+## 11. 12 Hours • Triggered: 01 Jan, 01:45 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -498,7 +541,7 @@
 
 ---
 
-## 11. 12 Hours • Triggered: 31 Dec, 11:00 PM BST (7 Cards)
+## 12. 12 Hours • Triggered: 31 Dec, 11:00 PM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -556,7 +599,7 @@
 
 ---
 
-## 12. 12 Hours • Triggered: 30 Dec, 10:00 AM BST (7 Cards)
+## 13. 12 Hours • Triggered: 30 Dec, 10:00 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -614,7 +657,7 @@
 
 ---
 
-## 13. 6 Hours • Triggered: 30 Dec, 08:15 AM BST (7 Cards)
+## 14. 6 Hours • Triggered: 30 Dec, 08:15 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -672,7 +715,7 @@
 
 ---
 
-## 14. 4 Hours • Triggered: 30 Dec, 08:00 AM BST (7 Cards)
+## 15. 4 Hours • Triggered: 30 Dec, 08:00 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -730,7 +773,7 @@
 
 ---
 
-## 15. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+## 16. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -788,7 +831,7 @@
 
 ---
 
-## 16. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+## 17. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -839,7 +882,7 @@
 
 ---
 
-## 17. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+## 18. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -890,7 +933,7 @@
 
 ---
 
-## 18. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+## 19. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
