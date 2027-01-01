@@ -1,5 +1,256 @@
 [
   {
+    "sig": "24h|29980125|29980740|29980770|29980965|29980995|29981010|29981295",
+    "bktId": "24h",
+    "bktLabel": "24 Hours",
+    "createdAt": "01 Jan, 02:15 PM BST",
+    "cards": [
+      {
+        "type": "5-fold accumulator",
+        "legs": [
+          {
+            "id": "auckland_districts_northern_83280",
+            "title": "Northern Districts v Auckland",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "Team Wins: W2"
+          },
+          {
+            "id": "chhattisgarh_vidarbha_83280",
+            "title": "Vidarbha v Chhattisgarh",
+            "series": "Vijay Hazare Trophy",
+            "format": "ODI",
+            "startTs": 1798860600000,
+            "pick": "Total Runs 1: First 5 Overs Over"
+          },
+          {
+            "id": "otago_wellington_83279",
+            "title": "Wellington Women v Otago Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798846200000,
+            "pick": "Over, Total Runs Team 2: 3 - Over. Over"
+          },
+          {
+            "id": "canterbury_central_districts_83279",
+            "title": "Central Districts Women v Canterbury Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "Total Runs 2: First 3 Overs Under"
+          },
+          {
+            "id": "canterbury_central_districts_83280",
+            "title": "Central Districts v Canterbury",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "Over, Total Runs Team 1: 5 - Over. Under"
+          }
+        ]
+      },
+      {
+        "type": "4-fold accumulator",
+        "legs": [
+          {
+            "id": "auckland_districts_northern_83280",
+            "title": "Northern Districts v Auckland",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "Total Runs 2: First 3 Overs Over"
+          },
+          {
+            "id": "otago_wellington_83280",
+            "title": "Wellington v Otago",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798859700000,
+            "pick": "Team 2 Total Runs (3Way): First 15 Overs Or Fewer"
+          },
+          {
+            "id": "canterbury_central_districts_83279",
+            "title": "Central Districts Women v Canterbury Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "Total 2: Over"
+          },
+          {
+            "id": "blue_rings_seven_star_83278",
+            "title": "Blue Star v Seven Rings",
+            "series": "BCB D3 Trophy",
+            "format": "T20",
+            "startTs": 1798807500000,
+            "pick": "1X2: W2"
+          }
+        ]
+      },
+      {
+        "type": "Treble",
+        "legs": [
+          {
+            "id": "auckland_districts_northern_83279",
+            "title": "Northern Districts Women v Auckland Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "Over, Total Runs Team 2: 4 - Over. Over"
+          },
+          {
+            "id": "perth_scorchers_sydney_thunder_83281",
+            "title": "Sydney Thunder v Perth Scorchers",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798877700000,
+            "pick": "Total Runs 2: First 10 Overs Over"
+          },
+          {
+            "id": "canterbury_central_districts_83279",
+            "title": "Central Districts Women v Canterbury Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "Total Runs 1: First 10 Overs Under"
+          }
+        ]
+      },
+      {
+        "type": "Double",
+        "legs": [
+          {
+            "id": "perth_scorchers_sydney_thunder_83281",
+            "title": "Sydney Thunder v Perth Scorchers",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798877700000,
+            "pick": "Team Wins: W1"
+          },
+          {
+            "id": "chhattisgarh_vidarbha_83280",
+            "title": "Vidarbha v Chhattisgarh",
+            "series": "Vijay Hazare Trophy",
+            "format": "ODI",
+            "startTs": 1798860600000,
+            "pick": "Both Teams Will Score N Runs Each: Or More Runs Each - Yes"
+          }
+        ]
+      },
+      {
+        "type": "5-fold accumulator",
+        "legs": [
+          {
+            "id": "canterbury_central_districts_83279",
+            "title": "Central Districts Women v Canterbury Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "Total 2: Under"
+          },
+          {
+            "id": "auckland_districts_northern_83279",
+            "title": "Northern Districts Women v Auckland Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "The Toss/ The Match: Team 1/Team 1"
+          },
+          {
+            "id": "otago_wellington_83280",
+            "title": "Wellington v Otago",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798859700000,
+            "pick": "Team 1 Total Runs (3Way): First 10 Overs -"
+          },
+          {
+            "id": "auckland_districts_northern_83280",
+            "title": "Northern Districts v Auckland",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "Team 2 To Have A Boundary In Over: Over (1) - No"
+          },
+          {
+            "id": "chhattisgarh_vidarbha_83280",
+            "title": "Vidarbha v Chhattisgarh",
+            "series": "Vijay Hazare Trophy",
+            "format": "ODI",
+            "startTs": 1798860600000,
+            "pick": "Total: Over"
+          }
+        ]
+      },
+      {
+        "type": "4-fold accumulator",
+        "legs": [
+          {
+            "id": "perth_scorchers_sydney_thunder_83281",
+            "title": "Sydney Thunder v Perth Scorchers",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798877700000,
+            "pick": "Team 2 To Have A Boundary In Over: Over (1) - No"
+          },
+          {
+            "id": "chhattisgarh_vidarbha_83280",
+            "title": "Vidarbha v Chhattisgarh",
+            "series": "Vijay Hazare Trophy",
+            "format": "ODI",
+            "startTs": 1798860600000,
+            "pick": "Total Runs 2: First 2 Overs Over"
+          },
+          {
+            "id": "otago_wellington_83280",
+            "title": "Wellington v Otago",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798859700000,
+            "pick": "Total 2: Under"
+          },
+          {
+            "id": "canterbury_central_districts_83279",
+            "title": "Central Districts Women v Canterbury Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798844400000,
+            "pick": "Team 2 To Have A Boundary In Over: Over (1) - Yes"
+          }
+        ]
+      },
+      {
+        "type": "Treble",
+        "legs": [
+          {
+            "id": "otago_wellington_83279",
+            "title": "Wellington Women v Otago Women",
+            "series": "New Zealand Cricket Women's Twenty20",
+            "format": "T20",
+            "startTs": 1798846200000,
+            "pick": "Total: Over"
+          },
+          {
+            "id": "canterbury_central_districts_83280",
+            "title": "Central Districts v Canterbury",
+            "series": "New Zealand Domestic Twenty20",
+            "format": "T20",
+            "startTs": 1798857900000,
+            "pick": "Over, Total Runs Team 1: 5 - Over. Over"
+          },
+          {
+            "id": "perth_scorchers_sydney_thunder_83281",
+            "title": "Sydney Thunder v Perth Scorchers",
+            "series": "Big Bash League",
+            "format": "T20",
+            "startTs": 1798877700000,
+            "pick": "Over, Total Runs Team 2: 4 - Over. Under"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "sig": "24h|29979585|29979660|29979825|29979855|29980125|29980740|29980770|29980965",
     "bktId": "24h",
     "bktLabel": "24 Hours",

@@ -1,6 +1,64 @@
-# Saved Auto Batches (15)
+# Saved Auto Batches (16)
 
-## 1. 24 Hours • Triggered: 01 Jan, 08:45 AM BST (6 Cards)
+## 1. 24 Hours • Triggered: 01 Jan, 02:15 PM BST (7 Cards)
+
+### Card 1/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Northern Districts v Auckland** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Team Wins: W2` |
+| **Vidarbha v Chhattisgarh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:30 AM BST | `Total Runs 1: First 5 Overs Over` |
+| **Wellington Women v Otago Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:30 AM BST | `Over, Total Runs Team 2: 3 - Over. Over` |
+| **Central Districts Women v Canterbury Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:00 AM BST | `Total Runs 2: First 3 Overs Under` |
+| **Central Districts v Canterbury** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Over, Total Runs Team 1: 5 - Over. Under` |
+
+### Card 2/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Northern Districts v Auckland** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Total Runs 2: First 3 Overs Over` |
+| **Wellington v Otago** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 09:15 AM BST | `Team 2 Total Runs (3Way): First 15 Overs Or Fewer` |
+| **Central Districts Women v Canterbury Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:00 AM BST | `Total 2: Over` |
+| **Blue Star v Seven Rings** | BCB D3 Trophy [T20] | 01 Jan, 06:45 PM BST | `1X2: W2` |
+
+### Card 3/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Northern Districts Women v Auckland Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:00 AM BST | `Over, Total Runs Team 2: 4 - Over. Over` |
+| **Sydney Thunder v Perth Scorchers** | Big Bash League [T20] | 02 Jan, 02:15 PM BST | `Total Runs 2: First 10 Overs Over` |
+| **Central Districts Women v Canterbury Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:00 AM BST | `Total Runs 1: First 10 Overs Under` |
+
+### Card 4/7 — Double
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Sydney Thunder v Perth Scorchers** | Big Bash League [T20] | 02 Jan, 02:15 PM BST | `Team Wins: W1` |
+| **Vidarbha v Chhattisgarh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:30 AM BST | `Both Teams Will Score N Runs Each: Or More Runs Each - Yes` |
+
+### Card 5/7 — 5-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Central Districts Women v Canterbury Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:00 AM BST | `Total 2: Under` |
+| **Northern Districts Women v Auckland Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:00 AM BST | `The Toss/ The Match: Team 1/Team 1` |
+| **Wellington v Otago** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 09:15 AM BST | `Team 1 Total Runs (3Way): First 10 Overs -` |
+| **Northern Districts v Auckland** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Vidarbha v Chhattisgarh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:30 AM BST | `Total: Over` |
+
+### Card 6/7 — 4-fold accumulator
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Sydney Thunder v Perth Scorchers** | Big Bash League [T20] | 02 Jan, 02:15 PM BST | `Team 2 To Have A Boundary In Over: Over (1) - No` |
+| **Vidarbha v Chhattisgarh** | Vijay Hazare Trophy [ODI] | 02 Jan, 09:30 AM BST | `Total Runs 2: First 2 Overs Over` |
+| **Wellington v Otago** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 09:15 AM BST | `Total 2: Under` |
+| **Central Districts Women v Canterbury Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:00 AM BST | `Team 2 To Have A Boundary In Over: Over (1) - Yes` |
+
+### Card 7/7 — Treble
+| Match | Series & Format | Start Time | Pick |
+| :--- | :--- | :--- | :--- |
+| **Wellington Women v Otago Women** | New Zealand Cricket Women's Twenty20 [T20] | 02 Jan, 05:30 AM BST | `Total: Over` |
+| **Central Districts v Canterbury** | New Zealand Domestic Twenty20 [T20] | 02 Jan, 08:45 AM BST | `Over, Total Runs Team 1: 5 - Over. Over` |
+| **Sydney Thunder v Perth Scorchers** | Big Bash League [T20] | 02 Jan, 02:15 PM BST | `Over, Total Runs Team 2: 4 - Over. Under` |
+
+---
+
+## 2. 24 Hours • Triggered: 01 Jan, 08:45 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -51,7 +109,7 @@
 
 ---
 
-## 2. 12 Hours • Triggered: 01 Jan, 06:45 AM BST (7 Cards)
+## 3. 12 Hours • Triggered: 01 Jan, 06:45 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -109,7 +167,7 @@
 
 ---
 
-## 3. 6 Hours • Triggered: 01 Jan, 07:45 AM BST (7 Cards)
+## 4. 6 Hours • Triggered: 01 Jan, 07:45 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -167,7 +225,7 @@
 
 ---
 
-## 4. 4 Hours • Triggered: 01 Jan, 07:00 AM BST (5 Cards)
+## 5. 4 Hours • Triggered: 01 Jan, 07:00 AM BST (5 Cards)
 
 ### Card 1/5 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -210,7 +268,7 @@
 
 ---
 
-## 5. 24 Hours • Triggered: 01 Jan, 05:00 AM BST (5 Cards)
+## 6. 24 Hours • Triggered: 01 Jan, 05:00 AM BST (5 Cards)
 
 ### Card 1/5 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -253,7 +311,7 @@
 
 ---
 
-## 6. 12 Hours • Triggered: 01 Jan, 02:15 AM BST (5 Cards)
+## 7. 12 Hours • Triggered: 01 Jan, 02:15 AM BST (5 Cards)
 
 ### Card 1/5 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -296,7 +354,7 @@
 
 ---
 
-## 7. 12 Hours • Triggered: 01 Jan, 01:45 AM BST (7 Cards)
+## 8. 12 Hours • Triggered: 01 Jan, 01:45 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -354,7 +412,7 @@
 
 ---
 
-## 8. 12 Hours • Triggered: 31 Dec, 11:00 PM BST (7 Cards)
+## 9. 12 Hours • Triggered: 31 Dec, 11:00 PM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -412,7 +470,7 @@
 
 ---
 
-## 9. 12 Hours • Triggered: 30 Dec, 10:00 AM BST (7 Cards)
+## 10. 12 Hours • Triggered: 30 Dec, 10:00 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -470,7 +528,7 @@
 
 ---
 
-## 10. 6 Hours • Triggered: 30 Dec, 08:15 AM BST (7 Cards)
+## 11. 6 Hours • Triggered: 30 Dec, 08:15 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -528,7 +586,7 @@
 
 ---
 
-## 11. 4 Hours • Triggered: 30 Dec, 08:00 AM BST (7 Cards)
+## 12. 4 Hours • Triggered: 30 Dec, 08:00 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -586,7 +644,7 @@
 
 ---
 
-## 12. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+## 13. 24 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -644,7 +702,7 @@
 
 ---
 
-## 13. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+## 14. 12 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -695,7 +753,7 @@
 
 ---
 
-## 14. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
+## 15. 6 Hours • Triggered: 30 Dec, 07:27 AM BST (6 Cards)
 
 ### Card 1/6 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
@@ -746,7 +804,7 @@
 
 ---
 
-## 15. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
+## 16. 4 Hours • Triggered: 30 Dec, 07:27 AM BST (7 Cards)
 
 ### Card 1/7 — 5-fold accumulator
 | Match | Series & Format | Start Time | Pick |
